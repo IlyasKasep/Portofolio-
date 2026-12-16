@@ -46,7 +46,7 @@ const lines: IntroLinePart[][] = [
   ],
 ];
 
-function getSkillColor(_skill?: string) {
+function getSkillColor() {
   return "text-white/70 hover:text-white";
 }
 
@@ -241,7 +241,7 @@ export default function IntroSection({ skills }: { skills: string[] }) {
                 className="flex items-center gap-4 sm:gap-6"
               >
                 <span
-                  className={`${getSkillColor(skill)} transition-colors duration-300 cursor-default font-medium`}
+                  className={`${getSkillColor()} transition-colors duration-300 cursor-default font-medium`}
                 >
                   {skill}
                 </span>
@@ -258,7 +258,7 @@ export default function IntroSection({ skills }: { skills: string[] }) {
                 className="flex items-center gap-4 sm:gap-6"
               >
                 <span
-                  className={`${getSkillColor(skill)} transition-colors duration-300 cursor-default font-medium`}
+                  className={`${getSkillColor()} transition-colors duration-300 cursor-default font-medium`}
                 >
                   {skill}
                 </span>
@@ -286,7 +286,7 @@ export default function IntroSection({ skills }: { skills: string[] }) {
           <div className="py-6 sm:py-4 sm:pr-8 sm:first:pl-0">
             <div className="flex items-center justify-between text-xs tracking-wider uppercase text-white/40">
               <span className="font-medium text-white/70">Pendidikan</span>
-              <span className="text-white/30 text-[0.7rem]">Sem. 7 · 2021—2025</span>
+              <span className="text-white/30 text-[0.7rem]">Sem. 7 · 2023—Sekarang</span>
             </div>
             <h3 className="mt-3 font-sans text-base sm:text-lg font-bold tracking-tight text-white">
               Teknik Informatika

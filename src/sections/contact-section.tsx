@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useRef, useEffect, useState } from "react";
-import { Mail, FileText, ArrowUpRight, Copy, Check } from "lucide-react";
+import { Mail, ArrowUpRight, Copy, Check } from "lucide-react";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -285,10 +285,10 @@ export default function ContactSection() {
 
               <Link
                 href="/katalog"
-                className="group inline-flex items-center gap-2 rounded-lg border border-foreground/20 bg-foreground/5 px-3.5 py-2 font-mono text-[0.68rem] uppercase tracking-wider text-foreground/80 transition-all duration-200 hover:border-foreground/40 hover:bg-foreground/10 hover:text-foreground"
+                className="group inline-flex items-center gap-2 rounded-lg border border-white/25 bg-white/[0.08] px-3.5 py-2 font-mono text-[0.68rem] uppercase tracking-wider text-white/90 transition-all duration-200 hover:border-white/50 hover:bg-white/[0.15] hover:text-white"
               >
                 <span>Katalog Kado 🎁</span>
-                <ArrowUpRight className="size-3 text-foreground/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-foreground" />
+                <ArrowUpRight className="size-3 text-white/60 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white" />
               </Link>
             </div>
           </div>

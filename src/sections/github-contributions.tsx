@@ -9,15 +9,6 @@ import { generateFallbackContributions } from "@/lib/github-contributions";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-interface DayData {
-  date: string;
-  count: number;
-  level: number;
-  dayOfWeek: number;
-  weekIndex: number;
-  monthName: string;
-}
-
 export default function GithubContributions({
   initialData,
 }: {
@@ -31,15 +22,9 @@ export default function GithubContributions({
   const bgTextRef = useRef<HTMLDivElement | null>(null);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
 
-  const [data, setData] = useState<ContributionData>(
-    () => initialData || generateFallbackContributions(),
-  );
-
-  useEffect(() => {
-    if (initialData) {
-      setData(initialData);
-    }
-  }, [initialData]);
+  const [fetchedData, setFetchedData] = useState<ContributionData | null>(null);
+  const fallbackData = useMemo(() => generateFallbackContributions(), []);
+  const data = fetchedData ?? initialData ?? fallbackData;
 
   // Client-side hydration / sync: if initialData was missing or fallback, fetch live data
   useEffect(() => {
@@ -51,7 +36,7 @@ export default function GithubContributions({
         })
         .then((freshData: ContributionData) => {
           if (freshData && Array.isArray(freshData.days) && freshData.days.length > 0) {
-            setData(freshData);
+            setFetchedData(freshData);
           }
         })
         .catch(() => {

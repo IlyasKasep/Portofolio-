@@ -253,8 +253,29 @@
     }
     .gold-cta.outline:hover { background: var(--emerald); color: var(--gold-light); }
 
+    /* Top Gold Reading Progress Bar */
+    .read-progress {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 2.5px;
+      z-index: 95;
+      background: rgba(201, 161, 86, 0.14);
+      pointer-events: none;
+    }
+    .read-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--gold-grad);
+      box-shadow: 0 0 10px rgba(201, 161, 86, 0.65);
+      transition: width 0.08s linear;
+    }
+
     /* ============================================================
-       FLOATING AUDIO DISC & BOTTOM THUMB-ZONE NAVIGATION
+       FLOATING AUDIO DISC & LUXURY SLIDING BOTTOM NAVIGATION
        ============================================================ */
     .music-fab {
       position: fixed;
@@ -264,54 +285,140 @@
       width: 42px;
       height: 42px;
       border-radius: 50%;
-      border: 1.5px solid var(--gold);
-      background: rgba(11, 34, 27, 0.88);
+      border: 1px solid rgba(201, 161, 86, 0.72);
+      background: rgba(11, 34, 27, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: var(--gold-light);
       display: grid;
       place-items: center;
-      font-size: 16px;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(232, 207, 151, 0.28);
+      opacity: 0;
+      transform: scale(0.8);
+      pointer-events: none;
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .music-fab.playing { animation: spin 5s linear infinite; }
+    body.unlocked .music-fab {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
+    }
+    .music-fab.playing svg { animation: spin 6s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .bottom-nav {
       position: fixed;
-      bottom: 12px;
+      bottom: 14px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translateX(-50%) translateY(90px);
+      opacity: 0;
+      pointer-events: none;
       z-index: 85;
-      width: min(444px, calc(100% - 24px));
-      background: rgba(11, 34, 27, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      width: min(442px, calc(100% - 24px));
+      background: rgba(9, 28, 22, 0.88);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
       border: 1px solid rgba(201, 161, 86, 0.45);
       border-radius: 999px;
-      padding: 6px 8px;
+      padding: 6px;
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      gap: 2px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.48),
+        0 0 0 1px rgba(232, 207, 151, 0.12) inset;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.5s ease;
+    }
+    body.unlocked .bottom-nav {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .bnav-pill {
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      height: calc(100% - 10px);
+      width: calc((100% - 12px) / 6);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(232, 207, 151, 0.24), rgba(201, 161, 86, 0.12));
+      border: 1px solid rgba(232, 207, 151, 0.55);
+      box-shadow: 0 4px 16px rgba(201, 161, 86, 0.22);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      z-index: 0;
     }
     .bnav-item {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      padding: 6px 2px;
-      color: rgba(250, 246, 239, 0.68);
+      gap: 3px;
+      padding: 7px 2px;
+      color: rgba(250, 246, 239, 0.56);
       text-decoration: none;
-      font-size: 8.5px;
-      letter-spacing: 0.04em;
+      font-family: var(--display);
+      font-size: 7.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       border-radius: 999px;
-      transition: all 0.2s;
+      transition: color 0.25s ease, transform 0.25s ease;
     }
-    .bnav-item span:first-child { font-size: 14px; line-height: 1; }
-    .bnav-item.active, .bnav-item:hover {
-      background: rgba(201, 161, 86, 0.2);
+    .bnav-item svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.65;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.25s ease;
+    }
+    .bnav-item.active {
       color: var(--gold-light);
+    }
+    .bnav-item.active svg {
+      transform: translateY(-1px) scale(1.08);
+      filter: drop-shadow(0 0 6px rgba(232, 207, 151, 0.55));
+    }
+    .bnav-item:hover { color: rgba(250, 246, 239, 0.9); }
+
+    /* Luxury Shimmer on Gold CTA */
+    .gold-cta {
+      position: relative;
+      overflow: hidden;
+    }
+    .gold-cta::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.38) 50%, transparent 75%);
+      transform: translateX(-120%);
+      animation: sheen 4.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes sheen {
+      0%, 72% { transform: translateX(-120%); }
+      100% { transform: translateX(130%); }
+    }
+
+    /* Refined Arch & Botanical Accents */
+    .event-icon-svg {
+      width: 34px;
+      height: 34px;
+      margin: 0 auto 10px;
+      color: var(--gold-light);
+      display: block;
+    }
+    .botanical-divider {
+      width: 140px;
+      height: 22px;
+      margin: 2px auto 22px;
+      display: block;
+      color: var(--gold);
     }
 
     /* ============================================================
@@ -891,7 +998,10 @@
         </button>
         <div>
           <button type="button" class="gold-cta" id="open-invitation-btn">
-            <span>💌</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2"/>
+              <path d="M3 7l9 6 9-6"/>
+            </svg>
             <span>Buka Undangan</span>
           </button>
         </div>
@@ -899,16 +1009,46 @@
     </div>
   </div>
 
-  <!-- FLOATING MUSIC DISC & BOTTOM THUMB NAV -->
-  <button type="button" class="music-fab" id="music-fab" title="Putar / Jeda Musik Pernikahan" aria-label="Musik Latar">♫</button>
+  <!-- TOP READING PROGRESS BAR -->
+  <div class="read-progress" aria-hidden="true">
+    <div class="read-progress-bar" id="read-progress-bar"></div>
+  </div>
 
-  <nav class="bottom-nav" aria-label="Navigasi Undangan">
-    <a href="#sec-home" class="bnav-item active"><span>🏛️</span><span>Home</span></a>
-    <a href="#sec-couple" class="bnav-item"><span>💍</span><span>Mempelai</span></a>
-    <a href="#sec-event" class="bnav-item"><span>📅</span><span>Acara</span></a>
-    <a href="#sec-gallery" class="bnav-item"><span>📸</span><span>Galeri</span></a>
-    <a href="#sec-gift" class="bnav-item"><span>🎁</span><span>Gift</span></a>
-    <a href="#sec-rsvp" class="bnav-item"><span>💌</span><span>RSVP</span></a>
+  <!-- FLOATING MUSIC DISC & LUXURY SLIDING BOTTOM NAV -->
+  <button type="button" class="music-fab" id="music-fab" title="Putar / Jeda Musik Pernikahan" aria-label="Musik Latar">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="9"/>
+      <circle cx="12" cy="12" r="2.5"/>
+      <path d="M12 3v3M12 18v3"/>
+    </svg>
+  </button>
+
+  <nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi Undangan">
+    <span class="bnav-pill" id="bnav-pill" aria-hidden="true"></span>
+    <a href="#sec-home" class="bnav-item active" data-sec="sec-home" data-idx="0">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5a2.5 2.5 0 0 1 5 0V20"/></svg>
+      <span>Home</span>
+    </a>
+    <a href="#sec-couple" class="bnav-item" data-sec="sec-couple" data-idx="1">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="13" r="5"/><circle cx="15" cy="13" r="5"/><path d="M9 5l1.5 2.5M15 5l-1.5 2.5M12 4v2.5"/></svg>
+      <span>Mempelai</span>
+    </a>
+    <a href="#sec-event" class="bnav-item" data-sec="sec-event" data-idx="2">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M12 14.5l1.8 1.5 3-3"/></svg>
+      <span>Acara</span>
+    </a>
+    <a href="#sec-gallery" class="bnav-item" data-sec="sec-gallery" data-idx="3">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 15l-5-5L6 19"/></svg>
+      <span>Galeri</span>
+    </a>
+    <a href="#sec-gift" class="bnav-item" data-sec="sec-gift" data-idx="4">
+      <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/><path d="M12 8H8.5a2.2 2.2 0 1 1 0-4.4C10.8 3.6 12 8 12 8zM12 8h3.5a2.2 2.2 0 1 0 0-4.4C13.2 3.6 12 8 12 8z"/></svg>
+      <span>Gift</span>
+    </a>
+    <a href="#sec-rsvp" class="bnav-item" data-sec="sec-rsvp" data-idx="5">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+      <span>RSVP</span>
+    </a>
   </nav>
 
   <!-- ============================================================
@@ -986,21 +1126,29 @@
       </svg>
 
       <div class="event-card reveal">
-        <div class="event-icon">🕌</div>
+        <svg class="event-icon-svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+          <path d="M6 27h20M9 27V16a7 7 0 0 1 14 0v11"/>
+          <path d="M16 9V5M13 7h6"/>
+          <circle cx="16" cy="18" r="2.2"/>
+        </svg>
         <h3 class="event-name">AKAD NIKAH</h3>
         <p class="event-date" id="akad-date"></p>
         <p class="event-time" id="akad-time"></p>
         <p class="event-venue" id="akad-venue"></p>
-        <a id="akad-map" href="#" target="_blank" rel="noopener noreferrer" class="gold-cta">📍 Buka Google Maps</a>
+        <a id="akad-map" href="#" target="_blank" rel="noopener noreferrer" class="gold-cta">Buka Google Maps →</a>
       </div>
 
       <div class="event-card reveal">
-        <div class="event-icon">🥂</div>
+        <svg class="event-icon-svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.3">
+          <circle cx="12.5" cy="18" r="6"/>
+          <circle cx="19.5" cy="18" r="6"/>
+          <path d="M16 7l1.8 3.2L16 12l-1.8-1.8L16 7z"/>
+        </svg>
         <h3 class="event-name">RESEPSI PERNIKAHAN</h3>
         <p class="event-date" id="resepsi-date"></p>
         <p class="event-time" id="resepsi-time"></p>
         <p class="event-venue" id="resepsi-venue"></p>
-        <a id="resepsi-map" href="#" target="_blank" rel="noopener noreferrer" class="gold-cta">📍 Buka Google Maps</a>
+        <a id="resepsi-map" href="#" target="_blank" rel="noopener noreferrer" class="gold-cta">Buka Google Maps →</a>
       </div>
 
       <div class="dresscode-card reveal">
@@ -1253,7 +1401,7 @@
       musicOn = play;
       const fab = document.getElementById("music-fab");
       fab.classList.toggle("playing", musicOn);
-      fab.textContent = musicOn ? "♫" : "🔇";
+      fab.style.opacity = musicOn ? "1" : "0.72";
       clearInterval(musicTimer);
       if (musicOn) {
         getAudio();
@@ -1271,7 +1419,9 @@
     document.getElementById("open-invitation-btn").addEventListener("click", () => {
       document.getElementById("cover-gate").classList.add("opened");
       document.body.classList.remove("locked");
+      document.body.classList.add("unlocked");
       setMusic(true);
+      requestAnimationFrame(updateScrollSpy);
     });
 
     document.getElementById("try-guest-btn").addEventListener("click", () => {
@@ -1509,13 +1659,69 @@
     }, { threshold: 0.01 });
     document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-    // Bottom nav active state
-    document.querySelectorAll(".bnav-item").forEach(a => {
+    // Scroll-Spy + Sliding Gold Pill + Top Progress Bar
+    const navItems = Array.from(document.querySelectorAll(".bnav-item"));
+    const navPill = document.getElementById("bnav-pill");
+    const progressBar = document.getElementById("read-progress-bar");
+    const navSections = navItems
+      .map(item => ({ item, idx: Number(item.dataset.idx), el: document.getElementById(item.dataset.sec) }))
+      .filter(s => s.el);
+
+    let activeNavIdx = 0;
+    let manualNavUntil = 0;
+
+    function setActiveNav(idx) {
+      activeNavIdx = idx;
+      navItems.forEach((a, i) => a.classList.toggle("active", i === idx));
+      if (navPill) {
+        navPill.style.transform = `translateX(${idx * 100}%)`;
+      }
+    }
+
+    function updateScrollSpy() {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      if (progressBar && docHeight > 0) {
+        progressBar.style.width = `${Math.min(100, Math.max(0, (scrollY / docHeight) * 100))}%`;
+      }
+
+      if (Date.now() < manualNavUntil) return;
+
+      // If near bottom of page, activate last tab (RSVP)
+      if (docHeight > 0 && scrollY >= docHeight - 60) {
+        setActiveNav(navSections.length - 1);
+        return;
+      }
+
+      const probeY = scrollY + window.innerHeight * 0.35;
+      let matched = 0;
+      for (let i = 0; i < navSections.length; i++) {
+        const top = navSections[i].el.getBoundingClientRect().top + scrollY;
+        if (probeY >= top) matched = navSections[i].idx;
+      }
+      if (matched !== activeNavIdx) setActiveNav(matched);
+    }
+
+    let spyTicking = false;
+    window.addEventListener("scroll", () => {
+      if (!spyTicking) {
+        spyTicking = true;
+        requestAnimationFrame(() => {
+          updateScrollSpy();
+          spyTicking = false;
+        });
+      }
+    }, { passive: true });
+    window.addEventListener("resize", updateScrollSpy, { passive: true });
+
+    navItems.forEach(a => {
       a.addEventListener("click", () => {
-        document.querySelectorAll(".bnav-item").forEach(x => x.classList.remove("active"));
-        a.classList.add("active");
+        const idx = Number(a.dataset.idx);
+        manualNavUntil = Date.now() + 750;
+        setActiveNav(idx);
       });
     });
+    setActiveNav(0);
 
     // Subtle Gold Dust Particles
     const gdCanvas = document.getElementById("gold-dust-canvas");

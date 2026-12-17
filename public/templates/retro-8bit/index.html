@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>8-Bit Retro Gift 🎁 | Special Quest, Mini Game &amp; Gombalan</title>
-
-  <!-- Google Fonts: Press Start 2P & VT323 -->
+  <title>LOVE BOY COLOR • 8-Bit Interactive Gift Cartridge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
-
   <style>
     *, *::before, *::after {
       box-sizing: border-box;
@@ -20,1468 +17,1676 @@
     }
 
     :root {
-      --bg-dark: #080812;
-      --bg-card: #121226;
-      --bg-subtle: #1c1c36;
-      --neon-green: #39ff14;
-      --neon-pink: #ff007f;
-      --neon-cyan: #00f0ff;
-      --neon-yellow: #ffe600;
-      --pixel-white: #ffffff;
-      --pixel-gray: #9c9cb8;
-      --pixel-black: #04040a;
-      
-      --font-arcade: 'Press Start 2P', monospace, cursive;
+      --bg-void: #090617;
+      --shell-top: #4b2d8a;
+      --shell-mid: #351d68;
+      --shell-deep: #201142;
+      --shell-edge: #6f4bc4;
+      --bezel: #151226;
+      --screen-bg: #0c0b1e;
+      --screen-card: #161433;
+      --accent-1: #ff2e93;
+      --accent-2: #00f0ff;
+      --accent-3: #ffe600;
+      --accent-4: #39ff14;
+      --ink: #ffffff;
+      --ink-muted: #a6a2cc;
+      --font-px: 'Press Start 2P', monospace;
       --font-rpg: 'VT323', monospace;
     }
 
+    /* Palette 2: Classic Game Boy DMG Green */
+    body[data-palette="dmg"] {
+      --shell-top: #c8c6bc;
+      --shell-mid: #b2afa4;
+      --shell-deep: #8d8a7f;
+      --shell-edge: #e2e0d7;
+      --bezel: #4e4d57;
+      --screen-bg: #0f380f;
+      --screen-card: #1d4e1d;
+      --accent-1: #9bbc0f;
+      --accent-2: #8bac0f;
+      --accent-3: #c4dc3c;
+      --accent-4: #9bbc0f;
+      --ink: #e0f8d0;
+      --ink-muted: #8bac0f;
+    }
+
+    /* Palette 3: Sakura Pastel 8-Bit */
+    body[data-palette="sakura"] {
+      --shell-top: #ff8fb8;
+      --shell-mid: #e66497;
+      --shell-deep: #b83d6e;
+      --shell-edge: #ffb8d2;
+      --bezel: #2b1424;
+      --screen-bg: #1e0d1c;
+      --screen-card: #31162e;
+      --accent-1: #ff69b4;
+      --accent-2: #7df9ff;
+      --accent-3: #ffd166;
+      --accent-4: #7bf1a8;
+      --ink: #fff4fa;
+      --ink-muted: #e5b8d0;
+    }
+
     html, body {
-      width: 100%;
       min-height: 100vh;
-      background-color: var(--bg-dark);
-      color: var(--pixel-white);
-      font-family: var(--font-arcade);
+      width: 100%;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(255, 46, 147, 0.22), transparent 42%),
+        radial-gradient(circle at 82% 20%, rgba(0, 240, 255, 0.18), transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(111, 75, 196, 0.28), transparent 50%),
+        var(--bg-void);
+      color: var(--ink);
+      font-family: var(--font-px);
       overflow-x: hidden;
-      image-rendering: pixelated;
-      image-rendering: -moz-crisp-edges;
-      image-rendering: crisp-edges;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 12px 36px;
     }
 
-    .crt-overlay {
+    /* Animated Retro Perspective Floor Grid */
+    .retro-grid-bg {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 999;
-      background: linear-gradient(
-        rgba(18, 16, 26, 0) 50%, 
-        rgba(0, 0, 0, 0.32) 50%
-      ), linear-gradient(
-        90deg,
-        rgba(255, 0, 0, 0.03),
-        rgba(0, 255, 0, 0.01),
-        rgba(0, 0, 255, 0.03)
-      );
-      background-size: 100% 4px, 6px 100%;
-      box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.75);
+      z-index: 0;
+      background-image:
+        linear-gradient(rgba(0, 240, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 46, 147, 0.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      mask-image: radial-gradient(circle at 50% 45%, #000 35%, transparent 90%);
+      -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 35%, transparent 90%);
     }
 
-    .star-bg {
+    #fx-canvas {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 1;
-      overflow: hidden;
-    }
-    .star {
-      position: absolute;
-      width: 4px;
-      height: 4px;
-      background: var(--neon-cyan);
-      box-shadow: 0 0 6px var(--neon-cyan);
-      opacity: 0.7;
-      animation: twinkle 2s infinite ease-in-out;
-    }
-    @keyframes twinkle {
-      0%, 100% { opacity: 0.2; transform: scale(1); }
-      50% { opacity: 0.95; transform: scale(1.5); }
-    }
-
-    #confetti-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 50;
       width: 100%;
       height: 100%;
+      pointer-events: none;
+      z-index: 90;
     }
 
-    .arcade-header {
+    /* Top Floating Bar (Theme & Audio Quick Controls) */
+    .top-meta-bar {
       position: relative;
       z-index: 20;
       width: 100%;
-      max-width: 580px;
-      margin: 0 auto;
-      padding: 14px 18px 8px;
+      max-width: 490px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 9px;
-      letter-spacing: 1px;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 8px;
     }
-    .arcade-header .player-tag {
-      color: var(--neon-yellow);
-      text-shadow: 0 0 8px rgba(255, 230, 0, 0.6);
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border: 2px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 12, 34, 0.85);
+      color: #fff;
+      font-family: var(--font-px);
+      font-size: 8px;
+      cursor: pointer;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.45);
+      transition: transform 0.1s, border-color 0.15s;
     }
-    .arcade-header .score-tag {
-      color: var(--neon-cyan);
-      text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    .meta-chip:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+    .meta-chip:active { transform: translateY(1px); }
+    .meta-chip.playing { border-color: var(--accent-4); color: var(--accent-4); }
+
+    /* ============================================================
+       HANDHELD CONSOLE CHASSIS ("LOVE BOY COLOR")
+       ============================================================ */
+    .console-chassis {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 490px;
+      background: linear-gradient(155deg, var(--shell-top) 0%, var(--shell-mid) 52%, var(--shell-deep) 100%);
+      border-radius: 26px 26px 64px 26px;
+      padding: 18px 18px 26px;
+      border: 3px solid var(--shell-edge);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.72),
+        0 0 0 4px rgba(0, 0, 0, 0.5),
+        inset 0 4px 0 rgba(255, 255, 255, 0.28),
+        inset -6px -10px 24px rgba(0, 0, 0, 0.35);
+      transition: background 0.35s ease, border-color 0.35s ease;
     }
 
-    /* Chunky Pixel Button */
-    .pixel-btn {
+    /* Top Cartridge Ridge */
+    .console-top-ridge {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 6px 12px;
+      font-size: 7px;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+    .cartridge-notch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ridge-lines {
+      display: flex;
+      gap: 3px;
+    }
+    .ridge-lines span {
+      width: 14px;
+      height: 3px;
+      background: rgba(0, 0, 0, 0.35);
+      border-radius: 2px;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    /* Screen Bezel */
+    .screen-bezel {
       position: relative;
+      background: var(--bezel);
+      border-radius: 16px 16px 34px 16px;
+      padding: 14px 14px 16px;
+      box-shadow:
+        inset 0 4px 12px rgba(0, 0, 0, 0.8),
+        0 2px 0 rgba(255, 255, 255, 0.2);
+    }
+    .bezel-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 7px;
+      color: rgba(255, 255, 255, 0.6);
+      letter-spacing: 1.2px;
+    }
+    .power-led-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .power-led {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ff2e63;
+      box-shadow: 0 0 10px #ff2e63, 0 0 20px #ff2e63;
+      animation: led-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes led-pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .bezel-brand {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      justify-content: center;
+      font-size: 9px;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .color-letters span:nth-child(1) { color: #ff2e93; }
+    .color-letters span:nth-child(2) { color: #ffe600; }
+    .color-letters span:nth-child(3) { color: #39ff14; }
+    .color-letters span:nth-child(4) { color: #00f0ff; }
+    .color-letters span:nth-child(5) { color: #c084fc; }
+
+    /* Inner LCD Screen */
+    .lcd-screen {
+      position: relative;
+      background: var(--screen-bg);
+      border: 3px solid #04040a;
+      border-radius: 8px;
+      min-height: 410px;
+      overflow: hidden;
+      box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.75);
+      transition: background 0.3s ease;
+    }
+    .lcd-screen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 40;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.16) 2px,
+        rgba(0, 0, 0, 0.16) 4px
+      );
+    }
+
+    /* HUD Strip inside LCD */
+    .lcd-hud {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: rgba(0, 0, 0, 0.45);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+      font-size: 7px;
+      letter-spacing: 0.5px;
+      position: relative;
+      z-index: 5;
+    }
+    .hud-hearts { color: var(--accent-1); letter-spacing: 2px; }
+    .hud-score { color: var(--accent-3); }
+
+    /* ============================================================
+       STATE 1: ANIMATED PIXEL TITLE SCREEN
+       ============================================================ */
+    #screen-title {
+      position: relative;
+      min-height: 374px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 14px 16px;
+      text-align: center;
+      z-index: 3;
+    }
+    #title-scene-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      opacity: 0.9;
+    }
+    .title-overlay-content {
+      position: relative;
+      z-index: 4;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cart-pill {
+      display: inline-block;
+      font-size: 7px;
+      padding: 5px 10px;
+      background: rgba(0, 0, 0, 0.65);
+      border: 2px solid var(--accent-2);
+      color: var(--accent-2);
+      margin-bottom: 12px;
+      box-shadow: 3px 3px 0 #000;
+    }
+    .title-logo {
+      font-size: clamp(14px, 4.5vw, 18px);
+      line-height: 1.5;
+      color: #fff;
+      text-shadow: 3px 3px 0 var(--accent-1), -2px -2px 0 rgba(0, 240, 255, 0.6);
+      margin-bottom: 6px;
+    }
+    .title-recipient {
+      font-size: 9px;
+      color: var(--accent-3);
+      text-shadow: 2px 2px 0 #000;
+      margin-bottom: 14px;
+    }
+
+    /* Interactive Pixel Gift Box */
+    .gift-trigger {
+      position: relative;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 8px;
+      margin: 6px 0 10px;
+      animation: float-box 2s ease-in-out infinite;
+    }
+    @keyframes float-box {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .gift-trigger:hover { animation: wiggle-box 0.35s ease infinite; }
+    @keyframes wiggle-box {
+      0%, 100% { transform: rotate(0deg) scale(1.06); }
+      25% { transform: rotate(-6deg) scale(1.08); }
+      75% { transform: rotate(6deg) scale(1.08); }
+    }
+    .gift-svg {
+      width: 96px;
+      height: 96px;
+      filter: drop-shadow(0 8px 18px rgba(255, 46, 147, 0.55));
+    }
+
+    .press-start-btn {
+      font-family: var(--font-px);
+      font-size: 9px;
+      padding: 11px 16px;
+      background: var(--accent-3);
+      color: #090617;
+      border: 3px solid #000;
+      box-shadow: inset -3px -3px 0 #c9a700, inset 3px 3px 0 #fff799, 0 5px 0 #000;
+      cursor: pointer;
+      animation: pulse-cta 1.2s ease-in-out infinite;
+    }
+    @keyframes pulse-cta {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .title-hint {
+      margin-top: 10px;
+      font-size: 7px;
+      color: rgba(255, 255, 255, 0.78);
+      text-shadow: 1px 1px 0 #000;
+    }
+
+    /* ============================================================
+       STATE 2: INTERACTIVE CARTRIDGE OS (4 TABS)
+       ============================================================ */
+    #screen-os {
+      display: none;
+      flex-direction: column;
+      position: relative;
+      z-index: 4;
+    }
+    #screen-os.active { display: flex; }
+
+    .os-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.38);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+    }
+    .os-tab {
+      font-family: var(--font-px);
+      font-size: 7px;
+      padding: 8px 4px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--ink-muted);
+      border: 2px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.12s;
+    }
+    .os-tab .tab-ico { font-size: 13px; }
+    .os-tab.active {
+      background: var(--accent-1);
+      color: #fff;
+      border-color: #fff;
+      box-shadow: 0 3px 0 #000;
+      transform: translateY(-1px);
+    }
+
+    .os-panel {
+      display: none;
+      padding: 12px;
+      max-height: 410px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-2) transparent;
+    }
+    .os-panel.active { display: block; animation: panel-pop 0.25s ease; }
+    @keyframes panel-pop {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Pixel Cards & Buttons inside OS */
+    .px-card {
+      background: var(--screen-card);
+      border: 3px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 4px 4px 0 #000;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .px-card.cyan { border-color: var(--accent-2); }
+    .px-card.yellow { border-color: var(--accent-3); }
+    .px-card.pink { border-color: var(--accent-1); }
+
+    .px-btn {
+      font-family: var(--font-px);
+      font-size: 8px;
+      padding: 10px 12px;
+      border: 2px solid #000;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      font-family: var(--font-arcade);
-      font-size: 10px;
-      padding: 13px 18px;
-      background: var(--neon-green);
-      color: var(--pixel-black);
-      border: none;
-      cursor: pointer;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      box-shadow: 
-        inset -4px -4px 0 0 #1b8508,
-        inset 4px 4px 0 0 #8eff75,
-        0 -4px 0 0 var(--pixel-black),
-        0 4px 0 0 var(--pixel-black),
-        -4px 0 0 0 var(--pixel-black),
-        4px 0 0 0 var(--pixel-black);
-      transition: transform 0.08s ease;
-    }
-    .pixel-btn:hover { background: #4dff2b; transform: translateY(-2px); }
-    .pixel-btn:active {
-      transform: translateY(2px);
-      box-shadow: 
-        inset 4px 4px 0 0 #1b8508,
-        inset -4px -4px 0 0 #8eff75,
-        0 -4px 0 0 var(--pixel-black),
-        0 4px 0 0 var(--pixel-black),
-        -4px 0 0 0 var(--pixel-black),
-        4px 0 0 0 var(--pixel-black);
-    }
-
-    .pixel-btn-pink {
-      background: var(--neon-pink);
-      color: var(--pixel-white);
-      box-shadow: 
-        inset -4px -4px 0 0 #9e004e,
-        inset 4px 4px 0 0 #ff70b5,
-        0 -4px 0 0 var(--pixel-black),
-        0 4px 0 0 var(--pixel-black),
-        -4px 0 0 0 var(--pixel-black),
-        4px 0 0 0 var(--pixel-black);
-    }
-    .pixel-btn-pink:hover { background: #ff2a8e; }
-
-    .pixel-btn-cyan {
-      background: var(--neon-cyan);
-      color: var(--pixel-black);
-      box-shadow: 
-        inset -4px -4px 0 0 #008899,
-        inset 4px 4px 0 0 #88ffff,
-        0 -4px 0 0 var(--pixel-black),
-        0 4px 0 0 var(--pixel-black),
-        -4px 0 0 0 var(--pixel-black),
-        4px 0 0 0 var(--pixel-black);
-    }
-
-    .pixel-btn-yellow {
-      background: var(--neon-yellow);
-      color: #000;
-      box-shadow: 
-        inset -4px -4px 0 0 #b3a000,
-        inset 4px 4px 0 0 #fff380,
-        0 -4px 0 0 var(--pixel-black),
-        0 4px 0 0 var(--pixel-black),
-        -4px 0 0 0 var(--pixel-black),
-        4px 0 0 0 var(--pixel-black);
-    }
-
-    .retro-badge {
-      display: inline-block;
-      font-size: 8px;
-      padding: 4px 10px;
-      border: 2px solid currentColor;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      background: rgba(0, 0, 0, 0.4);
-      margin-bottom: 12px;
-    }
-
-    /* STATE 1: THE HOOK */
-    #state-hook {
-      position: relative;
-      z-index: 10;
-      min-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      text-align: center;
-      transition: opacity 0.5s ease, transform 0.5s ease;
-    }
-    #state-hook.fade-out {
-      opacity: 0;
-      transform: scale(0.9) translateY(-20px);
-      pointer-events: none;
-    }
-
-    .hook-badge {
-      font-size: 10px;
-      color: var(--neon-cyan);
-      background: rgba(0, 240, 255, 0.1);
-      border: 2px dashed var(--neon-cyan);
-      padding: 6px 14px;
-      margin-bottom: 24px;
-      letter-spacing: 1px;
-    }
-    .hook-title {
-      font-size: clamp(14px, 4vw, 18px);
-      line-height: 1.6;
-      color: var(--pixel-white);
-      margin-bottom: 32px;
-      text-shadow: 2px 2px 0 var(--neon-pink);
-    }
-    .gift-container {
-      position: relative;
-      cursor: pointer;
-      display: inline-block;
-      padding: 16px;
-      margin-bottom: 32px;
-      animation: idle-float 2.4s ease-in-out infinite;
-    }
-    @keyframes idle-float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-    .gift-box {
-      width: 140px;
-      height: 140px;
-      position: relative;
-      transition: transform 0.15s ease;
-      filter: drop-shadow(0 12px 24px rgba(255, 0, 127, 0.45));
-    }
-    .gift-container:hover .gift-box,
-    .gift-box.shake-it {
-      animation: retro-shake 0.4s ease infinite;
-    }
-    @keyframes retro-shake {
-      0%, 100% { transform: translate(0, 0) rotate(0deg); }
-      20% { transform: translate(-5px, -3px) rotate(-4deg); }
-      40% { transform: translate(5px, 2px) rotate(4deg); }
-      60% { transform: translate(-4px, 4px) rotate(-2deg); }
-      80% { transform: translate(4px, -3px) rotate(3deg); }
-    }
-
-    .tap-prompt {
-      display: inline-block;
-      font-size: clamp(11px, 3.5vw, 13px);
-      color: var(--neon-yellow);
-      letter-spacing: 2px;
-      margin-top: 10px;
-      text-shadow: 0 0 10px rgba(255, 230, 0, 0.6);
-      animation: arcade-blink 0.9s infinite;
-    }
-    @keyframes arcade-blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.15; }
-    }
-    .tap-subtext {
-      font-size: 8px;
-      color: var(--pixel-gray);
-      margin-top: 14px;
-      letter-spacing: 1px;
-    }
-
-    /* STATE 2: THE REVEAL */
-    #state-reveal {
-      display: none;
-      position: relative;
-      z-index: 10;
-      min-height: 100vh;
-      max-width: 580px;
-      margin: 0 auto;
-      padding: 16px 18px 80px;
-      flex-direction: column;
-      align-items: center;
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s ease, transform 0.6s ease;
-    }
-    #state-reveal.active {
-      display: flex;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .reveal-header {
-      text-align: center;
-      margin-bottom: 24px;
-      width: 100%;
-    }
-    .reveal-title {
-      font-size: clamp(14px, 4.2vw, 18px);
-      color: var(--pixel-white);
-      line-height: 1.5;
-      text-shadow: 2px 2px 0 var(--neon-pink);
-    }
-
-    .retro-section {
-      width: 100%;
-      margin-bottom: 32px;
-    }
-    .section-title-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 2px solid var(--neon-cyan);
-      padding-bottom: 8px;
-      margin-bottom: 16px;
-    }
-    .section-title {
-      font-size: 11px;
-      color: var(--neon-cyan);
-      letter-spacing: 1.5px;
-    }
-    .section-num {
-      font-size: 8px;
-      color: var(--neon-yellow);
-    }
-
-    /* RPG Dialogue Box */
-    .dialogue-wrapper {
-      position: relative;
-      width: 100%;
-      margin-bottom: 28px;
-    }
-    .dialogue-box {
-      position: relative;
-      background: var(--bg-card);
-      border: 4px solid var(--pixel-white);
-      box-shadow: 
-        0 -4px 0 0 var(--pixel-white),
-        0 4px 0 0 var(--pixel-white),
-        -4px 0 0 0 var(--pixel-white),
-        4px 0 0 0 var(--pixel-white),
-        inset 0 0 0 2px var(--bg-dark),
-        0 8px 24px rgba(0, 0, 0, 0.7);
-      padding: 24px 18px 18px;
-      min-height: 190px;
-    }
-    .dialogue-speaker-tag {
-      position: absolute;
-      top: -14px;
-      left: 14px;
-      background: var(--neon-pink);
-      color: var(--pixel-white);
-      padding: 4px 10px;
-      font-size: 9px;
-      letter-spacing: 1px;
-      box-shadow: 2px 2px 0 #000;
-      border: 2px solid var(--pixel-white);
-    }
-    .dialogue-content {
-      font-family: var(--font-rpg);
-      font-size: 21px;
-      line-height: 1.5;
-      color: #f0f0ff;
-      letter-spacing: 0.5px;
-      white-space: pre-wrap;
-      word-break: break-word;
-      user-select: text;
-    }
-    .cursor-prompt {
-      display: inline-block;
-      color: var(--neon-yellow);
-      animation: arcade-blink 0.7s infinite;
-      font-weight: bold;
-      margin-left: 2px;
-    }
-    .dialogue-controls {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 14px;
-      padding-top: 10px;
-      border-top: 1px dashed rgba(255, 255, 255, 0.15);
-      font-size: 8px;
-    }
-    .dialogue-page-indicator {
-      color: var(--neon-cyan);
-      font-size: 8px;
-      letter-spacing: 1px;
-    }
-    .dialogue-nav-btns {
-      display: flex;
       gap: 6px;
+      box-shadow: inset -3px -3px 0 rgba(0, 0, 0, 0.28), inset 3px 3px 0 rgba(255, 255, 255, 0.35), 0 3px 0 #000;
+      transition: transform 0.08s;
+      text-decoration: none;
     }
-    .dialogue-btn {
-      font-family: var(--font-arcade);
-      font-size: 8px;
-      padding: 6px 10px;
-      background: var(--bg-subtle);
-      color: var(--pixel-white);
-      border: 2px solid var(--pixel-gray);
-      cursor: pointer;
-    }
-    .dialogue-btn:hover {
-      background: var(--neon-yellow);
-      color: #000;
-      border-color: var(--neon-yellow);
-    }
+    .px-btn:active { transform: translateY(2px); }
+    .px-btn.green { background: var(--accent-4); color: #051205; }
+    .px-btn.pink { background: var(--accent-1); color: #fff; }
+    .px-btn.cyan { background: var(--accent-2); color: #041217; }
+    .px-btn.yellow { background: var(--accent-3); color: #171200; }
+    .px-btn.ghost { background: rgba(255, 255, 255, 0.1); color: var(--ink); border-color: rgba(255, 255, 255, 0.4); }
 
-    /* Player 2 Stats */
-    .stats-card {
-      padding: 18px 16px;
-      background: var(--bg-card);
-      border: 4px solid var(--neon-yellow);
-      box-shadow: 
-        0 -4px 0 0 var(--neon-yellow),
-        0 4px 0 0 var(--neon-yellow),
-        -4px 0 0 0 var(--neon-yellow),
-        4px 0 0 0 var(--neon-yellow);
-      margin-bottom: 28px;
-    }
-    .stats-header {
+    /* TAB 1: STORY */
+    .hero-stats-row {
       display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 2px dashed rgba(255, 230, 0, 0.3);
-      padding-bottom: 12px;
-      margin-bottom: 14px;
-    }
-    .stats-avatar {
-      width: 48px;
-      height: 48px;
-      border: 2px solid var(--neon-yellow);
-      background: #000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-    }
-    .stats-name-role h3 {
-      font-size: 11px;
-      color: var(--neon-yellow);
-      margin-bottom: 4px;
-    }
-    .stats-name-role p {
-      font-size: 8px;
-      color: var(--neon-cyan);
-    }
-    .stats-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 10px;
-      font-size: 8px;
-    }
-    .stat-item {
-      background: rgba(0, 0, 0, 0.35);
-      padding: 8px;
-      border-left: 3px solid var(--neon-green);
-    }
-    .stat-label {
-      color: var(--pixel-gray);
-      margin-bottom: 4px;
-      font-size: 7px;
-    }
-    .stat-val {
-      color: #fff;
-      font-weight: bold;
-    }
-
-    /* World Gallery */
-    .world-gallery { margin-bottom: 28px; }
-    .world-tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-    .world-tab-btn {
-      font-family: var(--font-arcade);
-      font-size: 7px;
-      padding: 8px 4px;
-      background: var(--bg-card);
-      border: 2px solid var(--pixel-gray);
-      color: var(--pixel-gray);
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.2s ease;
-    }
-    .world-tab-btn.active {
-      border-color: var(--neon-cyan);
-      color: var(--neon-cyan);
-      background: rgba(0, 240, 255, 0.12);
-      box-shadow: 0 0 10px rgba(0, 240, 255, 0.3);
-    }
-    .world-display-card {
-      position: relative;
-      background: #000;
-      border: 4px solid var(--pixel-white);
-      box-shadow: 
-        0 -4px 0 0 var(--pixel-white),
-        0 4px 0 0 var(--pixel-white),
-        -4px 0 0 0 var(--pixel-white),
-        4px 0 0 0 var(--pixel-white);
-      padding: 10px;
-    }
-    .world-photo-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      border: 2px solid var(--pixel-gray);
-      background: #101020;
-    }
-    .world-photo-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: opacity 0.3s ease;
-    }
-    .world-caption-box {
-      margin-top: 10px;
-      padding: 10px;
-      background: var(--bg-card);
-      border-top: 2px solid rgba(255, 255, 255, 0.1);
-    }
-    .world-stage-tag {
-      font-size: 8px;
-      color: var(--neon-yellow);
-      margin-bottom: 6px;
-    }
-    .world-desc {
-      font-family: var(--font-rpg);
-      font-size: 19px;
-      color: #e0e0ff;
-      line-height: 1.4;
-    }
-
-    /* MINI GAME: HEART CATCHER */
-    .game-box-wrap {
-      background: #000;
-      border: 4px solid var(--neon-pink);
-      box-shadow: 0 0 18px rgba(255, 0, 127, 0.3);
-      padding: 12px;
-      text-align: center;
-      margin-bottom: 28px;
-    }
-    .game-dashboard {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 9px;
-      color: var(--neon-yellow);
-      margin-bottom: 10px;
-      padding: 0 6px;
     }
-    #game-canvas {
-      width: 100%;
-      height: 240px;
-      background: #090918;
-      border: 2px solid var(--pixel-gray);
-      display: block;
-      cursor: crosshair;
+    .avatar-box {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      border: 3px solid #fff;
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      box-shadow: 3px 3px 0 #000;
     }
-    .game-controls {
+    .stat-bars { flex: 1; }
+    .stat-name { font-size: 9px; color: var(--accent-3); margin-bottom: 6px; }
+    .stat-row {
       display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-top: 12px;
+      align-items: center;
+      gap: 6px;
+      font-size: 7px;
+      margin-bottom: 4px;
     }
-    .game-control-btn {
-      font-family: var(--font-arcade);
-      font-size: 9px;
-      padding: 10px 18px;
-      background: var(--neon-pink);
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 4px 0 #99004d;
+    .stat-track {
+      flex: 1;
+      height: 8px;
+      background: #070612;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      overflow: hidden;
     }
-    .game-control-btn:active { transform: translateY(2px); box-shadow: none; }
+    .stat-fill { height: 100%; }
 
-    /* GOMBALAN MAUT GENERATOR 8-BIT */
-    .gombalan-box {
-      background: var(--bg-card);
-      border: 4px solid var(--neon-yellow);
-      box-shadow: 0 0 18px rgba(255, 230, 0, 0.25);
-      padding: 20px 16px;
-      text-align: center;
-      margin-bottom: 28px;
+    .rpg-speaker {
+      display: inline-block;
+      font-size: 7px;
+      padding: 4px 8px;
+      background: var(--accent-1);
+      color: #fff;
+      border: 2px solid #fff;
+      margin-bottom: 8px;
     }
-    .gombalan-display {
-      min-height: 80px;
-      padding: 14px;
-      background: #000;
-      border: 2px dashed var(--neon-yellow);
+    .rpg-text {
       font-family: var(--font-rpg);
       font-size: 22px;
-      line-height: 1.45;
-      color: #fff8b3;
-      margin: 16px 0;
+      line-height: 1.32;
+      color: var(--ink);
+      min-height: 98px;
+      white-space: pre-wrap;
+    }
+    .rpg-cursor {
+      display: inline-block;
+      color: var(--accent-3);
+      animation: blink 0.6s infinite;
+    }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    .rpg-footer {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 2px dashed rgba(255, 255, 255, 0.2);
+      font-size: 7px;
+      color: var(--accent-2);
+    }
+
+    /* TAB 2: MINI-GAME */
+    .game-hud-strip {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8px;
+      margin-bottom: 8px;
+      color: var(--accent-3);
+    }
+    #arcade-canvas {
+      display: block;
+      width: 100%;
+      height: 215px;
+      background: #070614;
+      border: 3px solid var(--accent-2);
+      touch-action: none;
+      cursor: crosshair;
+    }
+    .game-status-msg {
+      margin-top: 8px;
+      font-family: var(--font-rpg);
+      font-size: 18px;
+      text-align: center;
+      color: var(--accent-4);
+      min-height: 22px;
+    }
+
+    /* TAB 3: GACHA + QUIZ */
+    .gacha-stage {
+      text-align: center;
+      padding: 8px 4px;
+    }
+    .gacha-machine {
+      display: inline-flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
+      width: 120px;
+      height: 112px;
+      background: radial-gradient(circle at 35% 30%, rgba(255,255,255,0.22), rgba(0,240,255,0.12) 60%, #12102c);
+      border: 3px solid var(--accent-2);
+      border-radius: 14px 14px 6px 6px;
+      margin-bottom: 10px;
+      position: relative;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.25);
     }
-
-    /* Mini Quiz */
-    .quiz-card {
-      background: var(--bg-card);
-      border: 4px solid var(--neon-green);
-      box-shadow: 
-        0 -4px 0 0 var(--neon-green),
-        0 4px 0 0 var(--neon-green),
-        -4px 0 0 0 var(--neon-green),
-        4px 0 0 0 var(--neon-green);
-      padding: 18px 16px;
-      margin-bottom: 28px;
-    }
-    .quiz-question {
-      font-size: 10px;
-      color: #fff;
-      line-height: 1.6;
-      margin-bottom: 14px;
-    }
-    .quiz-options {
+    .gacha-machine.shaking { animation: wiggle-box 0.22s infinite; }
+    .gacha-balls { font-size: 24px; letter-spacing: 3px; line-height: 1.2; }
+    .gacha-result {
+      min-height: 76px;
+      padding: 10px;
+      background: rgba(0, 0, 0, 0.42);
+      border: 2px dashed var(--accent-3);
+      margin: 10px 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
     }
-    .quiz-option-btn {
-      font-family: var(--font-arcade);
-      font-size: 8px;
-      padding: 10px 12px;
-      text-align: left;
-      background: rgba(0, 0, 0, 0.4);
-      border: 2px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
-      cursor: pointer;
-      line-height: 1.4;
-      transition: all 0.15s ease;
-    }
-    .quiz-option-btn:hover {
-      border-color: var(--neon-green);
-      background: rgba(57, 255, 20, 0.1);
-    }
-    .quiz-feedback {
-      margin-top: 12px;
-      padding: 8px 10px;
-      background: rgba(0, 0, 0, 0.6);
-      font-size: 8px;
-      color: var(--neon-yellow);
-      display: none;
-      line-height: 1.5;
-    }
-
-    /* Secret Cheat Code */
-    .cheat-box {
-      background: rgba(255, 0, 127, 0.08);
-      border: 2px dashed var(--neon-pink);
-      padding: 16px 14px;
-      text-align: center;
-      margin-bottom: 28px;
-      cursor: pointer;
-    }
-    .cheat-label {
-      font-size: 9px;
-      color: var(--neon-pink);
-      margin-bottom: 6px;
-      animation: arcade-blink 1.2s infinite;
-    }
-    .cheat-instruction {
+    .rarity-tag {
       font-size: 7px;
-      color: var(--pixel-gray);
+      padding: 3px 8px;
+      background: var(--accent-1);
+      color: #fff;
     }
-    .secret-message-revealed {
-      display: none;
-      margin-top: 12px;
-      padding: 12px;
-      background: #000;
-      border: 2px solid var(--neon-pink);
+    .gacha-text {
       font-family: var(--font-rpg);
       font-size: 20px;
-      color: #ffb3d9;
-      line-height: 1.45;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+    .quiz-q {
+      font-family: var(--font-rpg);
+      font-size: 20px;
+      margin-bottom: 8px;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    .quiz-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .quiz-opt {
+      font-family: var(--font-rpg);
+      font-size: 19px;
       text-align: left;
+      padding: 7px 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--ink);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+    }
+    .quiz-opt:hover { border-color: var(--accent-3); background: rgba(255, 230, 0, 0.14); }
+    .quiz-opt.correct { border-color: var(--accent-4); background: rgba(57, 255, 20, 0.2); }
+
+    /* TAB 4: GALLERY + CHEAT CODE */
+    .filter-bar {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .filter-pill {
+      font-family: var(--font-px);
+      font-size: 7px;
+      padding: 6px 8px;
+      background: rgba(255,255,255,0.08);
+      color: var(--ink-muted);
+      border: 2px solid rgba(255,255,255,0.2);
+      cursor: pointer;
+    }
+    .filter-pill.active { background: var(--accent-2); color: #000; border-color: #fff; }
+
+    .gb-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .gb-photo-card {
+      background: #f5f5f0;
+      padding: 6px 6px 10px;
+      border: 2px solid #000;
+      box-shadow: 3px 3px 0 #000;
+      color: #111;
+    }
+    .gb-photo-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+      border: 2px solid #111;
+      transition: filter 0.25s ease;
+    }
+    .gb-gallery-grid[data-filter="dmg"] img {
+      filter: grayscale(100%) contrast(1.4) sepia(100%) hue-rotate(48deg) saturate(2.5);
+    }
+    .gb-gallery-grid[data-filter="sepia"] img {
+      filter: sepia(90%) contrast(1.15) brightness(0.95);
+    }
+    .gb-gallery-grid[data-filter="synth"] img {
+      filter: contrast(1.25) saturate(1.8) hue-rotate(-18deg);
+    }
+    .gb-photo-cap {
+      margin-top: 6px;
+      font-family: var(--font-rpg);
+      font-size: 16px;
+      text-align: center;
+      line-height: 1.1;
+    }
+    .cheat-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .cheat-input {
+      flex: 1;
+      font-family: var(--font-px);
+      font-size: 8px;
+      padding: 8px;
+      background: #060512;
+      color: var(--accent-4);
+      border: 2px solid var(--accent-4);
+      outline: none;
+      text-transform: uppercase;
     }
 
-    /* Audio Player Widget */
-    .audio-player-box {
-      width: 100%;
+    /* ============================================================
+       PHYSICAL CONSOLE CONTROLS (D-PAD, A/B, START/SELECT)
+       ============================================================ */
+    .console-controls {
+      margin-top: 20px;
+      padding: 6px 8px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: #0c0c18;
-      border: 2px solid var(--neon-cyan);
-      padding: 10px 14px;
-      margin-bottom: 16px;
-    }
-    .audio-info {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      overflow: hidden;
-    }
-    .music-note-icon {
-      font-size: 16px;
-      color: var(--neon-yellow);
-      animation: bounce-note 1.4s infinite ease-in-out;
-    }
-    @keyframes bounce-note {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-4px); }
-    }
-    .audio-title {
-      font-size: 8px;
-      color: var(--neon-cyan);
-      letter-spacing: 1px;
-      white-space: nowrap;
-    }
-    .sound-toggle-btn {
-      font-family: var(--font-arcade);
-      font-size: 8px;
-      padding: 8px 12px;
-      background: var(--neon-cyan);
-      color: var(--pixel-black);
-      border: none;
-      cursor: pointer;
-      box-shadow: inset -2px -2px 0 0 #008899, inset 2px 2px 0 0 #88ffff;
     }
 
-    /* Bottom Actions */
-    .action-panel {
-      width: 100%;
+    /* Cross D-Pad */
+    .dpad {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      flex-shrink: 0;
+    }
+    .dpad-btn {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      background: #1a1829;
+      border: 2px solid #080710;
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.16), 0 4px 0 #090812;
+      transition: transform 0.06s;
+    }
+    .dpad-btn:active { transform: translateY(2px); background: #2c2847; color: var(--accent-2); }
+    .dpad-up { top: 0; left: 35px; border-radius: 6px 6px 0 0; }
+    .dpad-down { bottom: 0; left: 35px; border-radius: 0 0 6px 6px; }
+    .dpad-left { top: 35px; left: 0; border-radius: 6px 0 0 6px; }
+    .dpad-right { top: 35px; right: 0; border-radius: 0 6px 6px 0; }
+    .dpad-center {
+      position: absolute;
+      top: 35px;
+      left: 35px;
+      width: 34px;
+      height: 34px;
+      background: #1a1829;
+      display: grid;
+      place-items: center;
+    }
+    .dpad-center::after {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #0e0d18, #232038);
+    }
+
+    /* Center Start / Select */
+    .mid-pills {
       display: flex;
       flex-direction: column;
-      gap: 12px;
       align-items: center;
-    }
-    .secondary-actions {
-      display: flex;
       gap: 10px;
-      width: 100%;
+      margin-top: 38px;
     }
-    .secondary-actions .pixel-btn {
-      flex: 1;
-      font-size: 8px;
-      padding: 12px 10px;
+    .pill-row {
+      display: flex;
+      gap: 12px;
     }
-    .retro-footer {
-      margin-top: 36px;
-      text-align: center;
+    .sys-pill-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      transform: rotate(-22deg);
+    }
+    .sys-pill {
+      width: 40px;
+      height: 13px;
+      border-radius: 99px;
+      background: #221f35;
+      border: 2px solid #0a0912;
+      box-shadow: inset 0 2px 0 rgba(255,255,255,0.2), 0 3px 0 #0a0912;
+      cursor: pointer;
+    }
+    .sys-pill:active { transform: translateY(1px); }
+    .sys-pill-label {
+      font-size: 6px;
+      letter-spacing: 0.5px;
+      color: rgba(255,255,255,0.72);
+    }
+
+    /* A & B Round Tactile Buttons */
+    .ab-cluster {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      transform: rotate(-22deg);
+      padding-right: 4px;
+    }
+    .ab-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .ab-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 3px solid #090612;
+      background: radial-gradient(circle at 30% 25%, #ff6db5, #d4126b 70%, #8f0846);
+      color: #fff;
+      font-family: var(--font-px);
+      font-size: 12px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 #090612, 0 8px 16px rgba(0, 0, 0, 0.45), inset 0 3px 4px rgba(255,255,255,0.45);
+      transition: transform 0.06s;
+    }
+    .ab-btn.b-btn {
+      background: radial-gradient(circle at 30% 25%, #6bf7ff, #00a8cc 70%, #006680);
+      color: #03151c;
+    }
+    .ab-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #090612; }
+    .ab-label {
       font-size: 7px;
-      color: var(--pixel-gray);
-      letter-spacing: 1px;
-      opacity: 0.7;
+      color: rgba(255,255,255,0.78);
+    }
+
+    /* Speaker Slits Bottom Right */
+    .speaker-grille {
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 14px;
+      padding-right: 12px;
+      transform: rotate(-26deg);
+      transform-origin: right center;
+    }
+    .speaker-grille span {
+      width: 5px;
+      height: 24px;
+      border-radius: 4px;
+      background: rgba(0, 0, 0, 0.42);
+      box-shadow: inset 1px 1px 2px rgba(0,0,0,0.8), 1px 0 0 rgba(255,255,255,0.16);
+    }
+
+    .wa-final-bar {
+      width: 100%;
+      margin-top: 8px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 420px) {
+      .console-chassis { padding: 14px 12px 22px; border-radius: 22px 22px 48px 22px; }
+      .dpad { width: 92px; height: 92px; }
+      .dpad-btn, .dpad-center { width: 30px; height: 30px; }
+      .dpad-up, .dpad-down, .dpad-center { left: 31px; }
+      .dpad-left, .dpad-right, .dpad-center { top: 31px; }
+      .ab-btn { width: 42px; height: 42px; font-size: 10px; }
     }
   </style>
 </head>
-<body>
+<body data-palette="neon">
+  <div class="retro-grid-bg" aria-hidden="true"></div>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
 
-  <div class="crt-overlay" aria-hidden="true"></div>
-  <div class="star-bg" id="star-bg" aria-hidden="true"></div>
-  <canvas id="confetti-canvas"></canvas>
+  <!-- Floating Quick Controls -->
+  <div class="top-meta-bar">
+    <button type="button" class="meta-chip" id="palette-btn" title="Ganti warna konsol">
+      🎨 SKIN: <span id="palette-label">ATOMIC NEON</span>
+    </button>
+    <button type="button" class="meta-chip" id="bgm-btn" title="Putar musik 8-bit">
+      🎵 8-BIT BGM: <span id="bgm-label">OFF</span>
+    </button>
+  </div>
 
-  <header class="arcade-header">
-    <div class="player-tag">P1: <span id="header-sender">SPECIAL GUEST</span></div>
-    <div class="score-tag">SCORE: 99999 ❤️</div>
-  </header>
-
-  <!-- STATE 1: THE HOOK -->
-  <main id="state-hook">
-    <div class="hook-badge">✦ LEVEL 1: SURPRISE BOX ✦</div>
-    <h1 class="hook-title" id="hook-title-text">
-      KAMU DAPAT KADO RAHASIA!<br>
-      <span style="color: var(--neon-cyan); font-size: 0.85em;">DARI SESEORANG SPESIAL</span>
-    </h1>
-
-    <div class="gift-container" id="gift-box-btn" role="button" aria-label="Buka Kotak Kado 8-Bit" tabindex="0">
-      <svg class="gift-box" id="gift-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <rect x="5" y="13" width="22" height="15" fill="#FF007F" />
-        <rect x="5" y="25" width="22" height="3" fill="#B30059" />
-        <rect x="24" y="13" width="3" height="15" fill="#B30059" />
-        <rect x="3" y="9" width="26" height="5" fill="#FF2A94" />
-        <rect x="3" y="13" width="26" height="1" fill="#800040" />
-        <rect x="13" y="9" width="6" height="19" fill="#FFE600" />
-        <rect x="17" y="9" width="2" height="19" fill="#CCA800" />
-        <rect x="3" y="10" width="26" height="3" fill="#FFE600" />
-        <rect x="3" y="12" width="26" height="1" fill="#CCA800" />
-        <rect x="9" y="5" width="5" height="4" fill="#FFE600" />
-        <rect x="10" y="6" width="3" height="2" fill="#0A0A14" />
-        <rect x="10" y="7" width="2" height="1" fill="#CCA800" />
-        <rect x="18" y="5" width="5" height="4" fill="#FFE600" />
-        <rect x="19" y="6" width="3" height="2" fill="#0A0A14" />
-        <rect x="19" y="7" width="2" height="1" fill="#CCA800" />
-        <rect x="14" y="6" width="4" height="4" fill="#FFF275" />
-        <rect x="15" y="7" width="2" height="2" fill="#FFE600" />
-        <rect x="7" y="15" width="2" height="2" fill="#FFFFFF" />
-        <rect x="6" y="11" width="2" height="1" fill="#FFFFFF" />
-      </svg>
+  <!-- ============================================================
+       HANDHELD RETRO CONSOLE
+       ============================================================ -->
+  <main class="console-chassis" aria-label="Konsol Kado Retro 8-Bit">
+    <div class="console-top-ridge">
+      <div class="cartridge-notch">
+        <span>◀ OFF·ON ▶</span>
+      </div>
+      <div class="ridge-lines" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <span>CART #01</span>
     </div>
 
-    <div>
-      <p class="tap-prompt">▶ PRESS / TAP TO OPEN ◀</p>
-      <p class="tap-subtext">[ KLIK KOTAK KADO DI ATAS ]</p>
+    <div class="screen-bezel">
+      <div class="bezel-top-row">
+        <div class="power-led-wrap">
+          <span class="power-led" aria-hidden="true"></span>
+          <span>BATTERY</span>
+        </div>
+        <span>DOT MATRIX WITH STEREO LOVE</span>
+      </div>
+
+      <!-- INNER PIXEL LCD SCREEN -->
+      <div class="lcd-screen">
+        <div class="lcd-hud">
+          <span class="hud-hearts" id="hud-hearts">♥♥♥♥♥</span>
+          <span id="hud-player">P2: AULIA PUTRI</span>
+          <span class="hud-score">PTS <span id="hud-score">0099</span></span>
+        </div>
+
+        <!-- STATE 1: TITLE CARTRIDGE SCREEN -->
+        <section id="screen-title">
+          <canvas id="title-scene-canvas"></canvas>
+          <div class="title-overlay-content">
+            <span class="cart-pill">★ SPECIAL EDITION CARTRIDGE ★</span>
+            <h1 class="title-logo">SUPER LOVE<br>QUEST 8-BIT</h1>
+            <p class="title-recipient" id="title-to">FOR: AULIA PUTRI ✨</p>
+
+            <button type="button" class="gift-trigger" id="open-gift-btn" aria-label="Buka Kado 8-Bit">
+              <svg class="gift-svg" viewBox="0 0 16 16" shape-rendering="crispEdges">
+                <rect x="4" y="2" width="3" height="2" fill="#ffe600"/>
+                <rect x="9" y="2" width="3" height="2" fill="#ffe600"/>
+                <rect x="7" y="3" width="2" height="2" fill="#ff9f1c"/>
+                <rect x="2" y="5" width="12" height="3" fill="#ff2e93"/>
+                <rect x="7" y="5" width="2" height="3" fill="#ffe600"/>
+                <rect x="3" y="8" width="10" height="6" fill="#d90467"/>
+                <rect x="7" y="8" width="2" height="6" fill="#ffe600"/>
+                <rect x="4" y="9" width="2" height="1" fill="#ff85c0"/>
+                <rect x="2" y="4" width="12" height="1" fill="#090617"/>
+                <rect x="2" y="14" width="12" height="1" fill="#090617"/>
+              </svg>
+            </button>
+
+            <button type="button" class="press-start-btn" id="start-cta-btn">
+              ▶ PRESS [A] TO OPEN GIFT
+            </button>
+            <p class="title-hint">TEKAN TOMBOL [A] ATAU TAP KOTAK KADO</p>
+          </div>
+        </section>
+
+        <!-- STATE 2: INTERACTIVE CARTRIDGE OS -->
+        <section id="screen-os" aria-label="Menu Kartrid Kado">
+          <nav class="os-tabs" role="tablist">
+            <button type="button" class="os-tab active" data-tab="story" role="tab"><span class="tab-ico">📜</span>STORY</button>
+            <button type="button" class="os-tab" data-tab="game" role="tab"><span class="tab-ico">🕹️</span>PLAY</button>
+            <button type="button" class="os-tab" data-tab="gacha" role="tab"><span class="tab-ico">🎰</span>GACHA</button>
+            <button type="button" class="os-tab" data-tab="vault" role="tab"><span class="tab-ico">📸</span>VAULT</button>
+          </nav>
+
+          <!-- TAB 1: RPG STORY & STATS -->
+          <div class="os-panel active" id="panel-story">
+            <div class="px-card yellow">
+              <div class="hero-stats-row">
+                <div class="avatar-box" aria-hidden="true">👑</div>
+                <div class="stat-bars">
+                  <div class="stat-name" id="card-player-name">AULIA PUTRI • LV.99</div>
+                  <div class="stat-row">
+                    <span>CUTE</span>
+                    <div class="stat-track"><div class="stat-fill" style="width:100%;background:var(--accent-1)"></div></div>
+                    <span>MAX</span>
+                  </div>
+                  <div class="stat-row">
+                    <span>LOVE</span>
+                    <div class="stat-track"><div class="stat-fill" style="width:100%;background:var(--accent-4)"></div></div>
+                    <span>∞</span>
+                  </div>
+                  <div class="stat-row">
+                    <span>MOOD</span>
+                    <div class="stat-track"><div class="stat-fill" style="width:96%;background:var(--accent-2)"></div></div>
+                    <span>999</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-card">
+              <span class="rpg-speaker" id="rpg-speaker">PLAYER 1 💌</span>
+              <div class="rpg-text"><span id="rpg-typed"></span><span class="rpg-cursor">▼</span></div>
+              <div class="rpg-footer">
+                <span id="rpg-page-label">CHAPTER 1 / 3</span>
+                <div style="display:flex;gap:6px;">
+                  <button type="button" class="px-btn ghost" id="prev-ch-btn">◀</button>
+                  <button type="button" class="px-btn cyan" id="next-ch-btn">NEXT ▶</button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="px-btn pink" id="fireworks-btn" style="flex:1;">🎆 PIXEL FIREWORKS</button>
+              <button type="button" class="px-btn green" id="goto-game-btn" style="flex:1;">🕹️ MAIN MINI-GAME</button>
+            </div>
+          </div>
+
+          <!-- TAB 2: PLAYABLE HEART CATCHER -->
+          <div class="os-panel" id="panel-game">
+            <div class="game-hud-strip">
+              <span>SCORE: <strong id="mg-score">0</strong>/100</span>
+              <span>COMBO: x<strong id="mg-combo">1</strong></span>
+              <span>HP: <strong id="mg-hp">♥♥♥</strong></span>
+            </div>
+            <canvas id="arcade-canvas" width="360" height="215"></canvas>
+            <div class="game-status-msg" id="mg-status">Geser layar atau tekan D-Pad ◄ ► untuk tangkap ♥!</div>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <button type="button" class="px-btn green" id="mg-start-btn" style="flex:1;">▶ START / RESTART</button>
+            </div>
+          </div>
+
+          <!-- TAB 3: LOVE GACHA + COUPLE QUIZ -->
+          <div class="os-panel" id="panel-gacha">
+            <div class="px-card cyan gacha-stage">
+              <div style="font-size:8px;color:var(--accent-2);margin-bottom:8px;">★ LOVE CAPSULE MACHINE ★</div>
+              <div class="gacha-machine" id="gacha-machine">
+                <div class="gacha-balls">💖💛💙<br>💚💜🧡</div>
+              </div>
+              <div class="gacha-result" id="gacha-result">
+                <span class="rarity-tag" id="gacha-rarity">READY</span>
+                <div class="gacha-text" id="gacha-text">Tekan tombol di bawah untuk tarik kapsul gombalan &amp; voucher date!</div>
+              </div>
+              <button type="button" class="px-btn yellow" id="gacha-pull-btn" style="width:100%;">
+                🎰 PULL GACHA (TERKUMPUL <span id="gacha-count">0</span>/6)
+              </button>
+            </div>
+
+            <div class="px-card pink">
+              <div style="font-size:8px;color:var(--accent-3);margin-bottom:8px;">⚔️ MINI BOSS QUIZ</div>
+              <div class="quiz-q" id="quiz-q"></div>
+              <div class="quiz-opts" id="quiz-opts"></div>
+              <div id="quiz-msg" style="margin-top:8px;font-family:var(--font-rpg);font-size:18px;color:var(--accent-4);"></div>
+            </div>
+          </div>
+
+          <!-- TAB 4: GAME BOY CAMERA GALLERY & CHEAT VAULT -->
+          <div class="os-panel" id="panel-vault">
+            <div style="font-size:8px;color:var(--accent-2);margin-bottom:8px;">📷 GAME BOY CAMERA FILTER:</div>
+            <div class="filter-bar" id="filter-bar">
+              <button type="button" class="filter-pill active" data-filter="normal">COLOR</button>
+              <button type="button" class="filter-pill" data-filter="dmg">GB GREEN</button>
+              <button type="button" class="filter-pill" data-filter="sepia">1998</button>
+              <button type="button" class="filter-pill" data-filter="synth">CYBER</button>
+            </div>
+            <div class="gb-gallery-grid" id="gb-gallery" data-filter="normal"></div>
+
+            <div class="px-card yellow">
+              <div style="font-size:8px;color:var(--accent-3);">🔐 SECRET CHEAT CODE (HINT: LOVE99)</div>
+              <div class="cheat-row">
+                <input type="text" class="cheat-input" id="cheat-input" placeholder="KETIK KODE..." maxlength="12" />
+                <button type="button" class="px-btn green" id="cheat-btn">UNLOCK</button>
+              </div>
+              <div id="cheat-output" style="margin-top:8px;font-family:var(--font-rpg);font-size:19px;color:var(--accent-2);"></div>
+            </div>
+
+            <div class="wa-final-bar">
+              <a id="wa-reply-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-btn green" style="width:100%;">
+                💬 BALAS KADO VIA WHATSAPP
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="bezel-brand">
+        <span>LOVE BOY</span>
+        <span class="color-letters"><span>C</span><span>O</span><span>L</span><span>O</span><span>R</span></span>
+      </div>
+    </div>
+
+    <!-- PHYSICAL CONSOLE CONTROLS -->
+    <div class="console-controls">
+      <div class="dpad" aria-label="D-Pad Controller">
+        <button type="button" class="dpad-btn dpad-up" data-dir="up" aria-label="Atas">▲</button>
+        <button type="button" class="dpad-btn dpad-down" data-dir="down" aria-label="Bawah">▼</button>
+        <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="Kiri">◄</button>
+        <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="Kanan">►</button>
+        <div class="dpad-center" aria-hidden="true"></div>
+      </div>
+
+      <div class="mid-pills">
+        <div class="pill-row">
+          <div class="sys-pill-wrap">
+            <button type="button" class="sys-pill" id="btn-select" aria-label="Select Skin"></button>
+            <span class="sys-pill-label">SELECT</span>
+          </div>
+          <div class="sys-pill-wrap">
+            <button type="button" class="sys-pill" id="btn-start" aria-label="Start / BGM"></button>
+            <span class="sys-pill-label">START</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="ab-cluster">
+        <div class="ab-wrap" style="margin-top:18px;">
+          <button type="button" class="ab-btn b-btn" id="btn-b" aria-label="Tombol B">B</button>
+          <span class="ab-label">FX</span>
+        </div>
+        <div class="ab-wrap">
+          <button type="button" class="ab-btn" id="btn-a" aria-label="Tombol A">A</button>
+          <span class="ab-label">OK</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="speaker-grille" aria-hidden="true">
+      <span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
   </main>
 
-  <!-- STATE 2: THE REVEAL -->
-  <section id="state-reveal" aria-live="polite">
-    <div class="reveal-header">
-      <span class="retro-badge" style="color: var(--neon-green);">⭐ QUEST COMPLETED ⭐</span>
-      <h2 class="reveal-title" id="reveal-title-text">HAPPY LEVEL UP DAY! 🎮</h2>
-    </div>
-
-    <!-- 1. MULTI-CHAPTER RPG DIALOGUE -->
-    <div class="dialogue-wrapper">
-      <div class="dialogue-box" id="dialogue-box-container">
-        <div class="dialogue-speaker-tag" id="dialogue-speaker">NPC: PLAYER 1</div>
-        <p class="dialogue-content"><span id="typewriter-content"></span><span class="cursor-prompt" id="cursor-indicator">▌</span></p>
-        <div class="dialogue-controls">
-          <span class="dialogue-page-indicator" id="dialogue-page-text">DIALOGUE 1/3</span>
-          <div class="dialogue-nav-btns">
-            <button type="button" class="dialogue-btn" id="prev-dialogue-btn">◄ PREV</button>
-            <button type="button" class="dialogue-btn" id="next-dialogue-btn">NEXT ▶</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 2. MINI ARCADE GAME: HEART CATCHER -->
-    <div class="retro-section">
-      <div class="section-title-wrap">
-        <span class="section-title">MINI GAME: CATCH THE HEARTS</span>
-        <span class="section-num">[PLAYABLE]</span>
-      </div>
-      <div class="game-box-wrap">
-        <div class="game-dashboard">
-          <span>TIME: <strong id="game-time" style="color: var(--neon-yellow);">20s</strong></span>
-          <span>HEARTS: <strong id="game-score" style="color: var(--neon-pink);">0</strong></span>
-        </div>
-        <canvas id="game-canvas" width="400" height="240"></canvas>
-        <div class="game-controls">
-          <button type="button" class="game-control-btn" id="game-start-btn">▶ START GAME</button>
-        </div>
-        <p style="font-size: 7px; color: var(--pixel-gray); margin-top: 8px;">
-          [ GESER KIRI/KANAN / SENTUH LAYAR UNTUK TANGKAP HATI! ]
-        </p>
-      </div>
-    </div>
-
-    <!-- 3. GOMBALAN MAUT GENERATOR 8-BIT -->
-    <div class="retro-section">
-      <div class="section-title-wrap">
-        <span class="section-title">MESIN GOMBALAN 10.000 WATT</span>
-        <span class="section-num">[RANDOM]</span>
-      </div>
-      <div class="gombalan-box">
-        <p style="font-size: 8px; color: var(--neon-yellow);">KLIK TOMBOL UNTUK GENERATE GOMBALAN MAUT:</p>
-        <div class="gombalan-display" id="gombalan-text">
-          "Kamu tau bedanya kamu sama game Mario Bros? Kalau Mario nyari bendera di istana, kalau kamu udah jadi pemenang di hatiku."
-        </div>
-        <button type="button" class="pixel-btn pixel-btn-yellow" id="random-gombal-btn">
-          🎲 TARIK GOMBALAN LAIN!
-        </button>
-      </div>
-    </div>
-
-    <!-- 4. PLAYER 2 STATS SHEET -->
-    <div class="retro-section">
-      <div class="section-title-wrap">
-        <span class="section-title">PLAYER 2 STATUS SHEET</span>
-        <span class="section-num">[LV. MAX]</span>
-      </div>
-      <div class="stats-card">
-        <div class="stats-header">
-          <div class="stats-avatar">👑</div>
-          <div class="stats-name-role">
-            <h3 id="stat-name">AULIA PUTRI</h3>
-            <p>CLASS: THE SOULMATE CHAMPION</p>
-          </div>
-        </div>
-        <div class="stats-grid">
-          <div class="stat-item">
-            <div class="stat-label">HAPPINESS HP</div>
-            <div class="stat-val" style="color: var(--neon-green);">9999 / 9999</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-label">SWEETNESS ATK</div>
-            <div class="stat-val" style="color: var(--neon-pink);">MAX LEVEL ✨</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-label">PATIENCE DEF</div>
-            <div class="stat-val" style="color: var(--neon-cyan);">UNBREAKABLE</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-label">SPECIAL SKILL</div>
-            <div class="stat-val" style="color: var(--neon-yellow);">BIKIN SENYUM 24/7</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 5. WORLD QUEST: MEMORY GALLERY -->
-    <div class="retro-section world-gallery">
-      <div class="section-title-wrap">
-        <span class="section-title">WORLD QUEST: OUR JOURNEY</span>
-        <span class="section-num">[3 STAGES]</span>
-      </div>
-      
-      <div class="world-tabs">
-        <button type="button" class="world-tab-btn active" data-world="0">STAGE 1-1</button>
-        <button type="button" class="world-tab-btn" data-world="1">STAGE 1-2</button>
-        <button type="button" class="world-tab-btn" data-world="2">STAGE BOSS</button>
-      </div>
-
-      <div class="world-display-card">
-        <div class="world-photo-frame">
-          <img id="world-img" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Memory Photo" />
-        </div>
-        <div class="world-caption-box">
-          <div class="world-stage-tag" id="world-tag">STAGE 1-1: FIRST SPAWN POINT</div>
-          <p class="world-desc" id="world-desc">Hari pertama kita bertemu. Masih canggung tapi senyumanmu langsung bikin hatiku berdetak kencang!</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- 6. MINI QUIZ: UJI INGATAN -->
-    <div class="retro-section">
-      <div class="section-title-wrap">
-        <span class="section-title">MINI QUIZ: UJI INGATAN</span>
-        <span class="section-num">[BONUS EXP]</span>
-      </div>
-      <div class="quiz-card">
-        <p class="quiz-question" id="quiz-question-text">
-          QUEST: Apa menu jajanan pertama kali yang kita makan berdua pas nge-date?
-        </p>
-        <div class="quiz-options">
-          <button type="button" class="quiz-option-btn" data-opt="0">A. Kopi Susu &amp; Roti Bakar</button>
-          <button type="button" class="quiz-option-btn" data-opt="1">B. Es Krim Matcha</button>
-          <button type="button" class="quiz-option-btn" data-opt="2">C. Mie Pedas Level Dewa</button>
-        </div>
-        <div class="quiz-feedback" id="quiz-feedback-box">
-          ✨ JAWABAN BENAR! +1000 LOVE EXP! Ingatanmu luar biasa, Player 2!
-        </div>
-      </div>
-    </div>
-
-    <!-- 7. SECRET CHEAT CODE BOX -->
-    <div class="cheat-box" id="cheat-box-trigger">
-      <div class="cheat-label">★ SECRET CHEAT CODE DETECTED ★</div>
-      <div class="cheat-instruction">[ TAP BOX 3 KALI UNTUK BUKA PESAN RAHASIA ]</div>
-      <div class="secret-message-revealed" id="secret-message-box">
-        "Tahukah kamu? Setiap kali kamu ketawa lepas, aku selalu bilang dalam hati: 'Aku orang paling beruntung di dunia karena punya kamu.' Love you to infinity and beyond! 👾💖"
-      </div>
-    </div>
-
-    <!-- Audio Player Widget -->
-    <div class="audio-player-box">
-      <div class="audio-info">
-        <span class="music-note-icon">🎵</span>
-        <span class="audio-title" id="bgm-title">BGM: 8-BIT ARCADE VIBES</span>
-      </div>
-      <button type="button" class="sound-toggle-btn" id="bgm-toggle-btn">
-        ▶ PLAY BGM
-      </button>
-    </div>
-
-    <!-- Bottom Actions -->
-    <div class="action-panel">
-      <div class="secondary-actions">
-        <button type="button" class="pixel-btn pixel-btn-pink" id="replay-btn">
-          🔁 BUKA LAGI
-        </button>
-        <button type="button" class="pixel-btn pixel-btn-cyan" id="share-btn">
-          💌 BALAS WA
-        </button>
-      </div>
-    </div>
-
-    <footer class="retro-footer">
-      MADE WITH ❤️ • 8-BIT DIGITAL GIFT STORY SYSTEM
-    </footer>
-  </section>
-
-  <audio id="bgm-audio" loop preload="auto">
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=8-bit-arcade-138828.mp3" type="audio/mpeg" />
-  </audio>
-
   <script>
-    const CONFIG = {
-      namaPenerima: "Aulia Putri",
-      namaPengirim: "Ilyas Satria",
-      judulLayarAwal: "ADA KADO RAHASIA UNTUKMU!",
-      judulLayarUtama: "HAPPY LEVEL UP DAY! 🎮",
-
-      dialogues: [
+    /* ============================================================
+       CUSTOMIZATION CONFIG (EDIT MUDAH UNTUK SETIAP KLIEN!)
+       ============================================================ */
+    const GIFT_CONFIG = {
+      senderName: "PLAYER 1 (ILYAS)",
+      recipientName: "AULIA PUTRI",
+      whatsappNumber: "6285722645928",
+      cheatCode: "LOVE99",
+      cheatReward: "🏆 VIP UNLOCKED: Kamu berhak klaim 1x Date Night Bebas Pilih + Es Krim Gratis kapan pun kamu mau! Screenshot layar ini ya! 💖",
+      chapters: [
         {
-          speaker: "NPC: PLAYER 1 [ILYAS]",
-          text: `Halo Aulia sayang! Selamat ulang tahun yang ke-22 ya! 🎉✨\n\nSelamat menempuh level baru dalam hidupmu. Hari ini spesial banget karena di dunia nyata, kamu sudah resmi upgrade level karaktermu jadi makin dewasa, makin bijak, dan tentu saja... makin cantik!`
+          speaker: "PLAYER 1 💌",
+          text: "Happy Special Day, kesayanganku! 🎉\nSelamat naik level jadi manusia paling keren, paling lucu, dan paling bikin kangen di server hidupku."
         },
         {
-          speaker: "NPC: MEMORY ARCHIVIST",
-          text: `Tahukah kamu? Dari semua quest dan petualangan yang pernah kita lewati, petualangan bersamamu adalah yang paling menyenangkan.\n\nDari jajan pinggir jalan, obrolan random tengah malam, sampai saling nguatin di hari-hari berat... makasih ya sudah selalu setia di sampingku sebagai Player 2 terbaik!`
+          speaker: "PLAYER 1 ✨",
+          text: "Terima kasih sudah selalu jadi co-op partner terbaik di setiap quest susah maupun senang. Kalau hidup ini game RPG, ketemu kamu itu drop item paling LEGENDARY!"
         },
         {
-          speaker: "NPC: PLAYER 1 [ILYAS]",
-          text: `Harapanku simpel tapi tulus: semoga semua mimpi besarmu dimudahkan, senyummu selalu bersinar, dan kita bisa terus main bareng sampai rambut kita memutih.\n\n"You are my favorite high score in this game called life." 💖👾`
+          speaker: "PLAYER 1 💖",
+          text: "Semoga semua mimpimu tahun ini auto-clear tanpa lag! Coba mainkan tab PLAY, tarik GACHA cinta, dan buka kode rahasia di VAULT ya! 🎮"
         }
       ],
-
-      gombalanList: [
-        "Kamu tau bedanya kamu sama game Mario Bros? Kalau Mario nyari bendera di istana, kalau kamu udah jadi pemenang di hatiku. 🏆💖",
-        "Bapak kamu teknisi listrik ya? Soalnya tatapan matamu bikin detak jantungku korslet 10.000 volt! ⚡💘",
-        "Main game tanpa kamu tuh ibarat main RPG tanpa save point: bikin putus asa dan hampa. 🎮🥺",
-        "Kamu punya peta nggak? Soalnya aku tersesat di dalam matamu dan nggak pernah mau keluar lagi. 🗺️✨",
-        "Level di game boleh tamat, tapi sayangnya aku ke kamu nggak bakal pernah ada kata 'Game Over'! 👾❤️",
-        "Kamu itu kayak power-up jamur di Mario: bikin hariku langsung tumbuh seratus kali lebih bahagia! 🍄✨"
+      gachaPool: [
+        { rarity: "LEGENDARY 💖", text: "VOUCHER: Bebas pilih makan malam & nonton bioskop akhir pekan ini — 100% ditraktir Player 1!" },
+        { rarity: "EPIC ✨", text: "GOMBALAN 8-BIT: Kamu itu kayak checkpoint di game susah—setiap dekat kamu, semua capekku langsung full HP!" },
+        { rarity: "RARE 🍦", text: "VOUCHER: Gratis Es Krim / Matcha favorit kapan pun mood lagi turun!" },
+        { rarity: "EPIC 🌙", text: "FAKTA SERVER: 99.9% RAM otak Player 1 isinya mikirin kamu, 0.1%-nya mikirin mau jajan apa bareng kamu." },
+        { rarity: "LEGENDARY 🤗", text: "VOUCHER: Peluk & dengerin curhat tanpa batas durasi (Unlimited Buff +100 Tenang)." },
+        { rarity: "RARE 🎵", text: "PLAYLIST PASS: Kamu pegang kendali penuh lagu di perjalanan kita selanjutnya!" }
       ],
-
-      worldMemories: [
+      quizzes: [
         {
-          tag: "STAGE 1-1: FIRST SPAWN POINT",
-          img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
-          desc: "Hari pertama kita bertemu. Masih canggung tapi senyumanmu langsung bikin hatiku berdetak kencang!"
+          q: "Kalau kita lagi kencan dadakan, combo paling auto bikin happy?",
+          opts: ["Jajan kuliner + keliling malam 🌙", "Nonton film sambil ngemil 🍿", "Semuanya asal bareng kamu 💖"],
+          ans: 2,
+          win: "CRITICAL HIT! Jawaban 100% akurat +50 PTS! ♥"
         },
         {
-          tag: "STAGE 1-2: THE FOOD HUNT QUEST",
-          img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
-          desc: "Eksplor kuliner tanpa henti. Ingat kan saat kita keliling cari es krim favorit sampai malam?"
-        },
-        {
-          tag: "STAGE BOSS: TOGETHER FOREVER",
-          img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
-          desc: "Menghadapi tantangan dunia berdua. Asal sama kamu, boss monster sesulit apa pun pasti bisa dikalahkan!"
+          q: "Status hubungan Player 1 & Player 2 di server ini?",
+          opts: ["Co-op Partner Selamanya ∞", "Best Couple LV.99 👑", "Dua-duanya benar! ✨"],
+          ans: 2,
+          win: "LEVEL UP! Chemistry kita tembus batas sistem! +50 PTS!"
         }
       ],
-
-      quiz: {
-        question: "QUEST: Apa menu jajanan pertama kali yang kita makan berdua pas nge-date?",
-        correctOption: 0,
-        feedbackSuccess: "✨ JAWABAN BENAR! +1000 LOVE EXP! Ingatanmu luar biasa, Player 2! ❤️",
-        feedbackFail: "❌ SALAH! Tapi tetep dapet cinta dari Player 1 kok hehe~ Coba lagi!"
-      },
-
-      urlMusik: "https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=8-bit-arcade-138828.mp3",
-      judulMusik: "BGM: 8-BIT ARCADE VIBES",
-      nomorWaBalasan: "6285722645928",
-      pesanWaBalasan: "Makasih kado 8-bitnya sayang! Suka banget sama mini game dan gombalannya! ❤️👾"
+      photos: [
+        { src: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=600&q=80", cap: "First Quest ♥" },
+        { src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=600&q=80", cap: "Sunset Level" },
+        { src: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=600&q=80", cap: "Food Hunt 🍜" },
+        { src: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=600&q=80", cap: "Co-op Forever" }
+      ]
     };
 
-    let audioCtx = null;
-    function getAudioContext() {
-      if (!audioCtx) {
-        const AudioClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioClass) audioCtx = new AudioClass();
+    /* ============================================================
+       WEB AUDIO 8-BIT CHIPTUNE SYNTHESIZER (NO EXTERNAL MP3 NEEDED)
+       ============================================================ */
+    let actx = null;
+    let bgmTimer = null;
+    let bgmOn = false;
+    let bgmStep = 0;
+
+    function ensureAudio() {
+      if (!actx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) actx = new AC();
       }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
+      if (actx && actx.state === "suspended") actx.resume();
+      return actx;
     }
 
-    function play8BitChime() {
-      try {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'square';
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.08);
-          gain.gain.setValueAtTime(0.12, ctx.currentTime + idx * 0.08);
-          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.08 + 0.25);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + idx * 0.08);
-          osc.stop(ctx.currentTime + idx * 0.08 + 0.28);
+    function beep(freq, dur = 0.08, type = "square", vol = 0.07, delay = 0) {
+      const ctx = ensureAudio();
+      if (!ctx) return;
+      const t = ctx.currentTime + delay;
+      const osc = ctx.createOscillator();
+      const g = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.01);
+    }
+
+    function playFanfare() {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => beep(f, 0.14, "square", 0.08, i * 0.08));
+    }
+
+    // Sweet 8-bit melody loop
+    const MELODY = [
+      523.25, 659.25, 783.99, 659.25, 880, 783.99, 659.25, 587.33,
+      523.25, 659.25, 783.99, 1046.5, 987.77, 880, 783.99, 0
+    ];
+    function toggleBgm() {
+      bgmOn = !bgmOn;
+      const btn = document.getElementById("bgm-btn");
+      const lbl = document.getElementById("bgm-label");
+      btn.classList.toggle("playing", bgmOn);
+      lbl.textContent = bgmOn ? "ON" : "OFF";
+      if (bgmOn) {
+        ensureAudio();
+        bgmTimer = setInterval(() => {
+          const note = MELODY[bgmStep % MELODY.length];
+          if (note > 0) {
+            beep(note, 0.16, "square", 0.045);
+            if (bgmStep % 2 === 0) beep(note / 2, 0.18, "triangle", 0.05);
+          }
+          bgmStep++;
+        }, 210);
+      } else {
+        clearInterval(bgmTimer);
+      }
+    }
+
+    /* ============================================================
+       GLOBAL SCORE & PIXEL CONFETTI FX
+       ============================================================ */
+    let totalScore = 99;
+    function addScore(pts) {
+      totalScore += pts;
+      document.getElementById("hud-score").textContent = String(totalScore).padStart(4, "0");
+    }
+
+    const fxCanvas = document.getElementById("fx-canvas");
+    const fxCtx = fxCanvas.getContext("2d");
+    let particles = [];
+    function resizeFx() {
+      fxCanvas.width = window.innerWidth;
+      fxCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeFx);
+    resizeFx();
+
+    function burstPixels(x = window.innerWidth / 2, y = window.innerHeight / 2, count = 42) {
+      const colors = ["#ff2e93", "#00f0ff", "#ffe600", "#39ff14", "#ffffff"];
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const sp = 2.5 + Math.random() * 6.5;
+        particles.push({
+          x, y,
+          vx: Math.cos(a) * sp,
+          vy: Math.sin(a) * sp - 2.5,
+          size: 5 + Math.floor(Math.random() * 5),
+          color: colors[i % colors.length],
+          life: 1
         });
-      } catch (err) {}
-    }
-
-    function playTypeBlip() {
-      try {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'triangle';
-        osc.frequency.setValueAtTime(600 + Math.random() * 200, ctx.currentTime);
-        gain.gain.setValueAtTime(0.03, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.04);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime);
-        osc.stop(ctx.currentTime + 0.04);
-      } catch (e) {}
-    }
-
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("header-sender").textContent = CONFIG.namaPengirim.toUpperCase();
-      document.getElementById("stat-name").textContent = CONFIG.namaPenerima.toUpperCase();
-      document.getElementById("hook-title-text").innerHTML = `
-        ${CONFIG.judulLayarAwal}<br>
-        <span style="color: var(--neon-cyan); font-size: 0.85em;">UNTUK: ${CONFIG.namaPenerima.toUpperCase()}</span>
-      `;
-      document.getElementById("reveal-title-text").textContent = CONFIG.judulLayarUtama;
-      document.getElementById("bgm-title").textContent = CONFIG.judulMusik;
-
-      const stateHook = document.getElementById("state-hook");
-      const stateReveal = document.getElementById("state-reveal");
-      const giftBoxBtn = document.getElementById("gift-box-btn");
-      const giftSvg = document.getElementById("gift-svg");
-      const typewriterContent = document.getElementById("typewriter-content");
-      const dialogueSpeaker = document.getElementById("dialogue-speaker");
-      const dialoguePageText = document.getElementById("dialogue-page-text");
-      const prevDialogueBtn = document.getElementById("prev-dialogue-btn");
-      const nextDialogueBtn = document.getElementById("next-dialogue-btn");
-      const replayBtn = document.getElementById("replay-btn");
-      const shareBtn = document.getElementById("share-btn");
-
-      const bgmAudio = document.getElementById("bgm-audio");
-      const bgmToggleBtn = document.getElementById("bgm-toggle-btn");
-      let isPlayingBgm = false;
-      if (CONFIG.urlMusik) bgmAudio.src = CONFIG.urlMusik;
-
-      function toggleBgm() {
-        getAudioContext();
-        if (isPlayingBgm) {
-          bgmAudio.pause();
-          isPlayingBgm = false;
-          bgmToggleBtn.textContent = "▶ PLAY BGM";
-        } else {
-          bgmAudio.play().then(() => {
-            isPlayingBgm = true;
-            bgmToggleBtn.textContent = "⏸ PAUSE BGM";
-          }).catch(() => {});
-        }
       }
-      bgmToggleBtn.addEventListener("click", toggleBgm);
+    }
 
-      let currentDialogueIndex = 0;
-      let typewriterTimer = null;
-      let isTyping = false;
+    function loopFx() {
+      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      particles = particles.filter(p => p.life > 0.02);
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.life -= 0.018;
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        fxCtx.fillStyle = p.color;
+        fxCtx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+      }
+      fxCtx.globalAlpha = 1;
+      requestAnimationFrame(loopFx);
+    }
+    loopFx();
 
-      function renderDialogue(index) {
-        clearInterval(typewriterTimer);
-        const item = CONFIG.dialogues[index];
-        dialogueSpeaker.textContent = item.speaker;
-        dialoguePageText.textContent = `DIALOGUE ${index + 1}/${CONFIG.dialogues.length}`;
-        typewriterContent.textContent = "";
-        isTyping = true;
-        let charIdx = 0;
+    /* ============================================================
+       STATE 1: PIXEL SKYLINE & STARFIELD CANVAS ON TITLE SCREEN
+       ============================================================ */
+    const titleCanvas = document.getElementById("title-scene-canvas");
+    const tCtx = titleCanvas.getContext("2d");
+    const titleStars = Array.from({ length: 34 }, () => ({
+      x: Math.random(), y: Math.random() * 0.65,
+      s: Math.random() > 0.7 ? 3 : 2, p: Math.random() * Math.PI * 2
+    }));
 
-        typewriterTimer = setInterval(() => {
-          if (charIdx < item.text.length) {
-            typewriterContent.textContent += item.text.charAt(charIdx);
-            if (charIdx % 2 === 0 && item.text.charAt(charIdx) !== " " && item.text.charAt(charIdx) !== "\n") {
-              playTypeBlip();
+    function drawTitleScene(time) {
+      if (document.getElementById("screen-title").style.display === "none") return;
+      const w = titleCanvas.width = titleCanvas.offsetWidth || 380;
+      const h = titleCanvas.height = titleCanvas.offsetHeight || 370;
+
+      // Pixel sunset gradient bands
+      const bands = ["#0d0b24", "#1b1240", "#36185c", "#5e1f6e", "#201338"];
+      const bh = Math.ceil(h / bands.length);
+      bands.forEach((c, i) => { tCtx.fillStyle = c; tCtx.fillRect(0, i * bh, w, bh + 1); });
+
+      // Twinkling pixel stars
+      titleStars.forEach(st => {
+        const alpha = 0.35 + 0.65 * Math.abs(Math.sin(time * 0.002 + st.p));
+        tCtx.fillStyle = `rgba(255, 240, 180, ${alpha.toFixed(2)})`;
+        tCtx.fillRect(Math.floor(st.x * w), Math.floor(st.y * h), st.s, st.s);
+      });
+
+      // Pixel silhouette mountains / castle blocks at bottom
+      tCtx.fillStyle = "#0b091c";
+      for (let x = 0; x < w; x += 18) {
+        const mh = 26 + Math.floor(Math.sin(x * 0.05) * 14 + Math.cos(x * 0.13) * 10);
+        tCtx.fillRect(x, h - mh, 18, mh);
+      }
+      // Glowing pixel windows
+      tCtx.fillStyle = "#ffe600";
+      for (let x = 10; x < w - 10; x += 36) {
+        tCtx.fillRect(x, h - 18, 4, 4);
+      }
+      requestAnimationFrame(drawTitleScene);
+    }
+    requestAnimationFrame(drawTitleScene);
+
+    /* ============================================================
+       PALETTE SWITCHER & INIT CONTENT
+       ============================================================ */
+    const PALETTES = [
+      { id: "neon", label: "ATOMIC NEON" },
+      { id: "dmg", label: "GAME BOY 1989" },
+      { id: "sakura", label: "SAKURA 8-BIT" }
+    ];
+    let paletteIdx = 0;
+    function cyclePalette() {
+      paletteIdx = (paletteIdx + 1) % PALETTES.length;
+      document.body.setAttribute("data-palette", PALETTES[paletteIdx].id);
+      document.getElementById("palette-label").textContent = PALETTES[paletteIdx].label;
+      beep(660, 0.06, "square", 0.06);
+    }
+
+    document.getElementById("hud-player").textContent = "P2: " + GIFT_CONFIG.recipientName;
+    document.getElementById("title-to").textContent = "FOR: " + GIFT_CONFIG.recipientName + " ✨";
+    document.getElementById("card-player-name").textContent = GIFT_CONFIG.recipientName + " • LV.99";
+    document.getElementById("wa-reply-btn").href =
+      `https://wa.me/${GIFT_CONFIG.whatsappNumber}?text=${encodeURIComponent("Makasih kado Game Boy 8-Bit nyaa! Seru banget aku udah mainin semuanya 💖🎮")}`;
+
+    /* ============================================================
+       TRANSITION STATE 1 -> STATE 2
+       ============================================================ */
+    let isOpened = false;
+    function openCartridge() {
+      if (isOpened) return;
+      isOpened = true;
+      playFanfare();
+      burstPixels(window.innerWidth / 2, window.innerHeight * 0.4, 65);
+      document.getElementById("screen-title").style.display = "none";
+      document.getElementById("screen-os").classList.add("active");
+      addScore(100);
+      renderChapter(0);
+    }
+
+    document.getElementById("open-gift-btn").addEventListener("click", openCartridge);
+    document.getElementById("start-cta-btn").addEventListener("click", openCartridge);
+
+    /* ============================================================
+       TAB SWITCHING
+       ============================================================ */
+    const TAB_ORDER = ["story", "game", "gacha", "vault"];
+    let currentTab = "story";
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll(".os-tab").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".os-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tabId));
+      beep(520, 0.05, "square", 0.05);
+    }
+    document.querySelectorAll(".os-tab").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById("goto-game-btn").addEventListener("click", () => {
+      switchTab("game");
+      startMiniGame();
+    });
+
+    /* ============================================================
+       TAB 1: RPG DIALOGUE TYPEWRITER
+       ============================================================ */
+    let chIdx = 0;
+    let typeTimer = null;
+    function renderChapter(idx) {
+      chIdx = (idx + GIFT_CONFIG.chapters.length) % GIFT_CONFIG.chapters.length;
+      const ch = GIFT_CONFIG.chapters[chIdx];
+      document.getElementById("rpg-speaker").textContent = ch.speaker;
+      document.getElementById("rpg-page-label").textContent = `CHAPTER ${chIdx + 1} / ${GIFT_CONFIG.chapters.length}`;
+      const el = document.getElementById("rpg-typed");
+      el.textContent = "";
+      clearInterval(typeTimer);
+      let i = 0;
+      typeTimer = setInterval(() => {
+        el.textContent += ch.text.charAt(i);
+        if (i % 4 === 0) beep(760 + (i % 3) * 60, 0.025, "square", 0.02);
+        i++;
+        if (i >= ch.text.length) clearInterval(typeTimer);
+      }, 24);
+    }
+    document.getElementById("prev-ch-btn").addEventListener("click", () => renderChapter(chIdx - 1));
+    document.getElementById("next-ch-btn").addEventListener("click", () => renderChapter(chIdx + 1));
+    document.getElementById("fireworks-btn").addEventListener("click", () => {
+      playFanfare();
+      burstPixels(window.innerWidth * 0.35, window.innerHeight * 0.35, 36);
+      burstPixels(window.innerWidth * 0.65, window.innerHeight * 0.3, 36);
+      addScore(25);
+    });
+
+    /* ============================================================
+       TAB 2: HEART CATCHER 8-BIT MINI-GAME
+       ============================================================ */
+    const mgCanvas = document.getElementById("arcade-canvas");
+    const mgCtx = mgCanvas.getContext("2d");
+    let mgRunning = false;
+    let mgPlayerX = 155;
+    let mgScore = 0;
+    let mgCombo = 1;
+    let mgHp = 3;
+    let mgItems = [];
+    let mgMoveDir = 0;
+    let mgSpawnTick = 0;
+    let mgWon = false;
+
+    function startMiniGame() {
+      mgRunning = true;
+      mgWon = false;
+      mgScore = 0;
+      mgCombo = 1;
+      mgHp = 3;
+      mgItems = [];
+      mgPlayerX = 155;
+      updateMgHud();
+      document.getElementById("mg-status").textContent = "Tangkap ♥ (+10) & ★ (+30), hindari ⚡!";
+      beep(660, 0.08, "square", 0.07);
+    }
+
+    function updateMgHud() {
+      document.getElementById("mg-score").textContent = mgScore;
+      document.getElementById("mg-combo").textContent = mgCombo;
+      document.getElementById("mg-hp").textContent = "♥".repeat(Math.max(0, mgHp)) || "KO";
+    }
+
+    mgCanvas.addEventListener("pointermove", (e) => {
+      if (!mgRunning) return;
+      const r = mgCanvas.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * mgCanvas.width;
+      mgPlayerX = Math.max(0, Math.min(mgCanvas.width - 48, x - 24));
+    });
+    mgCanvas.addEventListener("pointerdown", (e) => {
+      if (!mgRunning) startMiniGame();
+      const r = mgCanvas.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * mgCanvas.width;
+      mgPlayerX = Math.max(0, Math.min(mgCanvas.width - 48, x - 24));
+    });
+    document.getElementById("mg-start-btn").addEventListener("click", startMiniGame);
+
+    function drawMiniGame() {
+      mgCtx.fillStyle = "#070614";
+      mgCtx.fillRect(0, 0, mgCanvas.width, mgCanvas.height);
+
+      // Grid lines
+      mgCtx.strokeStyle = "rgba(0, 240, 255, 0.08)";
+      for (let x = 0; x < mgCanvas.width; x += 24) {
+        mgCtx.beginPath(); mgCtx.moveTo(x, 0); mgCtx.lineTo(x, mgCanvas.height); mgCtx.stroke();
+      }
+
+      if (mgRunning) {
+        mgPlayerX = Math.max(0, Math.min(mgCanvas.width - 48, mgPlayerX + mgMoveDir * 5.2));
+        mgSpawnTick++;
+        if (mgSpawnTick % 26 === 0) {
+          const rnd = Math.random();
+          const kind = rnd < 0.16 ? "star" : rnd < 0.36 ? "bomb" : "heart";
+          mgItems.push({
+            x: 14 + Math.random() * (mgCanvas.width - 28),
+            y: -14,
+            vy: 2.2 + Math.random() * 1.8,
+            kind
+          });
+        }
+
+        for (let i = mgItems.length - 1; i >= 0; i--) {
+          const it = mgItems[i];
+          it.y += it.vy;
+          // Collision with basket
+          if (it.y >= 174 && it.y <= 202 && it.x >= mgPlayerX - 8 && it.x <= mgPlayerX + 56) {
+            if (it.kind === "bomb") {
+              mgHp--;
+              mgCombo = 1;
+              beep(150, 0.18, "sawtooth", 0.08);
+              if (mgHp <= 0) {
+                mgRunning = false;
+                document.getElementById("mg-status").textContent = "GAME OVER! Klik START untuk coba lagi 💪";
+              }
+            } else {
+              const pts = it.kind === "star" ? 30 : 10;
+              mgScore += pts;
+              mgCombo++;
+              addScore(pts);
+              beep(it.kind === "star" ? 1046 : 784, 0.08, "square", 0.07);
+              if (mgScore >= 100 && !mgWon) {
+                mgWon = true;
+                mgRunning = false;
+                playFanfare();
+                burstPixels(window.innerWidth / 2, window.innerHeight / 2, 65);
+                document.getElementById("mg-status").textContent = "🏆 CLEAR! Kode rahasia di VAULT adalah: " + GIFT_CONFIG.cheatCode;
+              }
             }
-            charIdx++;
-          } else {
-            clearInterval(typewriterTimer);
-            isTyping = false;
+            updateMgHud();
+            mgItems.splice(i, 1);
+            continue;
           }
-        }, 30);
+          if (it.y > mgCanvas.height + 16) mgItems.splice(i, 1);
+        }
       }
 
-      nextDialogueBtn.addEventListener("click", () => {
-        if (isTyping) {
-          clearInterval(typewriterTimer);
-          typewriterContent.textContent = CONFIG.dialogues[currentDialogueIndex].text;
-          isTyping = false;
-          return;
-        }
-        if (currentDialogueIndex < CONFIG.dialogues.length - 1) {
-          currentDialogueIndex++;
-          renderDialogue(currentDialogueIndex);
-        }
+      // Render falling items
+      mgCtx.font = "18px monospace";
+      mgCtx.textAlign = "center";
+      mgItems.forEach(it => {
+        mgCtx.fillText(it.kind === "star" ? "⭐" : it.kind === "bomb" ? "⚡" : "💖", it.x, it.y);
       });
 
-      prevDialogueBtn.addEventListener("click", () => {
-        if (currentDialogueIndex > 0) {
-          currentDialogueIndex--;
-          renderDialogue(currentDialogueIndex);
-        }
-      });
+      // Render player pixel paddle
+      mgCtx.fillStyle = "#00f0ff";
+      mgCtx.fillRect(mgPlayerX, 184, 48, 12);
+      mgCtx.fillStyle = "#ffffff";
+      mgCtx.fillRect(mgPlayerX + 4, 186, 40, 4);
+      mgCtx.fillStyle = "#ff2e93";
+      mgCtx.fillRect(mgPlayerX + 18, 188, 12, 6);
 
-      function openGift() {
-        giftSvg.classList.add("shake-it");
-        play8BitChime();
-        if (!isPlayingBgm) {
-          bgmAudio.play().then(() => {
-            isPlayingBgm = true;
-            bgmToggleBtn.textContent = "⏸ PAUSE BGM";
-          }).catch(() => {});
-        }
-        setTimeout(() => {
-          stateHook.classList.add("fade-out");
-          firePixelConfetti();
-          setTimeout(() => {
-            stateHook.style.display = "none";
-            stateReveal.classList.add("active");
-            window.scrollTo({ top: 0, behavior: "smooth" });
-            renderDialogue(0);
-          }, 450);
-        }, 500);
+      if (!mgRunning && !mgWon && mgHp === 3) {
+        mgCtx.fillStyle = "rgba(0,0,0,0.55)";
+        mgCtx.fillRect(36, 68, 288, 66);
+        mgCtx.strokeStyle = "#ffe600";
+        mgCtx.lineWidth = 2;
+        mgCtx.strokeRect(36, 68, 288, 66);
+        mgCtx.fillStyle = "#ffe600";
+        mgCtx.font = "11px 'Press Start 2P', monospace";
+        mgCtx.fillText("HEART CATCHER 8-BIT", 180, 96);
+        mgCtx.fillStyle = "#ffffff";
+        mgCtx.font = "8px 'Press Start 2P', monospace";
+        mgCtx.fillText("TAP START TO PLAY!", 180, 118);
       }
-      giftBoxBtn.addEventListener("click", openGift);
 
-      replayBtn.addEventListener("click", () => {
-        clearInterval(typewriterTimer);
-        stateReveal.classList.remove("active");
-        stateHook.style.display = "flex";
-        stateHook.classList.remove("fade-out");
-        giftSvg.classList.remove("shake-it");
-        currentDialogueIndex = 0;
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+      requestAnimationFrame(drawMiniGame);
+    }
+    drawMiniGame();
 
-      shareBtn.addEventListener("click", () => {
-        const text = encodeURIComponent(CONFIG.pesanWaBalasan);
-        const waUrl = `https://wa.me/${CONFIG.nomorWaBalasan}?text=${text}`;
-        window.open(waUrl, "_blank");
-      });
+    /* ============================================================
+       TAB 3: GACHA MACHINE & QUIZ
+       ============================================================ */
+    const collectedGacha = new Set();
+    document.getElementById("gacha-pull-btn").addEventListener("click", () => {
+      const m = document.getElementById("gacha-machine");
+      m.classList.add("shaking");
+      beep(420, 0.06, "square", 0.06);
+      beep(580, 0.06, "square", 0.06, 0.08);
+      setTimeout(() => {
+        m.classList.remove("shaking");
+        const idx = Math.floor(Math.random() * GIFT_CONFIG.gachaPool.length);
+        const item = GIFT_CONFIG.gachaPool[idx];
+        collectedGacha.add(idx);
+        document.getElementById("gacha-rarity").textContent = item.rarity;
+        document.getElementById("gacha-text").textContent = item.text;
+        document.getElementById("gacha-count").textContent = collectedGacha.size;
+        addScore(30);
+        playFanfare();
+        burstPixels(window.innerWidth / 2, window.innerHeight * 0.45, 28);
+      }, 420);
+    });
 
-      // Gombalan Maut Generator
-      const gombalBtn = document.getElementById("random-gombal-btn");
-      const gombalText = document.getElementById("gombalan-text");
-      gombalBtn.addEventListener("click", () => {
-        playTypeBlip();
-        const rand = CONFIG.gombalanList[Math.floor(Math.random() * CONFIG.gombalanList.length)];
-        gombalText.textContent = rand;
-      });
-
-      // World Gallery Tabs
-      const worldTabBtns = document.querySelectorAll(".world-tab-btn");
-      const worldImg = document.getElementById("world-img");
-      const worldTag = document.getElementById("world-tag");
-      const worldDesc = document.getElementById("world-desc");
-
-      worldTabBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          worldTabBtns.forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          const idx = parseInt(btn.dataset.world);
-          const data = CONFIG.worldMemories[idx];
-          worldImg.src = data.img;
-          worldTag.textContent = data.tag;
-          worldDesc.textContent = data.desc;
-          playTypeBlip();
+    let qIdx = 0;
+    function renderQuiz() {
+      const q = GIFT_CONFIG.quizzes[qIdx % GIFT_CONFIG.quizzes.length];
+      document.getElementById("quiz-q").textContent = `Q${(qIdx % GIFT_CONFIG.quizzes.length) + 1}: ${q.q}`;
+      const wrap = document.getElementById("quiz-opts");
+      wrap.innerHTML = "";
+      document.getElementById("quiz-msg").textContent = "";
+      q.opts.forEach((opt, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "quiz-opt";
+        b.textContent = `▶ ${opt}`;
+        b.addEventListener("click", () => {
+          b.classList.add("correct");
+          document.getElementById("quiz-msg").textContent = q.win;
+          addScore(50);
+          playFanfare();
+          setTimeout(() => { qIdx++; renderQuiz(); }, 1600);
         });
+        wrap.appendChild(b);
       });
+    }
+    renderQuiz();
 
-      // Mini Quiz
-      const quizOptionBtns = document.querySelectorAll(".quiz-option-btn");
-      const quizFeedback = document.getElementById("quiz-feedback-box");
-      quizOptionBtns.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const chosen = parseInt(btn.dataset.opt);
-          quizFeedback.style.display = "block";
-          if (chosen === CONFIG.quiz.correctOption) {
-            quizFeedback.style.color = "var(--neon-green)";
-            quizFeedback.textContent = CONFIG.quiz.feedbackSuccess;
-            play8BitChime();
-          } else {
-            quizFeedback.style.color = "var(--neon-pink)";
-            quizFeedback.textContent = CONFIG.quiz.feedbackFail;
-          }
-        });
+    /* ============================================================
+       TAB 4: GAME BOY CAMERA GALLERY & CHEAT CODE
+       ============================================================ */
+    const galleryEl = document.getElementById("gb-gallery");
+    GIFT_CONFIG.photos.forEach(ph => {
+      const card = document.createElement("div");
+      card.className = "gb-photo-card";
+      card.innerHTML = `<img src="${ph.src}" alt="${ph.cap}" loading="lazy"/><div class="gb-photo-cap">${ph.cap}</div>`;
+      galleryEl.appendChild(card);
+    });
+
+    document.querySelectorAll(".filter-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        galleryEl.setAttribute("data-filter", btn.dataset.filter);
+        beep(600, 0.05, "square", 0.05);
       });
+    });
 
-      // Cheat Code
-      const cheatBox = document.getElementById("cheat-box-trigger");
-      const secretBox = document.getElementById("secret-message-box");
-      let tapCount = 0;
-      cheatBox.addEventListener("click", () => {
-        tapCount++;
-        playTypeBlip();
-        if (tapCount >= 3) {
-          secretBox.style.display = "block";
-          play8BitChime();
-        }
-      });
-
-      // Mini Arcade Game Logic
-      initHeartGame();
-
-      // Stars
-      const starBg = document.getElementById("star-bg");
-      for (let i = 0; i < 35; i++) {
-        const star = document.createElement("div");
-        star.className = "star";
-        star.style.left = `${Math.random() * 100}%`;
-        star.style.top = `${Math.random() * 100}%`;
-        star.style.animationDelay = `${Math.random() * 3}s`;
-        if (Math.random() > 0.5) {
-          star.style.background = "var(--neon-pink)";
-          star.style.boxShadow = "0 0 4px var(--neon-pink)";
-        }
-        starBg.appendChild(star);
+    document.getElementById("cheat-btn").addEventListener("click", () => {
+      const val = document.getElementById("cheat-input").value.trim().toUpperCase();
+      const out = document.getElementById("cheat-output");
+      if (val === GIFT_CONFIG.cheatCode.toUpperCase()) {
+        out.textContent = GIFT_CONFIG.cheatReward;
+        addScore(500);
+        playFanfare();
+        burstPixels(window.innerWidth / 2, window.innerHeight * 0.4, 70);
+      } else {
+        out.textContent = "✖ KODE SALAH! Coba ketik LOVE99 atau menangin Mini-Game di tab PLAY!";
+        beep(180, 0.14, "sawtooth", 0.07);
       }
     });
 
-    // Heart Catcher Canvas Game
-    function initHeartGame() {
-      const canvas = document.getElementById("game-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      const startBtn = document.getElementById("game-start-btn");
-      const scoreDisplay = document.getElementById("game-score");
-      const timeDisplay = document.getElementById("game-time");
+    /* ============================================================
+       PHYSICAL CONSOLE BUTTON BINDINGS + KEYBOARD SUPPORT
+       ============================================================ */
+    document.getElementById("palette-btn").addEventListener("click", cyclePalette);
+    document.getElementById("btn-select").addEventListener("click", cyclePalette);
+    document.getElementById("bgm-btn").addEventListener("click", toggleBgm);
+    document.getElementById("btn-start").addEventListener("click", () => {
+      if (!isOpened) openCartridge();
+      else toggleBgm();
+    });
+    document.getElementById("btn-a").addEventListener("click", () => {
+      if (!isOpened) { openCartridge(); return; }
+      if (currentTab === "story") renderChapter(chIdx + 1);
+      else if (currentTab === "game" && !mgRunning) startMiniGame();
+      else if (currentTab === "gacha") document.getElementById("gacha-pull-btn").click();
+      else beep(880, 0.06, "square", 0.06);
+    });
+    document.getElementById("btn-b").addEventListener("click", () => {
+      burstPixels(window.innerWidth / 2, window.innerHeight * 0.4, 34);
+      beep(740, 0.06, "triangle", 0.08);
+    });
 
-      let isRunning = false;
-      let score = 0;
-      let timeLeft = 20;
-      let timerInterval = null;
-      let animFrameId = null;
-
-      const basket = {
-        x: canvas.width / 2 - 25,
-        y: canvas.height - 30,
-        width: 50,
-        height: 16,
-        color: "#39ff14"
-      };
-
-      let items = [];
-
-      function spawnItem() {
-        items.push({
-          x: Math.random() * (canvas.width - 20) + 10,
-          y: -10,
-          size: 14,
-          speed: Math.random() * 2 + 2,
-          char: Math.random() > 0.2 ? "❤️" : "⭐"
-        });
-      }
-
-      function updateAndRender() {
-        ctx.fillStyle = "#090918";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Draw Player Basket (8-bit cart)
-        ctx.fillStyle = basket.color;
-        ctx.fillRect(basket.x, basket.y, basket.width, basket.height);
-        ctx.fillStyle = "#ffffff";
-        ctx.font = "10px monospace";
-        ctx.fillText("BASKET", basket.x + 6, basket.y + 12);
-
-        // Move and draw items
-        for (let i = items.length - 1; i >= 0; i--) {
-          const item = items[i];
-          item.y += item.speed;
-
-          ctx.font = "16px monospace";
-          ctx.fillText(item.char, item.x - 8, item.y);
-
-          // Check collision
-          if (
-            item.y >= basket.y &&
-            item.y <= basket.y + basket.height + 10 &&
-            item.x >= basket.x - 10 &&
-            item.x <= basket.x + basket.width + 10
-          ) {
-            score += (item.char === "⭐" ? 3 : 1);
-            scoreDisplay.textContent = score;
-            playTypeBlip();
-            items.splice(i, 1);
-            continue;
-          }
-
-          if (item.y > canvas.height + 20) {
-            items.splice(i, 1);
-          }
+    // D-Pad controls (tab nav + mini-game smooth movement)
+    document.querySelectorAll(".dpad-btn").forEach(btn => {
+      const dir = btn.dataset.dir;
+      btn.addEventListener("pointerdown", () => {
+        if (currentTab === "game" && mgRunning) {
+          if (dir === "left") mgMoveDir = -1;
+          if (dir === "right") mgMoveDir = 1;
+        } else if (isOpened) {
+          const i = TAB_ORDER.indexOf(currentTab);
+          if (dir === "left") switchTab(TAB_ORDER[(i - 1 + 4) % 4]);
+          if (dir === "right") switchTab(TAB_ORDER[(i + 1) % 4]);
+          if (dir === "up" && currentTab === "story") renderChapter(chIdx - 1);
+          if (dir === "down" && currentTab === "story") renderChapter(chIdx + 1);
         }
-
-        if (Math.random() < 0.05) spawnItem();
-
-        if (isRunning) animFrameId = requestAnimationFrame(updateAndRender);
-      }
-
-      function handleMove(clientX) {
-        const rect = canvas.getBoundingClientRect();
-        const scaleX = canvas.width / rect.width;
-        const targetX = (clientX - rect.left) * scaleX - basket.width / 2;
-        basket.x = Math.max(0, Math.min(canvas.width - basket.width, targetX));
-      }
-
-      canvas.addEventListener("mousemove", (e) => { if (isRunning) handleMove(e.clientX); });
-      canvas.addEventListener("touchmove", (e) => {
-        if (isRunning && e.touches[0]) {
-          handleMove(e.touches[0].clientX);
-          e.preventDefault();
-        }
-      }, { passive: false });
-
-      startBtn.addEventListener("click", () => {
-        if (isRunning) return;
-        isRunning = true;
-        score = 0;
-        timeLeft = 20;
-        items = [];
-        scoreDisplay.textContent = "0";
-        timeDisplay.textContent = "20s";
-        startBtn.textContent = "BERMAIN...";
-        startBtn.disabled = true;
-
-        timerInterval = setInterval(() => {
-          timeLeft--;
-          timeDisplay.textContent = `${timeLeft}s`;
-          if (timeLeft <= 0) {
-            clearInterval(timerInterval);
-            isRunning = false;
-            cancelAnimationFrame(animFrameId);
-            startBtn.disabled = false;
-            startBtn.textContent = "MAIN LAGI!";
-            play8BitChime();
-            alert(`🎉 GAME OVER! Kamu berhasil mengumpulkan ${score} hati cinta! Player 1 makin sayang sama kamu! ❤️`);
-          }
-        }, 1000);
-
-        updateAndRender();
       });
-    }
+      const stopMove = () => { mgMoveDir = 0; };
+      btn.addEventListener("pointerup", stopMove);
+      btn.addEventListener("pointerleave", stopMove);
+      btn.addEventListener("pointercancel", stopMove);
+    });
 
-    function firePixelConfetti() {
-      const canvas = document.getElementById("confetti-canvas");
-      const ctx = canvas.getContext("2d");
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const colors = ["#39ff14", "#ff007f", "#00f0ff", "#ffe600", "#ffffff"];
-      const particles = [];
-      for (let i = 0; i < 80; i++) {
-        particles.push({
-          x: canvas.width / 2 + (Math.random() * 60 - 30),
-          y: canvas.height / 2 + (Math.random() * 60 - 30),
-          size: Math.floor(Math.random() * 6) + 4,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          vx: (Math.random() - 0.5) * 12,
-          vy: (Math.random() - 0.5) * 16 - 6,
-          gravity: 0.28,
-          alpha: 1,
-          decay: Math.random() * 0.015 + 0.008
-        });
-      }
-      function render() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        let active = 0;
-        particles.forEach((p) => {
-          if (p.alpha > 0) {
-            active++;
-            p.x += p.vx;
-            p.y += p.vy;
-            p.vy += p.gravity;
-            p.alpha -= p.decay;
-            ctx.fillStyle = p.color;
-            ctx.globalAlpha = Math.max(0, p.alpha);
-            ctx.fillRect(Math.floor(p.x), Math.floor(p.y), p.size, p.size);
-          }
-        });
-        if (active > 0) requestAnimationFrame(render);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      }
-      render();
-    }
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") mgMoveDir = -1;
+      if (e.key === "ArrowRight") mgMoveDir = 1;
+      if (e.key === "Enter" && !isOpened) openCartridge();
+    });
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") mgMoveDir = 0;
+    });
   </script>
 </body>
 </html>

@@ -520,30 +520,56 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(10, 12, 18, 0.85);
-      backdrop-filter: blur(10px);
+      background: rgba(10, 12, 18, 0.72);
+      backdrop-filter: blur(6px);
       z-index: 100;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 18px;
     }
+    .modal-overlay.lobby-glass {
+      background: radial-gradient(circle at 50% 40%, rgba(15, 22, 42, 0.18), rgba(10, 14, 28, 0.58));
+      backdrop-filter: blur(2px);
+    }
     .modal-overlay.active {
       display: flex;
     }
 
     .roblox-modal-card {
-      background: #232733;
-      border: 4px solid #3d4458;
-      border-radius: 24px;
+      background: rgba(27, 31, 46, 0.9);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 3px solid rgba(255, 255, 255, 0.18);
+      border-radius: 26px;
       width: 100%;
-      max-width: 480px;
+      max-width: 460px;
       max-height: 90vh;
       overflow-y: auto;
-      padding: 24px 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+      padding: 22px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
       position: relative;
       animation: popup-scale 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    .color-swatch-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .color-swatch {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .color-swatch:hover { transform: scale(1.12); }
+    .color-swatch.selected {
+      border-color: #ffffff;
+      transform: scale(1.18);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.65);
     }
     @keyframes popup-scale {
       from { transform: scale(0.85); opacity: 0; }
@@ -742,10 +768,7 @@
     <span id="partner-nametag-text">Pasangan</span>
   </div>
 
-  <!-- Audio Player -->
-  <audio id="bgm-audio" loop preload="auto">
-    <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3?filename=cozy-lofi-song-10904.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- Built-in Cozy Lo-Fi Web Audio BGM (zero external 403 issues) -->
 
   <!-- ========================================================
        ROBLOX HUD OVERLAY
@@ -789,6 +812,15 @@
           <span>⭐</span>
           <span id="star-count-text">0 / 7 Selesai</span>
         </div>
+        <button type="button" class="hud-pill-btn" id="sky-toggle-btn" title="Ganti Suasana Langit (Pagi/Senja/Malam)">
+          <span id="sky-btn-label">☀️ Pagi</span>
+        </button>
+        <button type="button" class="hud-pill-btn" id="firework-emote-btn" title="Kembang Api & Hati 3D">
+          <span>🎆 Hati</span>
+        </button>
+        <button type="button" class="hud-pill-btn" id="polaroid-snap-btn" title="Ambil Foto Polaroid 3D">
+          <span>📸 Foto</span>
+        </button>
         <button type="button" class="hud-pill-btn" id="hat-toggle-btn" title="Ganti Aksesoris Topi">
           <span id="hat-btn-icon">👒</span>
           <span id="hat-btn-label">Topi</span>
@@ -864,21 +896,31 @@
   <!-- ========================================================
        MODAL 0: MABAR COUPLE LOBBY (Login / Role Selection)
        ======================================================== -->
-  <div class="modal-overlay active" id="mabar-lobby-modal">
-    <div class="roblox-modal-card" style="text-align: center; max-width: 440px;">
-      <div style="font-size: 42px; margin-bottom: 6px;">🏡❤️</div>
-      <span class="modal-header-tag" style="background: #ff4081; color: #fff;">COUPLE MABAR EDITION</span>
+  <div class="modal-overlay lobby-glass active" id="mabar-lobby-modal">
+    <div class="roblox-modal-card" style="text-align: center; max-width: 420px;">
+      <div style="font-size: 38px; margin-bottom: 4px;">🏡💖✨</div>
+      <span class="modal-header-tag" style="background: linear-gradient(90deg, #ff4081, #ff9100); color: #fff;">COUPLE MABAR 3D EDITION</span>
       <h3 class="modal-title" style="margin-bottom: 6px;">Blox Memory House</h3>
-      <p style="color: #a0aec0; font-size: 13px; line-height: 1.5; margin-bottom: 18px;">
-        Jelajahi rumah kenangan virtual 3D berdua secara real-time! Si pemberi hadiah bisa menjadi tour guide untuk pasangan tersayang.
+      <p style="color: #cbd5e1; font-size: 12.5px; line-height: 1.5; margin-bottom: 14px;">
+        Jelajahi rumah kenangan 3D berdua real-time! Ganti suasana Pagi/Senja/Malam, lempar kembang api &amp; foto Polaroid bareng.
       </p>
 
       <!-- Step 1: Input Name -->
-      <div style="text-align: left; margin-bottom: 14px;">
-        <label for="player-name-input" style="display: block; font-size: 12px; font-weight: 700; color: #e2e8f0; margin-bottom: 6px;">
-          Nama Kamu di Game:
+      <div style="text-align: left; margin-bottom: 12px;">
+        <label for="player-name-input" style="display: block; font-size: 11.5px; font-weight: 700; color: #e2e8f0; margin-bottom: 5px;">
+          Nama Kamu &amp; Warna Baju Avatar:
         </label>
-        <input type="text" id="player-name-input" class="chat-input" style="width: 100%; padding: 10px 14px; font-size: 14px;" value="Ilyas (Tour Guide)" maxlength="20" />
+        <input type="text" id="player-name-input" class="chat-input" style="width: 100%; padding: 9px 12px; font-size: 13.5px;" value="Ilyas (Tour Guide)" maxlength="20" />
+      </div>
+
+      <!-- Outfit Color Swatches -->
+      <div class="color-swatch-row" id="lobby-color-picker" aria-label="Pilih warna baju avatar">
+        <button type="button" class="color-swatch selected" data-color="#00b0ff" style="background:#00b0ff;" title="Sky Blue"></button>
+        <button type="button" class="color-swatch" data-color="#ec407a" style="background:#ec407a;" title="Sakura Pink"></button>
+        <button type="button" class="color-swatch" data-color="#00e676" style="background:#00e676;" title="Mint Green"></button>
+        <button type="button" class="color-swatch" data-color="#ab47bc" style="background:#ab47bc;" title="Violet"></button>
+        <button type="button" class="color-swatch" data-color="#ff9100" style="background:#ff9100;" title="Sunset Gold"></button>
+        <button type="button" class="color-swatch" data-color="#263238" style="background:#263238;" title="Midnight"></button>
       </div>
 
       <!-- If URL has ?room=... auto-detected Guest Mode -->
@@ -993,7 +1035,7 @@
       <h3 class="modal-title">Kue Kenangan &amp; Doa Indah</h3>
 
       <div class="modal-photo-wrapper" style="aspect-ratio: 16 / 9;">
-        <img src="https://images.unsplash.com/photo-1535141192574-5d4897c13136?auto=format&fit=crop&w=800&q=80" alt="Birthday Cake" />
+        <img src="https://images.unsplash.com/photo-1558301211-0d8c8ddee6ec?auto=format&fit=crop&w=800&q=80" alt="Birthday Cake" />
       </div>
 
       <div class="modal-desc-box">
@@ -1026,6 +1068,23 @@
       <div id="quiz-feedback" style="display:none; margin-bottom:14px; font-weight:700; color:#00e676; font-size:13px; text-align:center;">
         Jawaban kamu 100% bener! Kamu emang paling peka sedunia! ❤️
       </div>
+    </div>
+  </div>
+
+  <!-- ========================================================
+       MODAL 6: POLAROID 3D SNAPSHOT PREVIEW
+       ======================================================== -->
+  <div class="modal-overlay" id="polaroid-modal">
+    <div class="roblox-modal-card" style="text-align: center; max-width: 420px;">
+      <button type="button" class="modal-close-btn" id="polaroid-modal-close">✕</button>
+      <span class="modal-header-tag" style="background: #00e676; color: #000;">📸 POLAROID KENANGAN 3D</span>
+      <h3 class="modal-title">Momen Manis Tersimpan!</h3>
+      <div style="background:#fff;padding:10px 10px 16px;border-radius:10px;margin-bottom:16px;box-shadow:0 12px 30px rgba(0,0,0,0.4);">
+        <img id="polaroid-preview-img" src="" alt="Polaroid 3D Snapshot" style="width:100%;border-radius:4px;display:block;" />
+      </div>
+      <a id="polaroid-download-btn" href="#" download="blox-memory-polaroid.png" class="roblox-btn roblox-btn-gold">
+        <span>⬇️ Download Foto Polaroid</span>
+      </a>
     </div>
   </div>
 
@@ -1362,7 +1421,7 @@ Happy Anniversary / Birthday, my favorite player! Let's explore forever together
     let isMabarConnected = false;
 
     const canvas = document.getElementById('webgl-canvas');
-    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
@@ -1801,7 +1860,8 @@ Happy Anniversary / Birthday, my favorite player! Let's explore forever together
 
       const skinMat = new THREE.MeshStandardMaterial({ color: '#ffd200', roughness: 0.4 });
       const faceMat = new THREE.MeshBasicMaterial({ map: createRobloxFaceTexture(myRole === 'guest') });
-      const shirtMat = new THREE.MeshStandardMaterial({ color: myRole === 'host' ? '#00b0ff' : '#ec407a', roughness: 0.5 });
+      const shirtMat = new THREE.MeshStandardMaterial({ color: window.mySelectedShirtColor || (myRole === 'host' ? '#00b0ff' : '#ec407a'), roughness: 0.5 });
+      window.playerShirtMat = shirtMat;
       const pantsMat = new THREE.MeshStandardMaterial({ color: myRole === 'host' ? '#1e88e5' : '#7b1fa2', roughness: 0.5 });
 
       head = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), [skinMat, skinMat, skinMat, skinMat, faceMat, skinMat]);
@@ -1853,6 +1913,7 @@ Happy Anniversary / Birthday, my favorite player! Let's explore forever together
 
       const pFaceMat = new THREE.MeshBasicMaterial({ map: createRobloxFaceTexture(myRole === 'host') });
       const pShirtMat = new THREE.MeshStandardMaterial({ color: myRole === 'host' ? '#ec407a' : '#00b0ff', roughness: 0.5 });
+      window.partnerShirtMat = pShirtMat;
       const pPantsMat = new THREE.MeshStandardMaterial({ color: myRole === 'host' ? '#7b1fa2' : '#1e88e5', roughness: 0.5 });
 
       const pHead = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.9, 0.9), [skinMat, skinMat, skinMat, skinMat, pFaceMat, skinMat]);
@@ -2230,7 +2291,8 @@ Happy Anniversary / Birthday, my favorite player! Let's explore forever together
           type: 'handshake',
           name: myPlayerName,
           role: myRole,
-          hatIndex: currentHatIndex
+          hatIndex: currentHatIndex,
+          shirtColor: window.mySelectedShirtColor || null
         });
 
         updateMabarHUD(true, `Mabar: ${partnerName} ❤️`);
@@ -2247,8 +2309,18 @@ Happy Anniversary / Birthday, my favorite player! Let's explore forever together
         } else if (data.type === 'handshake') {
           partnerName = data.name || "Pasangan";
           partnerRole = data.role || (myRole === 'host' ? 'guest' : 'host');
+          if (data.shirtColor && window.partnerShirtMat) {
+            window.partnerShirtMat.color.set(data.shirtColor);
+          }
           updatePartnerVisuals(data.hatIndex);
           updateMabarHUD(true, `Mabar: ${partnerName} ❤️`);
+        } else if (data.type === 'sky_mode') {
+          applySkyMode(data.mode, false);
+        } else if (data.type === 'emote_burst') {
+          spawn3DHeartBurst(partnerGroup.position);
+          spawnConfettiBlast();
+          playInteractChime();
+          showToast(`${partnerName} melempar kembang api cinta! 🎆❤️`, '✨');
         } else if (data.type === 'chat') {
           showPartnerChatMessage(data.text);
         } else if (data.type === 'hat') {
@@ -2646,21 +2718,25 @@ Happy Anniversary / Birthday, my favorite player! Let's explore forever together
       }
     }
 
-    // --- BGM Audio Toggle ---
-    const bgmAudio = document.getElementById('bgm-audio');
+    // --- BGM Cozy Lo-Fi Web Audio Synth Toggle ---
     const bgmBtn = document.getElementById('bgm-toggle-btn');
     let isAudioPlaying = false;
+    let lofiTimer = null;
+    let lofiStep = 0;
+    const LOFI_NOTES = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 293.66, 349.23, 440.0, 523.25, 440.0, 349.23];
     bgmBtn.addEventListener('click', () => {
       getAudioCtx();
       if (isAudioPlaying) {
-        bgmAudio.pause();
+        clearInterval(lofiTimer);
         isAudioPlaying = false;
         bgmBtn.innerHTML = '<span>🎵 Musik</span>';
       } else {
-        bgmAudio.play().then(() => {
-          isAudioPlaying = true;
-          bgmBtn.innerHTML = '<span>⏸ Pause</span>';
-        }).catch(() => {});
+        isAudioPlaying = true;
+        bgmBtn.innerHTML = '<span>⏸ Pause</span>';
+        playSoundTone(LOFI_NOTES[lofiStep++ % LOFI_NOTES.length], 'sine', 0.65, 0.06);
+        lofiTimer = setInterval(() => {
+          playSoundTone(LOFI_NOTES[lofiStep++ % LOFI_NOTES.length], 'sine', 0.7, 0.055);
+        }, 580);
       }
     });
 
@@ -2755,13 +2831,21 @@ Happy Anniversary / Birthday, my favorite player! Let's explore forever together
         }
       }
 
-      // Camera Orbit Position Follow
-      const camTargetX = player.position.x + cameraDist * Math.sin(cameraYaw) * Math.cos(cameraPitch);
-      const camTargetY = Math.max(0.6, player.position.y + cameraDist * Math.sin(cameraPitch) + 1.6);
-      const camTargetZ = player.position.z + cameraDist * Math.cos(cameraYaw) * Math.cos(cameraPitch);
+      // Camera Orbit Position Follow (with gentle cinematic orbit while in Lobby)
+      const lobbyOpen = document.getElementById('mabar-lobby-modal').classList.contains('active');
+      if (lobbyOpen) {
+        const t = performance.now() * 0.00028;
+        camera.position.lerp(new THREE.Vector3(Math.sin(t) * 14, 7.2, 23 + Math.cos(t) * 5.5), 0.06);
+        camera.lookAt(0, 3.2, 6);
+      } else {
+        const camTargetX = player.position.x + cameraDist * Math.sin(cameraYaw) * Math.cos(cameraPitch);
+        const camTargetY = Math.max(0.6, player.position.y + cameraDist * Math.sin(cameraPitch) + 1.6);
+        const camTargetZ = player.position.z + cameraDist * Math.cos(cameraYaw) * Math.cos(cameraPitch);
 
-      camera.position.lerp(new THREE.Vector3(camTargetX, camTargetY, camTargetZ), 0.12);
-      camera.lookAt(player.position.x, player.position.y + 1.8, player.position.z);
+        camera.position.lerp(new THREE.Vector3(camTargetX, camTargetY, camTargetZ), 0.12);
+        camera.lookAt(player.position.x, player.position.y + 1.8, player.position.z);
+      }
+      update3DHeartParticles();
 
       // Remote Partner Smooth Position Lerp & Animation
       if (partnerGroup && partnerGroup.visible) {
@@ -2833,6 +2917,157 @@ Happy Anniversary / Birthday, my favorite player! Let's explore forever together
       updateConfetti();
       renderer.render(scene, camera);
     }
+
+    // ========================================================
+    // CREATIVE UPGRADES: OUTFIT COLOR, SKYBOX, 3D EMOTE, POLAROID
+    // ========================================================
+    window.mySelectedShirtColor = '#00b0ff';
+    document.querySelectorAll('#lobby-color-picker .color-swatch').forEach((swatch) => {
+      swatch.addEventListener('click', () => {
+        document.querySelectorAll('#lobby-color-picker .color-swatch').forEach(s => s.classList.remove('selected'));
+        swatch.classList.add('selected');
+        window.mySelectedShirtColor = swatch.dataset.color;
+        if (window.playerShirtMat) window.playerShirtMat.color.set(window.mySelectedShirtColor);
+        playSoundTone(620, 'sine', 0.08, 0.08);
+      });
+    });
+
+    // Night Starfield Dome
+    const nightStarsGroup = new THREE.Group();
+    const starMat = new THREE.MeshBasicMaterial({ color: 0xfff8d6 });
+    const starGeo = new THREE.BoxGeometry(0.28, 0.28, 0.28);
+    for (let i = 0; i < 150; i++) {
+      const s = new THREE.Mesh(starGeo, starMat);
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.random() * Math.PI * 0.42;
+      const r = 68;
+      s.position.set(r * Math.sin(phi) * Math.cos(theta), 12 + r * Math.cos(phi) * 0.55, r * Math.sin(phi) * Math.sin(theta));
+      nightStarsGroup.add(s);
+    }
+    nightStarsGroup.visible = false;
+    scene.add(nightStarsGroup);
+
+    const SKY_MODES = [
+      { id: 'day', label: '☀️ Pagi', bg: '#7ec0ee', fog: '#a0d2f5', amb: 0xfff5ea, ambI: 0.78, sun: 0xfffaed, sunI: 0.95, lampI: 1.1, stars: false },
+      { id: 'sunset', label: '🌅 Senja', bg: '#f48c72', fog: '#f6a88a', amb: 0xffd1b3, ambI: 0.68, sun: 0xff8a50, sunI: 0.85, lampI: 1.7, stars: false },
+      { id: 'night', label: '🌙 Malam', bg: '#0c132b', fog: '#141e42', amb: 0x6b7db3, ambI: 0.42, sun: 0x8ea8ff, sunI: 0.35, lampI: 2.5, stars: true }
+    ];
+    let currentSkyIdx = 0;
+
+    function applySkyMode(modeIndex, broadcast = true) {
+      currentSkyIdx = modeIndex % SKY_MODES.length;
+      const m = SKY_MODES[currentSkyIdx];
+      scene.background.set(m.bg);
+      scene.fog.color.set(m.fog);
+      ambientLight.color.setHex(m.amb);
+      ambientLight.intensity = m.ambI;
+      sunLight.color.setHex(m.sun);
+      sunLight.intensity = m.sunI;
+      outdoorLampLight.intensity = m.lampI;
+      roomPointLight.intensity = m.lampI + 0.3;
+      nightStarsGroup.visible = m.stars;
+      document.getElementById('sky-btn-label').textContent = m.label;
+      if (broadcast && conn && conn.open) {
+        conn.send({ type: 'sky_mode', mode: currentSkyIdx });
+      }
+    }
+
+    document.getElementById('sky-toggle-btn').addEventListener('click', () => {
+      applySkyMode((currentSkyIdx + 1) % SKY_MODES.length, true);
+      playInteractChime();
+      showToast(`Suasana langit berubah ke ${SKY_MODES[currentSkyIdx].label}!`, '✨');
+    });
+
+    // 3D Floating Hearts & Fireworks Particle System
+    const heartParticles3D = [];
+    function spawn3DHeartBurst(originVec) {
+      const palette = [0xff4081, 0xffd740, 0x00e5ff, 0xff80ab, 0x69f0ae];
+      for (let i = 0; i < 22; i++) {
+        const mat = new THREE.MeshBasicMaterial({ color: palette[i % palette.length] });
+        const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(0.18, 0), mat);
+        mesh.position.set(originVec.x, originVec.y + 2.6, originVec.z);
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.05 + Math.random() * 0.12;
+        scene.add(mesh);
+        heartParticles3D.push({
+          mesh,
+          vx: Math.cos(angle) * speed,
+          vy: 0.1 + Math.random() * 0.14,
+          vz: Math.sin(angle) * speed,
+          life: 1.0
+        });
+      }
+    }
+
+    function update3DHeartParticles() {
+      for (let i = heartParticles3D.length - 1; i >= 0; i--) {
+        const p = heartParticles3D[i];
+        p.mesh.position.x += p.vx;
+        p.mesh.position.y += p.vy;
+        p.mesh.position.z += p.vz;
+        p.vy -= 0.004;
+        p.mesh.rotation.y += 0.12;
+        p.life -= 0.018;
+        p.mesh.scale.setScalar(Math.max(0.01, p.life));
+        if (p.life <= 0) {
+          scene.remove(p.mesh);
+          p.mesh.geometry.dispose();
+          p.mesh.material.dispose();
+          heartParticles3D.splice(i, 1);
+        }
+      }
+    }
+
+    document.getElementById('firework-emote-btn').addEventListener('click', () => {
+      spawn3DHeartBurst(player.position);
+      spawnConfettiBlast();
+      playInteractChime();
+      sendChatMessage('Kembang api cinta untukmu! 🎆❤️');
+      if (conn && conn.open) conn.send({ type: 'emote_burst' });
+    });
+
+    // Polaroid 3D Snapshot Capture
+    document.getElementById('polaroid-snap-btn').addEventListener('click', () => {
+      renderer.render(scene, camera);
+      const snap = document.createElement('canvas');
+      snap.width = 760;
+      snap.height = 600;
+      const sctx = snap.getContext('2d');
+      sctx.fillStyle = '#fffdf9';
+      sctx.fillRect(0, 0, snap.width, snap.height);
+
+      // Draw 3D scene center-cropped into Polaroid window
+      const srcW = canvas.width, srcH = canvas.height;
+      const targetW = 700, targetH = 460;
+      const srcAspect = srcW / srcH;
+      const dstAspect = targetW / targetH;
+      let sx = 0, sy = 0, sw = srcW, sh = srcH;
+      if (srcAspect > dstAspect) {
+        sw = srcH * dstAspect;
+        sx = (srcW - sw) / 2;
+      } else {
+        sh = srcW / dstAspect;
+        sy = (srcH - sh) / 2;
+      }
+      sctx.drawImage(canvas, sx, sy, sw, sh, 30, 30, targetW, targetH);
+
+      sctx.fillStyle = '#222228';
+      sctx.font = '700 24px Fredoka, sans-serif';
+      sctx.textAlign = 'center';
+      sctx.fillText(`Blox Memory House • ${myPlayerName} ❤️`, snap.width / 2, 540);
+      sctx.fillStyle = '#777788';
+      sctx.font = '500 14px Plus Jakarta Sans, sans-serif';
+      sctx.fillText(new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }), snap.width / 2, 570);
+
+      const dataUrl = snap.toDataURL('image/png');
+      document.getElementById('polaroid-preview-img').src = dataUrl;
+      document.getElementById('polaroid-download-btn').href = dataUrl;
+      document.getElementById('polaroid-modal').classList.add('active');
+      playInteractChime();
+    });
+    document.getElementById('polaroid-modal-close').addEventListener('click', () => {
+      document.getElementById('polaroid-modal').classList.remove('active');
+    });
 
     animate();
 

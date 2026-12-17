@@ -3,17 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>CYBERPUNK DECRYPT // Y2K Classified Gift &amp; Mission Logs</title>
-
-  <!-- Google Fonts: Orbitron (Sci-Fi HUD) & Space Mono (Hacker Terminal) -->
+  <title>NEURAL_LOVE.OS // v2.077 Cyberpunk Y2K Gift</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-
   <style>
-    /* ========================================================
-       1. CSS RESET & CYBERPUNK COLOR PALETTE
-       ======================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -22,1498 +16,1135 @@
     }
 
     :root {
-      --bg-dark: #020205;
-      --bg-surface: #0a0c16;
-      --bg-panel: rgba(10, 12, 24, 0.88);
-
-      --neon-cyan: #00ffff;
-      --neon-magenta: #ff007f;
-      --neon-yellow: #fcee0a;
-      --neon-green: #00ff66;
-      --neon-purple: #9d00ff;
-
-      --text-white: #ffffff;
-      --text-muted: #8d9bb0;
-      --text-dim: #45536b;
-
-      --font-hud: 'Orbitron', monospace, sans-serif;
-      --font-mono: 'Space Mono', monospace, courier;
-
-      --glow-cyan: 0 0 12px rgba(0, 255, 255, 0.7), 0 0 30px rgba(0, 255, 255, 0.35);
-      --glow-magenta: 0 0 12px rgba(255, 0, 127, 0.7), 0 0 30px rgba(255, 0, 127, 0.35);
-      --glow-yellow: 0 0 12px rgba(252, 238, 10, 0.7), 0 0 30px rgba(252, 238, 10, 0.35);
+      --void: #03030a;
+      --panel: rgba(9, 12, 26, 0.86);
+      --panel-solid: #0a0e1f;
+      --cyan: #00f5ff;
+      --magenta: #ff007f;
+      --yellow: #fcee0a;
+      --green: #00ff88;
+      --chrome: linear-gradient(135deg, #ffffff 0%, #8ffbff 40%, #ff85c8 75%, #ffffff 100%);
+      --ink: #f4f7ff;
+      --muted: #8b9bb8;
+      --hud: 'Orbitron', sans-serif;
+      --mono: 'Space Mono', monospace;
     }
 
-    html {
-      scroll-behavior: smooth;
-      background-color: var(--bg-dark);
-    }
-
-    body {
-      background-color: var(--bg-dark);
-      color: var(--text-white);
-      font-family: var(--font-mono);
+    html, body {
       min-height: 100vh;
+      width: 100%;
+      background: var(--void);
+      color: var(--ink);
+      font-family: var(--mono);
       overflow-x: hidden;
-      line-height: 1.6;
-      -webkit-font-smoothing: antialiased;
-      background-image: 
-        linear-gradient(rgba(0, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 32px 32px;
-      background-position: center center;
+      line-height: 1.55;
     }
 
-    ::selection {
-      background: var(--neon-magenta);
-      color: #fff;
-    }
-
-    .crt-vignette {
+    /* Live Matrix Rain Background */
+    #matrix-canvas {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 999;
-      background: 
-        repeating-linear-gradient(
-          rgba(0, 0, 0, 0) 0px,
-          rgba(0, 0, 0, 0) 2px,
-          rgba(0, 0, 0, 0.28) 2px,
-          rgba(0, 0, 0, 0.28) 4px
-        ),
-        radial-gradient(circle at center, transparent 60%, rgba(0, 0, 0, 0.85) 100%);
-    }
-
-    /* Glitch text effect */
-    .glitch-text {
-      position: relative;
-      display: inline-block;
-    }
-    .glitch-text::before,
-    .glitch-text::after {
-      content: attr(data-text);
-      position: absolute;
-      top: 0;
-      left: 0;
       width: 100%;
       height: 100%;
-    }
-    .glitch-text::before {
-      left: 2px;
-      text-shadow: -2px 0 var(--neon-magenta);
-      clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
-      animation: glitch-anim-1 3s infinite linear alternate-reverse;
-    }
-    .glitch-text::after {
-      left: -2px;
-      text-shadow: 2px 0 var(--neon-cyan);
-      clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
-      animation: glitch-anim-2 2.5s infinite linear alternate-reverse;
-    }
-    @keyframes glitch-anim-1 {
-      0% { clip-path: polygon(0 15%, 100% 15%, 100% 30%, 0 30%); transform: translate(-2px, 0); }
-      20% { clip-path: polygon(0 60%, 100% 60%, 100% 75%, 0 75%); transform: translate(1px, 0); }
-      40% { clip-path: polygon(0 5%, 100% 5%, 100% 20%, 0 20%); transform: translate(-1px, 0); }
-      60% { clip-path: polygon(0 80%, 100% 80%, 100% 95%, 0 95%); transform: translate(2px, 0); }
-      80% { clip-path: polygon(0 40%, 100% 40%, 100% 55%, 0 55%); transform: translate(-2px, 0); }
-      100% { clip-path: polygon(0 0, 100% 0, 100% 15%, 0 15%); transform: translate(0, 0); }
-    }
-    @keyframes glitch-anim-2 {
-      0% { clip-path: polygon(0 65%, 100% 65%, 100% 80%, 0 80%); transform: translate(2px, 0); }
-      25% { clip-path: polygon(0 25%, 100% 25%, 100% 40%, 0 40%); transform: translate(-2px, 0); }
-      50% { clip-path: polygon(0 75%, 100% 75%, 100% 90%, 0 90%); transform: translate(1px, 0); }
-      75% { clip-path: polygon(0 10%, 100% 10%, 100% 25%, 0 25%); transform: translate(-1px, 0); }
-      100% { clip-path: polygon(0 45%, 100% 45%, 100% 60%, 0 60%); transform: translate(0, 0); }
+      z-index: 0;
+      opacity: 0.28;
+      pointer-events: none;
     }
 
-    .screen-flash {
+    .cyber-vignette {
       position: fixed;
       inset: 0;
-      background: var(--neon-cyan);
-      opacity: 0;
+      z-index: 1;
       pointer-events: none;
-      z-index: 1000;
+      background:
+        radial-gradient(circle at 18% 15%, rgba(0, 245, 255, 0.14), transparent 45%),
+        radial-gradient(circle at 82% 80%, rgba(255, 0, 127, 0.16), transparent 48%),
+        repeating-linear-gradient(0deg, transparent 0 2px, rgba(0, 0, 0, 0.22) 2px 4px);
     }
-    .screen-flash.flash-now {
-      animation: flash-glitch 0.45s ease-out forwards;
+
+    .flash-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+      background: var(--cyan);
+      opacity: 0;
     }
-    @keyframes flash-glitch {
-      0% { opacity: 0.9; filter: invert(1); }
-      30% { opacity: 0.3; background: var(--neon-magenta); }
-      60% { opacity: 0.7; background: #fff; }
+    .flash-layer.boom { animation: glitch-flash 0.45s ease-out forwards; }
+    @keyframes glitch-flash {
+      0% { opacity: 0.88; background: var(--cyan); }
+      35% { opacity: 0.5; background: var(--magenta); }
+      65% { opacity: 0.7; background: #fff; }
       100% { opacity: 0; }
     }
 
-    /* Cut Corner Utilities */
-    .hud-cut-corners {
-      clip-path: polygon(
-        0 14px,
-        14px 0,
-        calc(100% - 14px) 0,
-        100% 14px,
-        100% calc(100% - 14px),
-        calc(100% - 14px) 100%,
-        14px 100%,
-        0 calc(100% - 14px)
-      );
-    }
-    .hud-cut-corner-br {
-      clip-path: polygon(
-        0 0,
-        100% 0,
-        100% calc(100% - 18px),
-        calc(100% - 18px) 100%,
-        0 100%
-      );
-    }
-
-    /* Buttons */
-    .cyber-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      font-family: var(--font-hud);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      padding: 16px 28px;
-      background: var(--neon-cyan);
-      color: #000;
-      border: none;
-      cursor: pointer;
-      box-shadow: var(--glow-cyan);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      clip-path: polygon(
-        12px 0,
-        100% 0,
-        100% calc(100% - 12px),
-        calc(100% - 12px) 100%,
-        0 100%,
-        0 12px
-      );
-    }
-    .cyber-btn:hover {
-      background: #80ffff;
-      transform: translateY(-2px);
-      box-shadow: 0 0 25px rgba(0, 255, 255, 0.8), 0 0 50px rgba(0, 255, 255, 0.5);
-    }
-    .cyber-btn-magenta {
-      background: var(--neon-magenta);
-      color: #fff;
-      box-shadow: var(--glow-magenta);
-    }
-    .cyber-btn-magenta:hover {
-      background: #ff3399;
-      box-shadow: 0 0 25px rgba(255, 0, 127, 0.8), 0 0 50px rgba(255, 0, 127, 0.5);
-    }
-    .cyber-btn-outline {
-      background: transparent;
-      color: var(--neon-cyan);
-      border: 1px solid var(--neon-cyan);
-      box-shadow: inset 0 0 10px rgba(0, 255, 255, 0.15), 0 0 10px rgba(0, 255, 255, 0.25);
-    }
-    .cyber-btn-outline:hover {
-      background: rgba(0, 255, 255, 0.12);
-      color: #fff;
-    }
-
-    /* HUD Topbar */
-    .hud-topbar {
-      position: relative;
-      z-index: 20;
+    /* Top System Bar */
+    .sys-bar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
       width: 100%;
-      max-width: 600px;
+      background: rgba(3, 5, 14, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0, 245, 255, 0.25);
+    }
+    .sys-bar-inner {
+      max-width: 620px;
       margin: 0 auto;
-      padding: 16px 20px 8px;
+      padding: 10px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      border-bottom: 1px solid rgba(0, 255, 255, 0.15);
+      gap: 8px;
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
     }
-    .hud-topbar .sys-id {
-      color: var(--neon-cyan);
+    .sys-brand {
       display: flex;
       align-items: center;
-      gap: 6px;
-    }
-    .hud-topbar .sys-dot {
-      width: 7px;
-      height: 7px;
-      background: var(--neon-green);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--neon-green);
-      animation: pulse-dot 1.2s infinite ease-in-out;
-    }
-    @keyframes pulse-dot {
-      0%, 100% { opacity: 0.4; }
-      50% { opacity: 1; }
-    }
-    .hud-topbar .security-status {
-      color: var(--neon-yellow);
-      font-family: var(--font-hud);
+      gap: 7px;
+      font-family: var(--hud);
+      color: var(--cyan);
       font-weight: 700;
     }
-
-    /* Section Separator */
-    .hud-section {
-      width: 100%;
-      margin-bottom: 28px;
-    }
-    .hud-section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(0, 255, 255, 0.2);
-      padding-bottom: 6px;
-      margin-bottom: 14px;
-    }
-    .hud-section-title {
-      font-family: var(--font-hud);
-      font-size: 10px;
-      color: var(--neon-cyan);
-      letter-spacing: 0.18em;
-    }
-    .hud-section-meta {
-      font-size: 8px;
-      color: var(--neon-yellow);
-    }
-
-    /* ========================================================
-       2. STATE 1: TERMINAL
-       ======================================================== */
-    #state-terminal {
-      position: relative;
-      z-index: 10;
-      min-height: 85vh;
-      max-width: 540px;
-      margin: 0 auto;
-      padding: 30px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      transition: opacity 0.4s ease, transform 0.4s ease;
-    }
-    #state-terminal.hidden-state {
-      opacity: 0;
-      transform: scale(0.96) translateY(-20px);
-      pointer-events: none;
-      display: none;
-    }
-    .terminal-window {
-      background: rgba(5, 7, 14, 0.92);
-      border: 1px solid var(--neon-green);
-      box-shadow: 0 0 20px rgba(0, 255, 102, 0.2), inset 0 0 15px rgba(0, 255, 102, 0.05);
-      border-radius: 4px;
-      overflow: hidden;
-      margin-bottom: 28px;
-    }
-    .terminal-header {
-      background: rgba(0, 255, 102, 0.12);
-      border-bottom: 1px solid var(--neon-green);
-      padding: 10px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 10px;
-      color: var(--neon-green);
-      letter-spacing: 0.1em;
-      font-weight: 700;
-    }
-    .terminal-dots {
-      display: flex;
-      gap: 5px;
-    }
-    .terminal-dots span {
+    .sys-dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--neon-green);
-      opacity: 0.6;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      animation: blink-dot 1.2s infinite;
     }
-    .terminal-body {
-      padding: 20px 18px;
-      min-height: 220px;
-      font-size: 12px;
-      color: var(--neon-green);
-      line-height: 1.8;
-      font-family: var(--font-mono);
-      text-shadow: 0 0 6px rgba(0, 255, 102, 0.5);
+    @keyframes blink-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+    .synth-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      background: rgba(0, 245, 255, 0.08);
+      border: 1px solid var(--cyan);
+      color: var(--cyan);
+      font-family: var(--hud);
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+      transition: all 0.2s;
     }
-    .terminal-line {
-      opacity: 0;
-      transform: translateX(-4px);
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      margin-bottom: 4px;
-    }
-    .terminal-line.printed {
-      opacity: 1;
-      transform: translateX(0);
-    }
-    .terminal-cursor {
-      display: inline-block;
-      width: 8px;
-      height: 14px;
-      background: var(--neon-green);
-      margin-left: 4px;
-      vertical-align: middle;
-      animation: blink 0.7s infinite;
-    }
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
-    }
-    .terminal-action-area {
-      text-align: center;
-    }
-    .decrypt-warning {
-      font-size: 10px;
-      color: var(--neon-magenta);
-      letter-spacing: 0.16em;
-      margin-top: 14px;
-      text-shadow: 0 0 8px rgba(255, 0, 127, 0.5);
+    .synth-pill.active {
+      background: var(--magenta);
+      border-color: var(--magenta);
+      color: #fff;
+      box-shadow: 0 0 18px rgba(255, 0, 127, 0.55);
     }
 
-    /* ========================================================
-       3. STATE 2: MAIN HUD
-       ======================================================== */
+    /* Glitch Heading Effect */
+    .glitch {
+      position: relative;
+      display: inline-block;
+    }
+    .glitch::before, .glitch::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .glitch::before {
+      left: 2px;
+      text-shadow: -2px 0 var(--magenta);
+      clip-path: polygon(0 8%, 100% 8%, 100% 35%, 0 35%);
+      animation: g1 2.8s infinite linear alternate-reverse;
+    }
+    .glitch::after {
+      left: -2px;
+      text-shadow: 2px 0 var(--cyan);
+      clip-path: polygon(0 62%, 100% 62%, 100% 88%, 0 88%);
+      animation: g2 2.2s infinite linear alternate-reverse;
+    }
+    @keyframes g1 {
+      0% { transform: translate(-2px, 0); }
+      50% { transform: translate(2px, -1px); }
+      100% { transform: translate(-1px, 1px); }
+    }
+    @keyframes g2 {
+      0% { transform: translate(2px, 0); }
+      50% { transform: translate(-2px, 1px); }
+      100% { transform: translate(1px, -1px); }
+    }
+
+    /* Cut-corner Cyber Panel */
+    .cyber-panel {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid rgba(0, 245, 255, 0.35);
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 0 28px rgba(0, 245, 255, 0.08), inset 0 0 20px rgba(0, 245, 255, 0.04);
+      clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+    }
+    .cyber-panel.magenta {
+      border-color: rgba(255, 0, 127, 0.45);
+      box-shadow: 0 0 28px rgba(255, 0, 127, 0.12);
+    }
+    .cyber-panel.yellow {
+      border-color: rgba(252, 238, 10, 0.45);
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+      font-family: var(--hud);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      color: var(--cyan);
+    }
+    .panel-head .tag-y { color: var(--yellow); font-size: 8.5px; }
+
+    .cyber-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      font-family: var(--hud);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      background: var(--cyan);
+      color: #02050a;
+      box-shadow: 0 0 18px rgba(0, 245, 255, 0.45);
+      clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+    .cyber-btn:hover { transform: translateY(-2px); box-shadow: 0 0 26px rgba(0, 245, 255, 0.75); }
+    .cyber-btn.pink { background: var(--magenta); color: #fff; box-shadow: 0 0 18px rgba(255, 0, 127, 0.5); }
+    .cyber-btn.yellow { background: var(--yellow); color: #050508; box-shadow: 0 0 18px rgba(252, 238, 10, 0.45); }
+    .cyber-btn.ghost {
+      background: rgba(0, 245, 255, 0.08);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      box-shadow: none;
+    }
+
+    /* ============================================================
+       STATE 1: BIOMETRIC HOLD-TO-SCAN GATE
+       ============================================================ */
+    #state-lock {
+      position: relative;
+      z-index: 10;
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: calc(100vh - 54px);
+      padding: 24px 16px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .lock-hero-label {
+      font-family: var(--hud);
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: var(--magenta);
+      margin-bottom: 8px;
+      text-shadow: 0 0 12px rgba(255, 0, 127, 0.6);
+    }
+    .lock-title {
+      font-family: var(--hud);
+      font-size: clamp(22px, 6.5vw, 34px);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.15;
+      background: var(--chrome);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 18px;
+    }
+
+    .boot-box {
+      width: 100%;
+      background: rgba(4, 10, 18, 0.92);
+      border: 1px solid rgba(0, 255, 136, 0.5);
+      box-shadow: 0 0 22px rgba(0, 255, 136, 0.14);
+      padding: 14px 16px;
+      margin-bottom: 22px;
+      font-size: 11px;
+      color: var(--green);
+      min-height: 114px;
+    }
+    .boot-line {
+      opacity: 0;
+      transform: translateX(-6px);
+      transition: all 0.3s ease;
+      margin-bottom: 4px;
+    }
+    .boot-line.show { opacity: 1; transform: translateX(0); }
+
+    /* Fingerprint Scanner Pad */
+    .scanner-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .scanner-pad {
+      position: relative;
+      width: 146px;
+      height: 146px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 245, 255, 0.14) 0%, rgba(5, 8, 22, 0.92) 72%);
+      border: 2px solid rgba(0, 245, 255, 0.35);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      touch-action: none;
+      box-shadow: 0 0 32px rgba(0, 245, 255, 0.22);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .scanner-pad.scanning {
+      transform: scale(0.96);
+      box-shadow: 0 0 42px rgba(255, 0, 127, 0.65);
+      border-color: var(--magenta);
+    }
+    .scanner-ring {
+      position: absolute;
+      inset: -6px;
+      width: calc(100% + 12px);
+      height: calc(100% + 12px);
+      transform: rotate(-90deg);
+    }
+    .scanner-ring circle {
+      fill: none;
+      stroke-width: 4;
+    }
+    .scanner-ring .bg { stroke: rgba(255, 255, 255, 0.1); }
+    .scanner-ring .fg {
+      stroke: var(--cyan);
+      stroke-linecap: round;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      transition: stroke 0.2s;
+    }
+    .scanner-pad.scanning .scanner-ring .fg { stroke: var(--magenta); }
+    .scanner-beam {
+      position: absolute;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+      animation: scan-move 1.8s ease-in-out infinite;
+    }
+    @keyframes scan-move {
+      0%, 100% { top: 24%; opacity: 0.35; }
+      50% { top: 76%; opacity: 1; }
+    }
+    .scanner-pct {
+      font-family: var(--hud);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: var(--yellow);
+    }
+
+    /* ============================================================
+       STATE 2: CYBER-HUD COMMAND DECK
+       ============================================================ */
     #state-hud {
       display: none;
       position: relative;
       z-index: 10;
-      max-width: 580px;
+      max-width: 620px;
       margin: 0 auto;
-      padding: 20px 18px 80px;
-      flex-direction: column;
+      padding: 20px 16px 76px;
       opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.5s ease, transform 0.5s ease;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
     }
     #state-hud.active {
-      display: flex;
+      display: block;
       opacity: 1;
       transform: translateY(0);
     }
 
-    .hud-title-banner {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .hud-badge {
-      display: inline-flex;
+    /* Hologram 3D Heart + Oscilloscope Grid */
+    .holo-core-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
       align-items: center;
-      gap: 6px;
-      font-family: var(--font-hud);
-      font-size: 9px;
-      letter-spacing: 0.25em;
-      color: var(--neon-cyan);
-      background: rgba(0, 255, 255, 0.08);
-      border: 1px solid var(--neon-cyan);
-      padding: 4px 12px;
-      margin-bottom: 12px;
-      box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
     }
-    .hud-main-title {
-      font-family: var(--font-hud);
-      font-size: clamp(20px, 6vw, 26px);
-      font-weight: 900;
-      color: #ffffff;
-      letter-spacing: 0.04em;
-      text-shadow: 0 0 16px rgba(0, 255, 255, 0.7);
-      line-height: 1.25;
+    @media (min-width: 500px) {
+      .holo-core-grid { grid-template-columns: 190px 1fr; }
     }
-
-    /* Holo Gallery Tabs */
-    .holo-tabs {
+    .holo-canvas-box {
+      position: relative;
+      height: 180px;
+      border: 1px solid rgba(0, 245, 255, 0.25);
+      background: radial-gradient(circle at center, rgba(255, 0, 127, 0.14), rgba(3, 5, 14, 0.95));
+      overflow: hidden;
+    }
+    #heart3d-canvas { width: 100%; height: 100%; display: block; }
+    .ekg-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    #ekg-canvas {
+      width: 100%;
+      height: 76px;
+      background: rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(0, 255, 136, 0.3);
+      display: block;
+    }
+    .metric-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-bottom: 12px;
     }
-    .holo-tab-btn {
-      font-family: var(--font-hud);
-      font-size: 8px;
-      padding: 8px 4px;
-      background: rgba(0, 0, 0, 0.6);
-      border: 1px solid var(--text-dim);
-      color: var(--text-muted);
-      cursor: pointer;
+    .metric-cell {
+      padding: 8px 6px;
+      background: rgba(0, 245, 255, 0.05);
+      border: 1px solid rgba(0, 245, 255, 0.2);
       text-align: center;
-      letter-spacing: 0.08em;
-      transition: all 0.2s ease;
     }
-    .holo-tab-btn.active {
-      border-color: var(--neon-cyan);
-      color: var(--neon-cyan);
-      background: rgba(0, 255, 255, 0.12);
-      box-shadow: 0 0 12px rgba(0, 255, 255, 0.3);
-    }
+    .metric-cell small { display: block; font-size: 7.5px; color: var(--muted); }
+    .metric-cell strong { font-family: var(--hud); font-size: 12px; color: var(--cyan); }
 
-    /* Photo HUD Frame */
-    .hud-photo-wrapper {
-      position: relative;
-      width: 100%;
-      margin-bottom: 24px;
+    /* Holo Memory Prism */
+    .cam-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
     }
-    .hud-photo-container {
-      position: relative;
-      padding: 3px;
-      background: linear-gradient(135deg, var(--neon-cyan), var(--neon-magenta));
-      box-shadow: var(--glow-cyan);
+    .cam-tab {
+      font-family: var(--hud);
+      font-size: 8.5px;
+      padding: 8px 4px;
+      background: rgba(0, 0, 0, 0.5);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
     }
-    .hud-photo-inner {
+    .cam-tab.active {
+      color: #02050a;
+      background: var(--cyan);
+      border-color: var(--cyan);
+      font-weight: 700;
+    }
+    .holo-frame {
       position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #000;
+      aspect-ratio: 16 / 10;
       overflow: hidden;
+      border: 2px solid var(--cyan);
+      clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+      background: #050814;
     }
-    .hud-photo-inner img {
+    .holo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: contrast(1.12) saturate(1.15);
-      transition: filter 0.4s ease, transform 0.4s ease;
+      transition: filter 0.3s ease, transform 0.4s ease;
     }
-    .hud-corner-tag {
+    .holo-frame.glitch-mode img {
+      filter: contrast(1.4) saturate(1.85) hue-rotate(-22deg);
+      transform: scale(1.04);
+    }
+    .holo-hud-overlay {
       position: absolute;
-      bottom: 8px;
-      right: 12px;
-      font-size: 8px;
-      font-family: var(--font-hud);
-      color: var(--neon-yellow);
-      letter-spacing: 0.16em;
-      background: rgba(0, 0, 0, 0.75);
-      padding: 2px 6px;
-      border: 1px solid var(--neon-yellow);
-      z-index: 5;
-    }
-    .hud-crosshair {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      width: 14px;
-      height: 14px;
-      border-top: 2px solid var(--neon-cyan);
-      border-left: 2px solid var(--neon-cyan);
-      z-index: 5;
-    }
-    .hud-crosshair-br {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 14px;
-      height: 14px;
-      border-top: 2px solid var(--neon-magenta);
-      border-right: 2px solid var(--neon-magenta);
-      z-index: 5;
-    }
-
-    /* Multi-File Classified Mission Logs */
-    .mission-logs-card {
-      background: var(--bg-panel);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--neon-cyan);
-      box-shadow: 0 0 20px rgba(0, 255, 255, 0.2);
-      padding: 16px;
-      margin-bottom: 28px;
-    }
-    .logs-nav {
+      inset: 0;
+      pointer-events: none;
+      padding: 10px 12px;
       display: flex;
-      gap: 6px;
-      margin-bottom: 14px;
-      border-bottom: 1px dashed rgba(0, 255, 255, 0.25);
-      padding-bottom: 8px;
-      overflow-x: auto;
-    }
-    .log-tab-btn {
-      font-family: var(--font-mono);
-      font-size: 8px;
-      padding: 5px 8px;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: var(--text-muted);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .log-tab-btn.active {
-      border-color: var(--neon-magenta);
-      color: #fff;
-      background: rgba(255, 0, 127, 0.2);
-      box-shadow: 0 0 8px rgba(255, 0, 127, 0.3);
-    }
-    .log-header-info {
-      font-size: 9px;
-      color: var(--neon-yellow);
-      margin-bottom: 8px;
-      letter-spacing: 0.1em;
-    }
-    .log-content-text {
-      font-size: 13px;
-      color: #d6eaff;
-      line-height: 1.8;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    /* Biometric Scanner Widget */
-    .scanner-widget {
-      background: rgba(10, 12, 22, 0.9);
-      border: 1px solid var(--neon-magenta);
-      box-shadow: 0 0 16px rgba(255, 0, 127, 0.25);
-      padding: 18px 16px;
-      text-align: center;
-      margin-bottom: 28px;
-      position: relative;
-    }
-    .scanner-touch-target {
-      width: 72px;
-      height: 72px;
-      margin: 12px auto;
-      border-radius: 50%;
-      border: 2px dashed var(--neon-magenta);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 28px;
-      cursor: pointer;
-      background: rgba(255, 0, 127, 0.08);
-      box-shadow: 0 0 15px rgba(255, 0, 127, 0.2);
-      transition: all 0.25s ease;
-    }
-    .scanner-touch-target:hover,
-    .scanner-touch-target.scanning {
-      border-style: solid;
-      background: rgba(255, 0, 127, 0.25);
-      box-shadow: 0 0 30px rgba(255, 0, 127, 0.6);
-      transform: scale(1.05);
-    }
-    .scan-status-text {
-      font-size: 9px;
-      color: var(--neon-cyan);
-      letter-spacing: 0.14em;
-    }
-    .scan-result-panel {
-      display: none;
-      margin-top: 14px;
-      padding: 12px;
-      background: #000;
-      border: 1px solid var(--neon-green);
-      font-size: 9px;
-      color: var(--neon-green);
-      text-align: left;
-      line-height: 1.6;
-    }
-
-    /* Audio Deck Module */
-    .audio-deck {
-      position: relative;
-      background: rgba(10, 12, 22, 0.92);
-      border: 1px solid var(--neon-yellow);
-      box-shadow: 0 0 15px rgba(252, 238, 10, 0.18);
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      gap: 14px;
-      margin-bottom: 24px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.45) 0%, transparent 35%, rgba(0,0,0,0.72) 100%);
+      font-size: 9px;
     }
-    .audio-meta {
-      display: flex;
+    .rec-badge {
+      display: inline-flex;
       align-items: center;
-      gap: 12px;
-      overflow: hidden;
-    }
-    .audio-eq-bars {
-      display: flex;
-      align-items: flex-end;
-      gap: 3px;
-      height: 18px;
-    }
-    .audio-eq-bars span {
-      width: 3px;
-      height: 4px;
-      background: var(--neon-yellow);
-      transition: height 0.2s ease;
-    }
-    .audio-deck.is-playing .audio-eq-bars span:nth-child(1) { animation: eq-bounce 0.6s infinite alternate; }
-    .audio-deck.is-playing .audio-eq-bars span:nth-child(2) { animation: eq-bounce 0.45s 0.15s infinite alternate; }
-    .audio-deck.is-playing .audio-eq-bars span:nth-child(3) { animation: eq-bounce 0.7s 0.05s infinite alternate; }
-    .audio-deck.is-playing .audio-eq-bars span:nth-child(4) { animation: eq-bounce 0.5s 0.25s infinite alternate; }
-    @keyframes eq-bounce {
-      from { height: 3px; }
-      to { height: 18px; }
-    }
-    .audio-track-title {
-      font-family: var(--font-hud);
-      font-size: 9px;
-      color: var(--neon-yellow);
-      letter-spacing: 0.14em;
-    }
-    .audio-track-sub {
-      font-size: 8px;
-      color: var(--text-muted);
-      letter-spacing: 0.08em;
-    }
-    .audio-play-btn {
-      font-family: var(--font-hud);
-      font-size: 9px;
+      gap: 5px;
+      color: var(--magenta);
+      font-family: var(--hud);
       font-weight: 700;
-      letter-spacing: 0.1em;
-      padding: 8px 14px;
-      background: var(--neon-yellow);
-      color: #000;
-      border: none;
-      cursor: pointer;
-      box-shadow: 0 0 10px rgba(252, 238, 10, 0.4);
-      white-space: nowrap;
     }
 
-    /* ========================================================
-       CYBER MINI-GAME: CORE FIREWALL TAP
-       ======================================================== */
-    .cyber-game-container {
-      background: var(--bg-panel);
-      border: 1px solid var(--neon-cyan);
-      box-shadow: 0 0 16px rgba(0, 255, 255, 0.25);
-      padding: 16px;
-      margin-bottom: 28px;
-      text-align: center;
-    }
-    .game-hud-stats {
-      display: flex;
-      justify-content: space-between;
-      font-size: 9px;
-      color: var(--neon-cyan);
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed rgba(0, 255, 255, 0.3);
-    }
-    .game-grid-arena {
+    /* Firewall Breach 3x3 Reflex Game */
+    .breach-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin: 14px 0;
-      min-height: 180px;
+      gap: 8px;
+      margin: 12px 0;
     }
-    .cyber-node-target {
-      aspect-ratio: 1;
-      background: rgba(0, 255, 255, 0.05);
-      border: 1px solid rgba(0, 255, 255, 0.2);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    .breach-node {
+      height: 66px;
+      background: rgba(0, 245, 255, 0.04);
+      border: 1px solid rgba(0, 245, 255, 0.25);
+      color: var(--muted);
+      font-family: var(--hud);
+      font-size: 11px;
       cursor: pointer;
-      position: relative;
-      transition: all 0.15s ease;
-      font-family: var(--font-hud);
-      font-size: 8px;
-      color: var(--text-dim);
+      display: grid;
+      place-items: center;
+      transition: all 0.12s;
     }
-    .cyber-node-target.active-target {
-      background: rgba(255, 0, 127, 0.2);
-      border-color: var(--neon-magenta);
-      box-shadow: 0 0 16px rgba(255, 0, 127, 0.6);
+    .breach-node.target {
+      background: rgba(255, 0, 127, 0.28);
+      border-color: var(--magenta);
       color: #fff;
-      animation: pulse-node 0.4s infinite alternate;
+      font-size: 22px;
+      box-shadow: 0 0 22px rgba(255, 0, 127, 0.65);
+      transform: scale(1.03);
     }
-    @keyframes pulse-node {
-      from { transform: scale(0.96); box-shadow: 0 0 10px rgba(255, 0, 127, 0.4); }
-      to { transform: scale(1.04); box-shadow: 0 0 22px rgba(255, 0, 127, 0.9); }
-    }
-    .node-icon {
-      font-size: 20px;
-      margin-bottom: 4px;
-    }
-    .overload-bar-wrap {
+    .breach-bar {
       width: 100%;
-      height: 14px;
-      background: #000;
-      border: 1px solid var(--neon-green);
-      margin: 12px 0 6px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
       overflow: hidden;
-      position: relative;
+      margin-bottom: 10px;
     }
-    .overload-bar-fill {
+    .breach-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-magenta));
+      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--yellow));
       transition: width 0.2s ease;
-      box-shadow: 0 0 10px var(--neon-magenta);
     }
 
-    /* ========================================================
-       AI GOMBALAN COMPILER.exe
-       ======================================================== */
-    .compiler-widget {
-      background: #000000;
-      border: 1px solid var(--neon-green);
-      box-shadow: 0 0 16px rgba(0, 255, 102, 0.2);
-      padding: 16px;
-      margin-bottom: 28px;
-      text-align: left;
-    }
-    .compiler-terminal-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px dashed rgba(0, 255, 102, 0.3);
-      padding-bottom: 8px;
-      margin-bottom: 12px;
-      font-size: 8px;
-      color: var(--neon-green);
-      font-family: var(--font-mono);
-    }
-    .compiler-output-box {
-      min-height: 70px;
-      font-size: 12px;
-      color: #a3ffc7;
-      line-height: 1.7;
-      margin-bottom: 14px;
-      font-family: var(--font-mono);
-      word-break: break-word;
-    }
-    .cyber-btn-green {
-      background: var(--neon-green);
-      color: #000;
-      border-color: var(--neon-green);
-      box-shadow: 0 0 12px rgba(0, 255, 102, 0.4);
-      font-weight: 700;
-    }
-    .cyber-btn-green:hover {
-      background: #4dff88;
-      box-shadow: 0 0 20px rgba(0, 255, 102, 0.8);
-    }
-
-    /* ========================================================
-       CYBER COMPATIBILITY QUIZ
-       ======================================================== */
-    .cyber-quiz-box {
-      background: var(--bg-panel);
-      border: 1px solid var(--neon-yellow);
-      box-shadow: 0 0 16px rgba(252, 238, 10, 0.2);
-      padding: 18px 16px;
-      margin-bottom: 28px;
-    }
-    .quiz-q-title {
-      font-family: var(--font-hud);
-      font-size: 11px;
-      color: var(--neon-yellow);
-      margin-bottom: 12px;
-      letter-spacing: 0.08em;
-    }
-    .cyber-quiz-opts {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .cyber-quiz-opt {
-      background: rgba(0, 0, 0, 0.6);
-      border: 1px solid var(--text-dim);
-      color: #d6eaff;
-      padding: 10px 12px;
-      font-size: 10px;
-      font-family: var(--font-mono);
-      text-align: left;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .cyber-quiz-opt:hover {
-      border-color: var(--neon-cyan);
-      background: rgba(0, 255, 255, 0.1);
-      color: #fff;
-    }
-    .cyber-quiz-opt.opt-selected {
-      border-color: var(--neon-magenta);
-      background: rgba(255, 0, 127, 0.25);
-      color: #fff;
-      box-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
-    }
-    .quiz-sync-result {
-      display: none;
-      margin-top: 14px;
+    /* Interactive Terminal LOVE_COMPILER.exe */
+    .term-log {
+      background: #02050c;
+      border: 1px solid rgba(0, 255, 136, 0.35);
       padding: 12px;
-      background: #000;
-      border: 1px solid var(--neon-cyan);
-      font-size: 9px;
-      color: var(--neon-cyan);
-      line-height: 1.6;
+      height: 150px;
+      overflow-y: auto;
+      font-size: 11.5px;
+      color: var(--green);
+      margin-bottom: 10px;
     }
-
-    /* Actions Bottom Grid */
-    .hud-actions-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      width: 100%;
+    .term-log p { margin-bottom: 6px; }
+    .term-log .cmd-echo { color: var(--cyan); }
+    .term-log .love-out { color: #ff85c8; }
+    .cmd-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
     }
-    .hud-actions-grid .cyber-btn {
+    .cmd-chip {
+      padding: 5px 10px;
+      font-family: var(--mono);
       font-size: 10px;
-      padding: 14px 10px;
-      text-decoration: none;
+      background: rgba(0, 245, 255, 0.1);
+      border: 1px solid rgba(0, 245, 255, 0.4);
+      color: var(--cyan);
+      cursor: pointer;
     }
-
-    .hud-footer {
-      margin-top: 36px;
-      text-align: center;
-      font-size: 8px;
-      letter-spacing: 0.22em;
-      color: var(--text-dim);
-      font-family: var(--font-hud);
+    .cmd-chip:hover { background: var(--cyan); color: #000; }
+    .term-input-row {
+      display: flex;
+      gap: 6px;
+    }
+    .term-input {
+      flex: 1;
+      padding: 10px 12px;
+      background: #030712;
+      border: 1px solid rgba(0, 245, 255, 0.45);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 12px;
+      outline: none;
     }
   </style>
 </head>
 <body>
+  <canvas id="matrix-canvas" aria-hidden="true"></canvas>
+  <div class="cyber-vignette" aria-hidden="true"></div>
+  <div class="flash-layer" id="flash-layer" aria-hidden="true"></div>
 
-  <div class="screen-flash" id="screen-flash" aria-hidden="true"></div>
-  <div class="crt-vignette" aria-hidden="true"></div>
-
-  <!-- Top Futuristic Status Bar -->
-  <header class="hud-topbar">
-    <div class="sys-id">
-      <span class="sys-dot"></span>
-      <span>SYS.NET // 2077</span>
+  <!-- TOP SYSTEM BAR -->
+  <header class="sys-bar">
+    <div class="sys-bar-inner">
+      <div class="sys-brand">
+        <span class="sys-dot" aria-hidden="true"></span>
+        <span>NEURAL_LOVE.OS // 2077</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="cyber-clock" style="color:var(--yellow);">00:00:00</span>
+        <button type="button" class="synth-pill" id="synth-btn">♫ SYNTH: OFF</button>
+      </div>
     </div>
-    <div class="security-status" id="hud-top-status">PROTOCOL: ENCRYPTED</div>
   </header>
 
-  <!-- ========================================================
-       STATE 1: TERMINAL BOOT SEQUENCE
-       ======================================================== -->
-  <main id="state-terminal">
-    <div class="terminal-window">
-      <div class="terminal-header">
-        <span>&gt; SECURE_GATEWAY_V4.8.exe</span>
-        <div class="terminal-dots">
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
+  <!-- ============================================================
+       STATE 1: BIOMETRIC HOLD-TO-SCAN SECURITY GATE
+       ============================================================ -->
+  <section id="state-lock">
+    <p class="lock-hero-label">CLASSIFIED TRANSMISSION // LEVEL OMEGA</p>
+    <h1 class="lock-title glitch" data-text="NEURAL GIFT LOCKED">NEURAL GIFT LOCKED</h1>
+
+    <div class="boot-box" id="boot-box"></div>
+
+    <div class="scanner-stage">
+      <div class="scanner-pad" id="scanner-pad" role="button" tabindex="0" aria-label="Tahan sidik jari untuk membuka kado">
+        <svg class="scanner-ring" viewBox="0 0 156 156">
+          <circle class="bg" cx="78" cy="78" r="70" />
+          <circle class="fg" id="scan-circle" cx="78" cy="78" r="70" />
+        </svg>
+        <div class="scanner-beam" aria-hidden="true"></div>
+        <!-- Stylized SVG Fingerprint -->
+        <svg width="62" height="62" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="color:var(--cyan);">
+          <path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/>
+          <path d="M14 13.12c0 2.38 0 6.38-1 8.88"/>
+          <path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/>
+          <path d="M2 12a10 10 0 0 1 18-6"/>
+          <path d="M2 16h.01"/>
+          <path d="M21.8 16c.2-2 .131-5.354 0-6"/>
+          <path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/>
+          <path d="M8.65 22c.21-.66.45-1.32.57-2"/>
+          <path d="M9 6.8a6 6 0 0 1 9 5.2v2"/>
+        </svg>
       </div>
-      <div class="terminal-body" id="terminal-screen" aria-live="polite">
-        <div class="terminal-line" id="line-1">&gt; INITIALIZING SYSTEM KERNEL... [OK]</div>
-        <div class="terminal-line" id="line-2">&gt; BYPASSING FIREWALL (CORP-PORT 443)... [BYPASSED]</div>
-        <div class="terminal-line" id="line-3">&gt; TRACING SECURE PAYLOAD: TARGET ACQUIRED.</div>
-        <div class="terminal-line" id="line-4">&gt; RECIPIENT: <span id="term-recipient" style="color: var(--neon-cyan);">AULIA PUTRI</span></div>
-        <div class="terminal-line" id="line-5">&gt; WARNING: 256-BIT QUANTUM ENCRYPTION ACTIVE.</div>
-        <div class="terminal-line" id="line-6">&gt; USER AUTHORIZATION KEY REQUIRED TO UNLOCK...</div>
-        <div class="terminal-line" id="line-7">&gt; READY FOR DECRYPTION SEQUENCE.<span class="terminal-cursor"></span></div>
-      </div>
+      <div class="scanner-pct" id="scanner-status">TAHAN SIDIK JARI 1.2 DETIK [ 0% ]</div>
+      <button type="button" class="cyber-btn ghost" id="quick-decrypt-btn">⚡ QUICK DECRYPT BYPASS</button>
     </div>
-
-    <div class="terminal-action-area">
-      <button type="button" class="cyber-btn" id="decrypt-btn">
-        <span>⚡ DECRYPT MESSAGE // HACK NOW</span>
-      </button>
-      <p class="decrypt-warning glitch-text" data-text="[ ACCESS GRANTED ONLY FOR SPECIAL HUMAN ]">
-        [ ACCESS GRANTED ONLY FOR SPECIAL HUMAN ]
-      </p>
-    </div>
-  </main>
-
-  <!-- ========================================================
-       STATE 2: MAIN HUD DECRYPTED
-       ======================================================== -->
-  <section id="state-hud" aria-live="polite">
-    <!-- Header Title -->
-    <div class="hud-title-banner">
-      <div class="hud-badge">
-        <span>◈</span>
-        <span>SECURITY OVERRIDE COMPLETE</span>
-        <span>◈</span>
-      </div>
-      <h1 class="hud-main-title glitch-text" id="hud-title" data-text="HAPPY BIRTHDAY // LEVEL UP">
-        HAPPY BIRTHDAY // LEVEL UP
-      </h1>
-    </div>
-
-    <!-- 1. HOLOGRAPHIC SURVEILLANCE PHOTO MATRIX (3 Memory Nodes) -->
-    <div class="hud-section">
-      <div class="hud-section-header">
-        <span class="hud-section-title">HOLO-SURVEILLANCE MATRIX</span>
-        <span class="hud-section-meta">[3 ARCHIVES]</span>
-      </div>
-      <div class="holo-tabs">
-        <button type="button" class="holo-tab-btn active" data-holo="0">NODE_01</button>
-        <button type="button" class="holo-tab-btn" data-holo="1">NODE_02</button>
-        <button type="button" class="holo-tab-btn" data-holo="2">NODE_03</button>
-      </div>
-      <div class="hud-photo-wrapper">
-        <div class="hud-photo-container hud-cut-corners">
-          <div class="hud-crosshair"></div>
-          <div class="hud-crosshair-br"></div>
-          <div class="hud-photo-inner hud-cut-corners">
-            <img id="hud-photo" src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80" alt="Decrypted Memory Photo" />
-          </div>
-        </div>
-        <div class="hud-corner-tag" id="hud-photo-tag">RECORD ID: #2026-NEON</div>
-      </div>
-    </div>
-
-    <!-- 2. MULTI-FILE CLASSIFIED MISSION LOGS -->
-    <div class="hud-section">
-      <div class="hud-section-header">
-        <span class="hud-section-title">CLASSIFIED RELATIONSHIP LOGS</span>
-        <span class="hud-section-meta">[ENCRYPTED FILES]</span>
-      </div>
-      <div class="mission-logs-card hud-cut-corner-br">
-        <div class="logs-nav">
-          <button type="button" class="log-tab-btn active" data-log="0">LOG_01.dat</button>
-          <button type="button" class="log-tab-btn" data-log="1">LOG_02.dat</button>
-          <button type="button" class="log-tab-btn" data-log="2">LOG_03.dat</button>
-        </div>
-        <div class="log-header-info" id="log-status-info">&gt; FILE: LOG_01_FIRST_CONTACT.dat // STATUS: DECODED</div>
-        <p class="log-content-text" id="log-text">
-Di antara milyaran data dan algoritma acak dunia, probabilitas bertemu denganmu adalah 0.000001%. Hari itu, sinyal frekuensimu langsung mengunci pusat memoriku.
-        </p>
-      </div>
-    </div>
-
-    <!-- 3. BIOMETRIC HEART SCANNER DIAGNOSTIC -->
-    <div class="hud-section">
-      <div class="hud-section-header">
-        <span class="hud-section-title">BIOMETRIC COMPATIBILITY</span>
-        <span class="hud-section-meta">[DIAGNOSTIC]</span>
-      </div>
-      <div class="scanner-widget hud-cut-corners">
-        <span class="scan-status-text">TAP SENSOR TO VERIFY BIOMETRIC BOND</span>
-        <div class="scanner-touch-target" id="scanner-btn" title="Tap to scan">
-          🫀
-        </div>
-        <div class="scan-result-panel" id="scan-result">
-          &gt; BIOMETRIC MATCH: 99.99% [AUTHENTICATED]<br>
-          &gt; EMOTIONAL RESONANCE: CRITICAL HIGH<br>
-          &gt; SECURITY RISK: IRREVERSIBLY IN LOVE WITH PLAYER 2.<br>
-          &gt; PROTOCOL: TOGETHER UNTIL END OF TIMELINE.
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. CYBER MINI-GAME: HACK THE LOVE CORE (FIREWALL OVERLOAD) -->
-    <div class="hud-section">
-      <div class="hud-section-header">
-        <span class="hud-section-title">MINI-GAME // FIREWALL BREACH</span>
-        <span class="hud-section-meta">[TIME: 15S]</span>
-      </div>
-      <div class="cyber-game-container hud-cut-corners">
-        <div class="game-hud-stats">
-          <span>TARGETS: <strong id="game-nodes-hit" style="color: var(--neon-magenta);">0</strong> HITS</span>
-          <span>OVERLOAD: <strong id="game-overload-pct" style="color: var(--neon-cyan);">0%</strong></span>
-          <span>TIMER: <strong id="game-timer" style="color: var(--neon-yellow);">15s</strong></span>
-        </div>
-
-        <div class="overload-bar-wrap">
-          <div class="overload-bar-fill" id="overload-bar"></div>
-        </div>
-
-        <div class="game-grid-arena" id="game-grid">
-          <div class="cyber-node-target" data-node="0"><span class="node-icon">⚡</span><span>NODE_01</span></div>
-          <div class="cyber-node-target" data-node="1"><span class="node-icon">📡</span><span>SYNC_02</span></div>
-          <div class="cyber-node-target" data-node="2"><span class="node-icon">💖</span><span>CORE_03</span></div>
-          <div class="cyber-node-target" data-node="3"><span class="node-icon">🔐</span><span>KEY_04</span></div>
-          <div class="cyber-node-target" data-node="4"><span class="node-icon">⚡</span><span>NODE_05</span></div>
-          <div class="cyber-node-target" data-node="5"><span class="node-icon">🧬</span><span>GEN_06</span></div>
-          <div class="cyber-node-target" data-node="6"><span class="node-icon">💖</span><span>CORE_07</span></div>
-          <div class="cyber-node-target" data-node="7"><span class="node-icon">📡</span><span>SYNC_08</span></div>
-          <div class="cyber-node-target" data-node="8"><span class="node-icon">⚡</span><span>NODE_09</span></div>
-        </div>
-
-        <button type="button" class="cyber-btn" id="start-game-btn" style="width: 100%;">
-          <span>⚡ START FIREWALL OVERLOAD // 15S</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 5. AI GOMBALAN COMPILER.exe -->
-    <div class="hud-section">
-      <div class="hud-section-header">
-        <span class="hud-section-title">TERMINAL // AI_SWEET_TALK.exe</span>
-        <span class="hud-section-meta">[CYBER GOMBALAN]</span>
-      </div>
-      <div class="compiler-widget hud-cut-corners">
-        <div class="compiler-terminal-bar">
-          <span>&gt; EXEC: GOMBALAN_MAUT_COMPILER_V3.8</span>
-          <span style="color: var(--neon-cyan);">[READY]</span>
-        </div>
-        <div class="compiler-output-box" id="compiler-output">
-          &gt; Error 404: Alasan untuk berhenti mencintaimu tidak ditemukan di seluruh database semesta digital.
-        </div>
-        <button type="button" class="cyber-btn cyber-btn-green" id="compiler-btn" style="width: 100%;">
-          <span>⚡ COMPILE NEW GOMBALAN.exe</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- 6. CYBER COMPATIBILITY QUIZ -->
-    <div class="hud-section">
-      <div class="hud-section-header">
-        <span class="hud-section-title">NEURAL FREQUENCY QUIZ</span>
-        <span class="hud-section-meta">[3 PROTOCOLS]</span>
-      </div>
-      <div class="cyber-quiz-box hud-cut-corners">
-        <div id="cyber-quiz-wrap">
-          <!-- Question 1 -->
-          <div class="cyber-q-block" id="cq-1">
-            <h4 class="quiz-q-title">1. Ketika Player 1 low battery / butuh boost:</h4>
-            <div class="cyber-quiz-opts">
-              <button type="button" class="cyber-quiz-opt" data-cqid="1">
-                [A] Supply makanan favorit &amp; boba segera (Boost +100%)
-              </button>
-              <button type="button" class="cyber-quiz-opt" data-cqid="1">
-                [B] Peluk hangat &amp; dengarkan ceritanya sampai tuntas
-              </button>
-              <button type="button" class="cyber-quiz-opt" data-cqid="1">
-                [C] Ajak night drive santai keliling kota
-              </button>
-            </div>
-          </div>
-
-          <!-- Question 2 -->
-          <div class="cyber-q-block" id="cq-2" style="display: none;">
-            <h4 class="quiz-q-title">2. Status keamanan firewall hati kita:</h4>
-            <div class="cyber-quiz-opts">
-              <button type="button" class="cyber-quiz-opt" data-cqid="2">
-                [A] 256-Bit Quantum Anti-Pelakor Shield [ACTIVE]
-              </button>
-              <button type="button" class="cyber-quiz-opt" data-cqid="2">
-                [B] Unbreakable Neural Love Bond [MAX]
-              </button>
-              <button type="button" class="cyber-quiz-opt" data-cqid="2">
-                [C] Mutually Assured Cuteness [ALWAYS]
-              </button>
-            </div>
-          </div>
-
-          <!-- Question 3 -->
-          <div class="cyber-q-block" id="cq-3" style="display: none;">
-            <h4 class="quiz-q-title">3. Protokol kencan akhir pekan ideal:</h4>
-            <div class="cyber-quiz-opts">
-              <button type="button" class="cyber-quiz-opt" data-cqid="3">
-                [A] Gaming bareng &amp; nonton film larut malam
-              </button>
-              <button type="button" class="cyber-quiz-opt" data-cqid="3">
-                [B] Wisata kuliner jajanan hits berdua
-              </button>
-              <button type="button" class="cyber-quiz-opt" data-cqid="3">
-                [C] Deep talk santai merencanakan masa depan kita
-              </button>
-            </div>
-          </div>
-
-          <!-- Quiz Result -->
-          <div class="quiz-sync-result" id="cyber-quiz-result">
-            &gt; NEURAL SYNC COMPLETE: 100% IDENTICAL FREQUENCY!<br>
-            &gt; COMPATIBILITY REPORT: Kamu dan Player 1 adalah kombinasi paling sempurna di seluruh timeline semesta. Data terkunci permanen! ⚡💖
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 4. AUDIO DECK MODULE -->
-    <div class="audio-deck hud-cut-corners" id="audio-deck-module">
-      <div class="audio-meta">
-        <div class="audio-eq-bars">
-          <span></span>
-          <span></span>
-          <span></span>
-          <span></span>
-        </div>
-        <div class="audio-track-info">
-          <div class="audio-track-title" id="track-title-text">BGM // CYBERPUNK SYNTHWAVE</div>
-          <div class="audio-track-sub">CYBER_BEAT_2077.MP3 • AUDIO FEED</div>
-        </div>
-      </div>
-      <button type="button" class="audio-play-btn" id="audio-toggle-btn">
-        ▶ PLAY
-      </button>
-    </div>
-
-    <!-- 5. ACTIONS BOTTOM GRID -->
-    <div class="hud-actions-grid">
-      <button type="button" class="cyber-btn cyber-btn-outline" id="re-encrypt-btn">
-        🔒 LOCK CORE
-      </button>
-      <a href="#" class="cyber-btn cyber-btn-magenta" id="wa-reply-btn" target="_blank" rel="noopener noreferrer">
-        📡 TRANSMIT WA
-      </a>
-    </div>
-
-    <footer class="hud-footer">
-      NEO-Y2K DIGITAL TRANSMISSION • POWERED BY CYBER_CORE
-    </footer>
   </section>
 
-  <!-- Audio Element -->
-  <audio id="bgm-audio" loop preload="auto">
-    <source src="https://cdn.pixabay.com/download/audio/2022/10/14/audio_9939f792cb.mp3?filename=cyberpunk-2099-10701.mp3" type="audio/mpeg" />
-  </audio>
+  <!-- ============================================================
+       STATE 2: CYBER-HUD COMMAND DECK
+       ============================================================ -->
+  <main id="state-hud">
+    <!-- Banner -->
+    <div style="text-align:center;margin-bottom:20px;">
+      <span style="display:inline-block;padding:4px 12px;border:1px solid var(--green);color:var(--green);font-size:9px;letter-spacing:0.22em;margin-bottom:8px;">
+        ACCESS GRANTED • BIOMETRIC MATCH 99.98%
+      </span>
+      <h2 class="lock-title glitch" id="hud-headline" data-text="HAPPY LEVEL UP, AULIA" style="margin-bottom:4px;">HAPPY LEVEL UP, AULIA</h2>
+      <p style="font-size:11.5px;color:var(--muted);">Payload terenkripsi berhasil didekripsi khusus untuk manusia paling spesial di Night City.</p>
+    </div>
 
-  <!-- ========================================================
-       4. JAVASCRIPT LOGIC & USER CONFIGURATION
-       ======================================================== -->
+    <!-- MODULE 1: 3D HOLOGRAM HEART + LIVE EKG OSCILLOSCOPE -->
+    <section class="cyber-panel magenta">
+      <div class="panel-head">
+        <span>01 // HOLOGRAM HEART CORE</span>
+        <span class="tag-y">REALTIME 3D WIREFRAME</span>
+      </div>
+      <div class="holo-core-grid">
+        <div class="holo-canvas-box">
+          <canvas id="heart3d-canvas" width="220" height="180"></canvas>
+        </div>
+        <div class="ekg-box">
+          <div style="font-size:10px;color:var(--green);">LIVE HEARTBEAT SIGNAL // WHEN SEEING YOU</div>
+          <canvas id="ekg-canvas" width="320" height="76"></canvas>
+          <div class="metric-row">
+            <div class="metric-cell"><small>SYNC</small><strong>99.9%</strong></div>
+            <div class="metric-cell"><small>HEART</small><strong style="color:var(--magenta);">108 BPM</strong></div>
+            <div class="metric-cell"><small>STATUS</small><strong style="color:var(--green);">SOULMATE</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: HOLOGRAPHIC MEMORY PRISM -->
+    <section class="cyber-panel">
+      <div class="panel-head">
+        <span>02 // SURVEILLANCE MEMORY PRISM</span>
+        <button type="button" class="cmd-chip" id="glitch-toggle-btn">RGB GLITCH: OFF</button>
+      </div>
+      <div class="cam-tabs" id="cam-tabs"></div>
+      <div class="holo-frame" id="holo-frame">
+        <img id="holo-img" src="" alt="Holo memory" />
+        <div class="holo-hud-overlay">
+          <div style="display:flex;justify-content:space-between;">
+            <span class="rec-badge">● REC // <span id="holo-cam-id">CAM_01</span></span>
+            <span style="color:var(--cyan);">ISO 2077</span>
+          </div>
+          <div>
+            <div id="holo-cap-title" style="font-family:var(--hud);font-size:13px;color:#fff;"></div>
+            <div id="holo-cap-desc" style="font-size:11px;color:#d6e4ff;margin-top:3px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: FIREWALL BREACH REFLEX MINI-GAME -->
+    <section class="cyber-panel yellow">
+      <div class="panel-head">
+        <span>03 // FIREWALL_BREACH.exe</span>
+        <span class="tag-y" id="breach-timer">READY // 0%</span>
+      </div>
+      <p style="font-size:11px;color:var(--muted);margin-bottom:10px;">
+        Tap node 💖 yang menyala secepat mungkin untuk meretas 100% file cinta rahasia!
+      </p>
+      <div class="breach-bar"><div class="breach-fill" id="breach-fill"></div></div>
+      <div class="breach-grid" id="breach-grid"></div>
+      <div id="breach-msg" style="font-size:12px;color:var(--green);min-height:22px;margin-bottom:10px;"></div>
+      <button type="button" class="cyber-btn yellow" id="breach-start-btn" style="width:100%;">⚡ MULAI HACK FIREWALL</button>
+    </section>
+
+    <!-- MODULE 4: INTERACTIVE TERMINAL LOVE_COMPILER.exe -->
+    <section class="cyber-panel">
+      <div class="panel-head">
+        <span>04 // LOVE_COMPILER.exe TERMINAL</span>
+        <span class="tag-y">INTERACTIVE SHELL</span>
+      </div>
+      <div class="term-log" id="term-log">
+        <p>&gt; LOVE_COMPILER v2.077 siap. Klik command di bawah atau ketik manual:</p>
+      </div>
+      <div class="cmd-chips">
+        <button type="button" class="cmd-chip" data-cmd="/gombal">/gombal</button>
+        <button type="button" class="cmd-chip" data-cmd="/janji">/janji</button>
+        <button type="button" class="cmd-chip" data-cmd="/alasan">/alasan</button>
+        <button type="button" class="cmd-chip" data-cmd="/hug">/hug</button>
+        <button type="button" class="cmd-chip" data-cmd="/stats">/stats</button>
+      </div>
+      <form class="term-input-row" id="term-form">
+        <input type="text" class="term-input" id="term-input" placeholder="Ketik /gombal atau pesan..." autocomplete="off" />
+        <button type="submit" class="cyber-btn">RUN</button>
+      </form>
+    </section>
+
+    <!-- MODULE 5: FINAL CLASSIFIED MESSAGE -->
+    <section class="cyber-panel magenta" style="text-align:center;">
+      <div class="panel-head">
+        <span>05 // DECRYPTED FINAL TRANSMISSION</span>
+        <span class="tag-y">VERIFIED</span>
+      </div>
+      <p id="final-msg" style="font-size:13px;line-height:1.8;color:#eef4ff;white-space:pre-line;margin-bottom:18px;"></p>
+      <a id="wa-uplink" href="#" target="_blank" rel="noopener noreferrer" class="cyber-btn pink" style="width:100%;">
+        📡 KIRIM BALASAN KE PLAYER 1 (WHATSAPP)
+      </a>
+    </section>
+  </main>
+
   <script>
-    const CONFIG = {
-      namaPenerima: "Aulia Putri",
-      namaPengirim: "Ilyas Satria",
-      judulHUD: "HAPPY BIRTHDAY // LEVEL UP",
-
-      // 3 Holo-Surveillance Photos
-      holoPhotos: [
-        {
-          tag: "NODE_01: FIRST GLITCH IN MATRIX",
-          img: "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-          tag: "NODE_02: NIGHT CITY ADVENTURE",
-          img: "https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&q=80"
-        },
-        {
-          tag: "NODE_03: CYBER CORE SOULMATES",
-          img: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80"
-        }
+    /* ============================================================
+       CUSTOMIZATION CONFIG (EDIT MUDAH UNTUK SETIAP KLIEN!)
+       ============================================================ */
+    const GIFT_CONFIG = {
+      recipientName: "AULIA PUTRI",
+      headline: "HAPPY LEVEL UP, AULIA",
+      whatsappNumber: "6285722645928",
+      bootLines: [
+        "> INITIALIZING NEURAL_LOVE KERNEL v2.077... [OK]",
+        "> BYPASSING HEART FIREWALL (PORT 143)... [OPEN]",
+        "> TARGET SOUL DETECTED: AULIA PUTRI",
+        "> AWAITING BIOMETRIC FINGERPRINT CONFIRMATION..."
       ],
-
-      // 3 Multi-File Classified Mission Logs
-      missionLogs: [
-        {
-          file: "LOG_01_FIRST_CONTACT.dat",
-          text: `Di antara milyaran data dan algoritma acak dunia, probabilitas bertemu denganmu adalah 0.000001%.\n\nHari pertama kali kita berkomunikasi, sinyal frekuensimu langsung membobol seluruh firewall pertahanan hatiku. Kamu adalah anomali terindah di semesta digital ini.`
-        },
-        {
-          file: "LOG_02_NEURAL_SYNC_ESTABLISHED.dat",
-          text: `Menemukan seseorang yang mengerti caramu berpikir tanpa harus banyak bicara adalah keajaiban sistemik.\n\nSetiap perjalanan malam, obrolan tentang masa depan, hingga saat kita saling mendukung mimpi masing-masing membuktikan bahwa koneksi kita bukan sekadar kebetulan, melainkan takdir.`
-        },
-        {
-          file: "LOG_03_PERMANENT_FIREWALL_BOND.dat",
-          text: `Hari ini kamu resmi upgrade ke versi kehidupan yang lebih spektakuler.\n\nTetaplah jadi manusia paling otentik, penuh kehangatan, dan berani menaklukkan dunia. Aku akan selalu ada di sini, jadi partner setiamu di setiap timeline.\n\n"You are my favorite anomaly in this universe." ⚡💖`
-        }
+      cameras: [
+        { id: "CAM_01", title: "FIRST SPARK ARCHIVE", desc: "Detik pertama sinyal hati kita terkoneksi tanpa latency.", img: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80" },
+        { id: "CAM_02", title: "NEON SUNSET PROTOCOL", desc: "Langit senja + senyum kamu = kombinasi visual paling mematikan.", img: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" },
+        { id: "CAM_03", title: "MIDNIGHT FOOD MISSION", desc: "Operasi rahasia jajan tengah malam yang selalu sukses bikin happy.", img: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80" },
+        { id: "CAM_04", title: "FUTURE TIMELINE 2077", desc: "Target jangka panjang: tetap satu server dan satu tim selamanya.", img: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80" }
       ],
-
-      urlMusik: "https://cdn.pixabay.com/download/audio/2022/10/14/audio_9939f792cb.mp3?filename=cyberpunk-2099-10701.mp3",
-      judulMusik: "BGM // CYBERPUNK SYNTHWAVE",
-      nomorWaPengirim: "6285722645928",
-      pesanBalasanWa: "Transmisi berhasil di-decrypt! Keren banget kado cyberpunk dan mission logs-nya sayang, love you! ⚡💖"
+      breachReward: "🔓 SECRET DECRYPTED: Kamu berhak klaim 1x Traktiran Kencan Cyber-Night + Kopi/Matcha Favorit tanpa syarat! 💖",
+      finalMessage:
+        "Di antara miliaran sinyal di dunia yang bising ini, frekuensimu adalah satu-satunya yang selalu bikin sistemku tenang.\n\nSelamat hari spesial! Terima kasih sudah jadi partner paling keren, paling tulus, dan paling tak tergantikan di hidupku. Stay glowing forever ⚡💖"
     };
 
-    let audioCtx = null;
-    function getAudioContext() {
-      if (!audioCtx) {
-        const AudioClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioClass) audioCtx = new AudioClass();
+    /* ============================================================
+       SYNTHWAVE WEB AUDIO ENGINE
+       ============================================================ */
+    let actx = null;
+    let synthOn = false;
+    let synthTimer = null;
+    let sStep = 0;
+    const ARP = [110, 164.81, 220, 261.63, 220, 164.81, 130.81, 196, 261.63, 329.63, 261.63, 196];
+
+    function getAudio() {
+      if (!actx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) actx = new AC();
       }
-      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
-      return audioCtx;
+      if (actx && actx.state === "suspended") actx.resume();
+      return actx;
     }
 
-    function playHackGlitchSound() {
-      try {
-        const ctx = getAudioContext();
-        if (!ctx) return;
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sawtooth';
-        osc.frequency.setValueAtTime(800, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(150, ctx.currentTime + 0.18);
-        osc.frequency.exponentialRampToValueAtTime(1200, ctx.currentTime + 0.35);
-        gain.gain.setValueAtTime(0.12, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start(ctx.currentTime);
-        osc.stop(ctx.currentTime + 0.36);
-      } catch (err) {}
+    function cyberTone(freq, dur = 0.09, type = "sawtooth", vol = 0.05) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const t = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const filter = ctx.createBiquadFilter();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, t);
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1400, t);
+      gain.gain.setValueAtTime(vol, t);
+      gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.02);
     }
 
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("term-recipient").textContent = CONFIG.namaPenerima.toUpperCase();
-      document.getElementById("hud-title").textContent = CONFIG.judulHUD;
-      document.getElementById("hud-title").setAttribute("data-text", CONFIG.judulHUD);
-      document.getElementById("track-title-text").textContent = CONFIG.judulMusik;
-
-      const waUrl = `https://wa.me/${CONFIG.nomorWaPengirim}?text=${encodeURIComponent(CONFIG.pesanBalasanWa)}`;
-      document.getElementById("wa-reply-btn").href = waUrl;
-
-      // Terminal Lines Animation
-      const lines = [
-        document.getElementById("line-1"),
-        document.getElementById("line-2"),
-        document.getElementById("line-3"),
-        document.getElementById("line-4"),
-        document.getElementById("line-5"),
-        document.getElementById("line-6"),
-        document.getElementById("line-7")
-      ];
-      lines.forEach((l, idx) => {
-        setTimeout(() => { if (l) l.classList.add("printed"); }, (idx + 1) * 250);
-      });
-
-      // Decrypt Action
-      const stateTerminal = document.getElementById("state-terminal");
-      const stateHud = document.getElementById("state-hud");
-      const decryptBtn = document.getElementById("decrypt-btn");
-      const screenFlash = document.getElementById("screen-flash");
-      const hudTopStatus = document.getElementById("hud-top-status");
-      const reEncryptBtn = document.getElementById("re-encrypt-btn");
-
-      const bgmAudio = document.getElementById("bgm-audio");
-      const audioToggleBtn = document.getElementById("audio-toggle-btn");
-      const audioDeck = document.getElementById("audio-deck-module");
-      let isPlaying = false;
-
-      if (CONFIG.urlMusik) bgmAudio.src = CONFIG.urlMusik;
-
-      function toggleBgm() {
-        getAudioContext();
-        if (isPlaying) {
-          bgmAudio.pause();
-          isPlaying = false;
-          audioDeck.classList.remove("is-playing");
-          audioToggleBtn.textContent = "▶ PLAY";
-        } else {
-          bgmAudio.play().then(() => {
-            isPlaying = true;
-            audioDeck.classList.add("is-playing");
-            audioToggleBtn.textContent = "⏸ PAUSE";
-          }).catch(() => {});
-        }
+    document.getElementById("synth-btn").addEventListener("click", () => {
+      synthOn = !synthOn;
+      const b = document.getElementById("synth-btn");
+      b.classList.toggle("active", synthOn);
+      b.textContent = synthOn ? "♫ SYNTH: ON" : "♫ SYNTH: OFF";
+      if (synthOn) {
+        getAudio();
+        synthTimer = setInterval(() => {
+          const f = ARP[sStep % ARP.length];
+          cyberTone(f, 0.16, "sawtooth", 0.038);
+          if (sStep % 4 === 0) cyberTone(f * 2, 0.22, "triangle", 0.03);
+          sStep++;
+        }, 175);
+      } else {
+        clearInterval(synthTimer);
       }
-      audioToggleBtn.addEventListener("click", toggleBgm);
+    });
 
-      decryptBtn.addEventListener("click", () => {
-        playHackGlitchSound();
-        screenFlash.classList.add("flash-now");
-        if (!isPlaying) {
-          bgmAudio.play().then(() => {
-            isPlaying = true;
-            audioDeck.classList.add("is-playing");
-            audioToggleBtn.textContent = "⏸ PAUSE";
-          }).catch(() => {});
-        }
-        setTimeout(() => {
-          stateTerminal.classList.add("hidden-state");
-          stateHud.classList.add("active");
-          hudTopStatus.textContent = "PROTOCOL: 100% DECRYPTED";
-          hudTopStatus.style.color = "var(--neon-green)";
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          setTimeout(() => screenFlash.classList.remove("flash-now"), 300);
-        }, 250);
-      });
+    /* ============================================================
+       MATRIX RAIN CANVAS + CLOCK
+       ============================================================ */
+    const mCanvas = document.getElementById("matrix-canvas");
+    const mCtx = mCanvas.getContext("2d");
+    let cols = [], fontSize = 14;
+    function resizeMatrix() {
+      mCanvas.width = window.innerWidth;
+      mCanvas.height = window.innerHeight;
+      cols = Array(Math.floor(mCanvas.width / fontSize)).fill(1);
+    }
+    window.addEventListener("resize", resizeMatrix);
+    resizeMatrix();
 
-      reEncryptBtn.addEventListener("click", () => {
-        playHackGlitchSound();
-        stateHud.classList.remove("active");
-        stateTerminal.classList.remove("hidden-state");
-        hudTopStatus.textContent = "PROTOCOL: ENCRYPTED";
-        hudTopStatus.style.color = "var(--neon-yellow)";
+    const CHARS = "01LOVE♥★2077XY$";
+    setInterval(() => {
+      mCtx.fillStyle = "rgba(3, 3, 10, 0.12)";
+      mCtx.fillRect(0, 0, mCanvas.width, mCanvas.height);
+      mCtx.font = fontSize + "px monospace";
+      for (let i = 0; i < cols.length; i++) {
+        const ch = CHARS[Math.floor(Math.random() * CHARS.length)];
+        mCtx.fillStyle = i % 7 === 0 ? "#ff007f" : "#00f5ff";
+        mCtx.fillText(ch, i * fontSize, cols[i] * fontSize);
+        if (cols[i] * fontSize > mCanvas.height && Math.random() > 0.975) cols[i] = 0;
+        cols[i]++;
+      }
+    }, 65);
+
+    function tickClock() {
+      const now = new Date();
+      document.getElementById("cyber-clock").textContent = now.toLocaleTimeString("en-GB", { hour12: false });
+    }
+    tickClock();
+    setInterval(tickClock, 1000);
+
+    /* ============================================================
+       STATE 1: BOOT SEQUENCE + BIOMETRIC HOLD-TO-SCAN
+       ============================================================ */
+    const bootBox = document.getElementById("boot-box");
+    GIFT_CONFIG.bootLines.forEach((line, i) => {
+      const div = document.createElement("div");
+      div.className = "boot-line";
+      div.textContent = line;
+      bootBox.appendChild(div);
+      setTimeout(() => div.classList.add("show"), 260 + i * 380);
+    });
+
+    const scannerPad = document.getElementById("scanner-pad");
+    const scanCircle = document.getElementById("scan-circle");
+    const scanStatus = document.getElementById("scanner-status");
+    let scanProgress = 0;
+    let scanInterval = null;
+    let unlocked = false;
+
+    function unlockHud() {
+      if (unlocked) return;
+      unlocked = true;
+      clearInterval(scanInterval);
+      [440, 554.37, 659.25, 880].forEach((f, i) => setTimeout(() => cyberTone(f, 0.14, "triangle", 0.07), i * 65));
+      const fl = document.getElementById("flash-layer");
+      fl.classList.add("boom");
+      setTimeout(() => {
+        document.getElementById("state-lock").style.display = "none";
+        document.getElementById("state-hud").classList.add("active");
         window.scrollTo({ top: 0, behavior: "smooth" });
+      }, 180);
+    }
+
+    function startScan(e) {
+      e.preventDefault();
+      if (unlocked) return;
+      scannerPad.classList.add("scanning");
+      clearInterval(scanInterval);
+      scanInterval = setInterval(() => {
+        scanProgress = Math.min(100, scanProgress + 4);
+        scanCircle.style.strokeDashoffset = String(440 - (440 * scanProgress) / 100);
+        scanStatus.textContent = `SCANNING HEARTBEAT... [ ${scanProgress}% ]`;
+        if (scanProgress % 12 === 0) cyberTone(320 + scanProgress * 5, 0.05, "sine", 0.045);
+        if (scanProgress >= 100) unlockHud();
+      }, 45);
+    }
+    function stopScan() {
+      if (unlocked) return;
+      scannerPad.classList.remove("scanning");
+      clearInterval(scanInterval);
+      scanInterval = setInterval(() => {
+        scanProgress = Math.max(0, scanProgress - 6);
+        scanCircle.style.strokeDashoffset = String(440 - (440 * scanProgress) / 100);
+        scanStatus.textContent = `TAHAN SIDIK JARI 1.2 DETIK [ ${scanProgress}% ]`;
+        if (scanProgress <= 0) clearInterval(scanInterval);
+      }, 30);
+    }
+
+    scannerPad.addEventListener("pointerdown", startScan);
+    window.addEventListener("pointerup", stopScan);
+    window.addEventListener("pointercancel", stopScan);
+    document.getElementById("quick-decrypt-btn").addEventListener("click", unlockHud);
+
+    /* ============================================================
+       HYDRATE HUD TEXT
+       ============================================================ */
+    const hl = document.getElementById("hud-headline");
+    hl.textContent = GIFT_CONFIG.headline;
+    hl.setAttribute("data-text", GIFT_CONFIG.headline);
+    document.getElementById("final-msg").textContent = GIFT_CONFIG.finalMessage;
+    document.getElementById("wa-uplink").href =
+      `https://wa.me/${GIFT_CONFIG.whatsappNumber}?text=${encodeURIComponent("Keren banget Neural OS Cyberpunk-nya!! Aku udah decrypt semua pesannya ⚡💖")}`;
+
+    /* ============================================================
+       MODULE 1: 3D WIREFRAME ROTATING HOLOGRAM HEART + EKG CANVAS
+       ============================================================ */
+    const hCanvas = document.getElementById("heart3d-canvas");
+    const hCtx = hCanvas.getContext("2d");
+    const heartPts = [];
+    for (let u = 0; u < Math.PI * 2; u += 0.2) {
+      const x = 16 * Math.pow(Math.sin(u), 3);
+      const y = -(13 * Math.cos(u) - 5 * Math.cos(2 * u) - 2 * Math.cos(3 * u) - Math.cos(4 * u));
+      heartPts.push({ x, y, z: 0 });
+      heartPts.push({ x: x * 0.72, y: y * 0.72, z: 5.5 });
+      heartPts.push({ x: x * 0.72, y: y * 0.72, z: -5.5 });
+    }
+
+    let hAngle = 0;
+    function drawHeart3D() {
+      const w = hCanvas.width, h = hCanvas.height;
+      hCtx.clearRect(0, 0, w, h);
+      hAngle += 0.025;
+      const cosA = Math.cos(hAngle), sinA = Math.sin(hAngle);
+
+      // Base holo rings
+      hCtx.strokeStyle = "rgba(0, 245, 255, 0.25)";
+      hCtx.beginPath();
+      hCtx.ellipse(w / 2, h - 18, 62, 12, 0, 0, Math.PI * 2);
+      hCtx.stroke();
+
+      const projected = heartPts.map(p => {
+        const rx = p.x * cosA - p.z * sinA;
+        const rz = p.x * sinA + p.z * cosA;
+        const scale = 3.9 * (60 / (60 + rz));
+        return { x: w / 2 + rx * scale, y: h / 2 - 6 + p.y * scale, z: rz };
       });
 
-      // Holo Photos Switcher
-      const holoTabBtns = document.querySelectorAll(".holo-tab-btn");
-      const hudPhoto = document.getElementById("hud-photo");
-      const hudPhotoTag = document.getElementById("hud-photo-tag");
-      holoTabBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          holoTabBtns.forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          const idx = parseInt(btn.dataset.holo);
-          const data = CONFIG.holoPhotos[idx];
-          hudPhoto.src = data.img;
-          hudPhotoTag.textContent = data.tag;
-          playHackGlitchSound();
-        });
-      });
-
-      // Mission Logs Switcher
-      const logTabBtns = document.querySelectorAll(".log-tab-btn");
-      const logStatusInfo = document.getElementById("log-status-info");
-      const logText = document.getElementById("log-text");
-      logTabBtns.forEach(btn => {
-        btn.addEventListener("click", () => {
-          logTabBtns.forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          const idx = parseInt(btn.dataset.log);
-          const data = CONFIG.missionLogs[idx];
-          logStatusInfo.textContent = `> FILE: ${data.file} // STATUS: DECODED`;
-          logText.textContent = data.text;
-          playHackGlitchSound();
-        });
-      });
-
-      // Biometric Scanner Diagnostic
-      const scannerBtn = document.getElementById("scanner-btn");
-      const scanResult = document.getElementById("scan-result");
-      scannerBtn.addEventListener("click", () => {
-        scannerBtn.classList.add("scanning");
-        playHackGlitchSound();
-        setTimeout(() => {
-          scannerBtn.classList.remove("scanning");
-          scanResult.style.display = "block";
-          playHackGlitchSound();
-        }, 600);
-      });
-
-      // 4. Cyber Mini-Game: FIREWALL TAP (Love Engine Overload)
-      const startGameBtn = document.getElementById("start-game-btn");
-      const gameTimer = document.getElementById("game-timer");
-      const gameNodesHit = document.getElementById("game-nodes-hit");
-      const gameOverloadPct = document.getElementById("game-overload-pct");
-      const overloadBar = document.getElementById("overload-bar");
-      const nodes = document.querySelectorAll(".cyber-node-target");
-
-      let gameRunning = false;
-      let gameTimeLeft = 15;
-      let hits = 0;
-      let activeNodeIdx = null;
-      let gameInterval = null;
-
-      function pickRandomNode() {
-        nodes.forEach(n => n.classList.remove("active-target"));
-        let nextIdx;
-        do {
-          nextIdx = Math.floor(Math.random() * nodes.length);
-        } while (nextIdx === activeNodeIdx && nodes.length > 1);
-        activeNodeIdx = nextIdx;
-        nodes[activeNodeIdx].classList.add("active-target");
+      // Draw wireframe connections
+      hCtx.lineWidth = 1.1;
+      for (let i = 0; i < projected.length - 3; i += 3) {
+        const a = projected[i], b = projected[i + 3];
+        hCtx.strokeStyle = "rgba(255, 0, 127, 0.75)";
+        hCtx.beginPath(); hCtx.moveTo(a.x, a.y); hCtx.lineTo(b.x, b.y); hCtx.stroke();
+        hCtx.strokeStyle = "rgba(0, 245, 255, 0.55)";
+        hCtx.beginPath(); hCtx.moveTo(a.x, a.y); hCtx.lineTo(projected[i + 1].x, projected[i + 1].y); hCtx.stroke();
       }
-
-      nodes.forEach((node, idx) => {
-        node.addEventListener("click", () => {
-          if (!gameRunning) return;
-          if (idx === activeNodeIdx) {
-            hits++;
-            gameNodesHit.textContent = hits;
-            const pct = Math.min(100, hits * 8);
-            gameOverloadPct.textContent = `${pct}%`;
-            overloadBar.style.width = `${pct}%`;
-            playHackGlitchSound();
-
-            if (pct >= 100) {
-              endGame(true);
-            } else {
-              pickRandomNode();
-            }
-          }
-        });
+      // Glowing vertices
+      projected.forEach((pt, idx) => {
+        hCtx.fillStyle = idx % 3 === 0 ? "#ff007f" : "#00f5ff";
+        hCtx.fillRect(pt.x - 1.5, pt.y - 1.5, 3, 3);
       });
+      requestAnimationFrame(drawHeart3D);
+    }
+    drawHeart3D();
 
-      function endGame(isOverloadMax = false) {
-        gameRunning = false;
-        clearInterval(gameInterval);
-        nodes.forEach(n => n.classList.remove("active-target"));
-        startGameBtn.disabled = false;
-        startGameBtn.innerHTML = "<span>⚡ RE-BREACH FIREWALL // MAIN LAGI</span>";
-        playHackGlitchSound();
-        screenFlash.classList.add("flash-now");
-        setTimeout(() => screenFlash.classList.remove("flash-now"), 350);
-
-        setTimeout(() => {
-          if (isOverloadMax) {
-            alert(`🚨 CRITICAL OVERLOAD 100%! Kamu berhasil membobol firewall cinta dengan ${hits} hits! Koneksi cinta Player 1 & Player 2: UNSTOPPABLE & INFINITE! ❤️⚡`);
-          } else {
-            alert(`⚡ WAKTU HABIS! Kamu berhasil mengumpulkan ${hits} hits dengan Overload ${Math.min(100, hits * 8)}%! Hebat banget refleksmu, Player 1 makin bangga! 💖`);
-          }
-        }, 200);
+    // Live Heartbeat Oscilloscope
+    const eCanvas = document.getElementById("ekg-canvas");
+    const eCtx = eCanvas.getContext("2d");
+    let ePhase = 0;
+    function drawEkg() {
+      const w = eCanvas.width, h = eCanvas.height;
+      eCtx.fillStyle = "rgba(2, 6, 14, 0.25)";
+      eCtx.fillRect(0, 0, w, h);
+      eCtx.strokeStyle = "#00ff88";
+      eCtx.lineWidth = 2;
+      eCtx.beginPath();
+      for (let x = 0; x < w; x += 2) {
+        const t = ((x + ePhase) % 90) / 90;
+        let y = h / 2;
+        if (t > 0.35 && t < 0.42) y -= 8;
+        else if (t >= 0.44 && t < 0.48) y += 10;
+        else if (t >= 0.48 && t < 0.53) y -= 28;
+        else if (t >= 0.53 && t < 0.58) y += 18;
+        else if (t >= 0.62 && t < 0.72) y -= 7;
+        if (x === 0) eCtx.moveTo(x, y);
+        else eCtx.lineTo(x, y);
       }
+      eCtx.stroke();
+      ePhase += 2.2;
+      requestAnimationFrame(drawEkg);
+    }
+    drawEkg();
 
-      startGameBtn.addEventListener("click", () => {
-        if (gameRunning) return;
-        gameRunning = true;
-        hits = 0;
-        gameTimeLeft = 15;
-        gameNodesHit.textContent = "0";
-        gameOverloadPct.textContent = "0%";
-        overloadBar.style.width = "0%";
-        gameTimer.textContent = "15s";
-        startGameBtn.disabled = true;
-        startGameBtn.innerHTML = "<span>⚡ HACKING IN PROGRESS...</span>";
-        playHackGlitchSound();
+    /* ============================================================
+       MODULE 2: HOLOGRAPHIC MEMORY PRISM
+       ============================================================ */
+    const camTabs = document.getElementById("cam-tabs");
+    function selectCam(idx) {
+      const c = GIFT_CONFIG.cameras[idx];
+      document.getElementById("holo-img").src = c.img;
+      document.getElementById("holo-cam-id").textContent = c.id;
+      document.getElementById("holo-cap-title").textContent = c.title;
+      document.getElementById("holo-cap-desc").textContent = c.desc;
+      camTabs.querySelectorAll(".cam-tab").forEach((b, i) => b.classList.toggle("active", i === idx));
+      cyberTone(540 + idx * 60, 0.06, "triangle", 0.04);
+    }
+    GIFT_CONFIG.cameras.forEach((c, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "cam-tab" + (idx === 0 ? " active" : "");
+      b.textContent = c.id;
+      b.addEventListener("click", () => selectCam(idx));
+      camTabs.appendChild(b);
+    });
+    selectCam(0);
 
-        pickRandomNode();
+    let glitchOn = false;
+    document.getElementById("glitch-toggle-btn").addEventListener("click", (e) => {
+      glitchOn = !glitchOn;
+      document.getElementById("holo-frame").classList.toggle("glitch-mode", glitchOn);
+      e.target.textContent = glitchOn ? "RGB GLITCH: ON" : "RGB GLITCH: OFF";
+      cyberTone(glitchOn ? 780 : 320, 0.07, "sawtooth", 0.04);
+    });
 
-        gameInterval = setInterval(() => {
-          gameTimeLeft--;
-          gameTimer.textContent = `${gameTimeLeft}s`;
-          if (gameTimeLeft <= 0) {
-            endGame(false);
-          }
-        }, 1000);
-      });
+    /* ============================================================
+       MODULE 3: FIREWALL_BREACH.exe REFLEX MINI-GAME
+       ============================================================ */
+    const bGrid = document.getElementById("breach-grid");
+    const bNodes = [];
+    for (let i = 0; i < 9; i++) {
+      const n = document.createElement("button");
+      n.type = "button";
+      n.className = "breach-node";
+      n.textContent = `0${i + 1}`;
+      n.addEventListener("click", () => hitNode(i));
+      bGrid.appendChild(n);
+      bNodes.push(n);
+    }
 
-      // 5. AI GOMBALAN COMPILER.exe
-      const cyberGombalanList = [
-        "> Error 404: Alasan untuk berhenti mencintaimu tidak ditemukan di seluruh database semesta digital.",
-        "> CPU otakku bottleneck 100% setiap kali melihat senyumanmu yang mempesona.",
-        "> Kamu bukan cuma IP Address di jaringanku, kamu adalah default gateway seluruh hidupku.",
-        "> Mau ada jutaan malware menyerang, antivirus terbaikku tetap pelukan hangatmu.",
-        "> Kalau cinta kita adalah source code, aku bakal commit ke repository hidupku selamanya tanpa rollback.",
-        "> Sinyal Wi-Fi bisa down, tapi sinyal neural hatiku ke kamu selalu 5G ultra speed dengan latency nol.",
-        "> Sistem operasi hidupku langsung crash kalau kamu nggak online di hariku.",
-        "> Hatiku nggak butuh reboot, cuma butuh kehadiranmu di setiap baris kodingan takdir.",
-        "> Kamu bagaikan GPU RTX 5090: bikin duniaku terasa begitu nyata, jernih, dan penuh warna indah.",
-        "> Aku nggak butuh query SQL yang rumit, karena satu-satunya hasil pencarian terindah di hidupku adalah KAMU."
-      ];
-      const compilerBtn = document.getElementById("compiler-btn");
-      const compilerOutput = document.getElementById("compiler-output");
-      let lastCompilerIdx = 0;
+    let bRunning = false, bScore = 0, bTime = 15, bActiveIdx = -1, bClock = null, bHop = null;
+    function setRandomNode() {
+      bNodes.forEach((n, i) => { n.classList.remove("target"); n.textContent = `0${i + 1}`; });
+      bActiveIdx = Math.floor(Math.random() * 9);
+      bNodes[bActiveIdx].classList.add("target");
+      bNodes[bActiveIdx].textContent = "💖";
+    }
+    function hitNode(idx) {
+      if (!bRunning || idx !== bActiveIdx) return;
+      bScore = Math.min(100, bScore + 15);
+      document.getElementById("breach-fill").style.width = bScore + "%";
+      document.getElementById("breach-timer").textContent = `${bTime}s // ${bScore}%`;
+      cyberTone(660 + bScore * 4, 0.07, "triangle", 0.06);
+      if (bScore >= 100) {
+        stopBreach(true);
+      } else {
+        setRandomNode();
+      }
+    }
+    function stopBreach(won) {
+      bRunning = false;
+      clearInterval(bClock);
+      clearInterval(bHop);
+      bNodes.forEach((n, i) => { n.classList.remove("target"); n.textContent = `0${i + 1}`; });
+      document.getElementById("breach-msg").textContent = won
+        ? GIFT_CONFIG.breachReward
+        : "⚠ WAKTU HABIS! Klik tombol di bawah untuk retas ulang!";
+      if (won) [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => cyberTone(f, 0.14, "triangle", 0.07), i * 80));
+    }
+    document.getElementById("breach-start-btn").addEventListener("click", () => {
+      bRunning = true;
+      bScore = 0;
+      bTime = 15;
+      document.getElementById("breach-fill").style.width = "0%";
+      document.getElementById("breach-msg").textContent = "HACKING IN PROGRESS... Tap node 💖 secepatnya!";
+      document.getElementById("breach-timer").textContent = "15s // 0%";
+      setRandomNode();
+      clearInterval(bClock); clearInterval(bHop);
+      bHop = setInterval(() => { if (bRunning) setRandomNode(); }, 950);
+      bClock = setInterval(() => {
+        bTime--;
+        document.getElementById("breach-timer").textContent = `${bTime}s // ${bScore}%`;
+        if (bTime <= 0) stopBreach(false);
+      }, 1000);
+    });
 
-      compilerBtn.addEventListener("click", () => {
-        playHackGlitchSound();
-        compilerBtn.disabled = true;
-        compilerBtn.innerHTML = "<span>⚡ COMPILING...</span>";
+    /* ============================================================
+       MODULE 4: INTERACTIVE TERMINAL LOVE_COMPILER.exe
+       ============================================================ */
+    const RESPONSES = {
+      "/gombal": [
+        "SYSTEM ALERT: Kalau senyummu adalah bug, aku nggak bakal pernah mau fix selamanya 💖",
+        "DIAGNOSTIC: Kamu bukan Wi-Fi, tapi setiap dekat kamu koneksi hatiku langsung 5G Full Bar ⚡",
+        "LOG: Di tahun 2077 semua bisa di-upgrade, kecuali kamu—karena kamu udah versi paling sempurna."
+      ],
+      "/janji": [
+        "PROTOCOL_LOCKED: Janji bakal selalu ada buat dengerin ceritamu, jajan bareng, dan dukung semua mimpimu 🤝💖"
+      ],
+      "/alasan": [
+        "TOP 3 REASONS: (1) Tawa kamu nular banget, (2) Perhatian kecilmu selalu bikin tenang, (3) Kamu jadi dirimu sendiri ✨"
+      ],
+      "/hug": [
+        "TRANSMITTING VIRTUAL HUG... [██████████] 100% DELIVERED! 🤗💞 (Klaim peluk aslinya pas ketemu ya!)"
+      ],
+      "/stats": [
+        `RECIPIENT: ${GIFT_CONFIG.recipientName} | CUTENESS: OVERFLOW (∞) | LOYALTY: 100% | COMPATIBILITY: 99.98%`
+      ]
+    };
 
-        let nextIdx;
-        do {
-          nextIdx = Math.floor(Math.random() * cyberGombalanList.length);
-        } while (nextIdx === lastCompilerIdx);
-        lastCompilerIdx = nextIdx;
+    const termLog = document.getElementById("term-log");
+    function runCmd(raw) {
+      const cmd = raw.trim().toLowerCase();
+      if (!cmd) return;
+      const pCmd = document.createElement("p");
+      pCmd.className = "cmd-echo";
+      pCmd.textContent = "$ " + raw;
+      termLog.appendChild(pCmd);
 
-        compilerOutput.textContent = "> COMPILING NEURAL_SWEET_TALK.exe... [OK]";
-        setTimeout(() => {
-          compilerOutput.textContent = cyberGombalanList[nextIdx];
-          compilerBtn.disabled = false;
-          compilerBtn.innerHTML = "<span>⚡ COMPILE NEW GOMBALAN.exe</span>";
-          playHackGlitchSound();
-        }, 400);
-      });
+      const pool = RESPONSES[cmd];
+      const out = pool
+        ? pool[Math.floor(Math.random() * pool.length)]
+        : `> Pesan "${raw}" diterima! Server mengonfirmasi: Player 1 sayang kamu 3000% ⚡💖`;
+      const pOut = document.createElement("p");
+      pOut.className = "love-out";
+      pOut.textContent = out;
+      termLog.appendChild(pOut);
+      termLog.scrollTop = termLog.scrollHeight;
+      cyberTone(720, 0.06, "triangle", 0.045);
+    }
 
-      // 6. Cyber Compatibility Quiz
-      const cqOpts = document.querySelectorAll(".cyber-quiz-opt");
-      const cq1 = document.getElementById("cq-1");
-      const cq2 = document.getElementById("cq-2");
-      const cq3 = document.getElementById("cq-3");
-      const cqResult = document.getElementById("cyber-quiz-result");
-
-      cqOpts.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const qid = btn.dataset.cqid;
-          btn.classList.add("opt-selected");
-          playHackGlitchSound();
-
-          setTimeout(() => {
-            if (qid === "1") {
-              cq1.style.display = "none";
-              cq2.style.display = "block";
-            } else if (qid === "2") {
-              cq2.style.display = "none";
-              cq3.style.display = "block";
-            } else if (qid === "3") {
-              cq3.style.display = "none";
-              cqResult.style.display = "block";
-              playHackGlitchSound();
-              screenFlash.classList.add("flash-now");
-              setTimeout(() => screenFlash.classList.remove("flash-now"), 350);
-            }
-          }, 350);
-        });
-      });
+    document.querySelectorAll(".cmd-chip[data-cmd]").forEach(btn => {
+      btn.addEventListener("click", () => runCmd(btn.dataset.cmd));
+    });
+    document.getElementById("term-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("term-input");
+      runCmd(inp.value);
+      inp.value = "";
     });
   </script>
 </body>

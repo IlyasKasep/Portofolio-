@@ -3,17 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>A Story of Us • Aesthetic Minimalist Digital Gift</title>
-
-  <!-- Google Fonts: Playfair Display (Serif Elegan) & Plus Jakarta Sans (Sans-Serif Clean) & Caveat (Handwritten Signature) -->
+  <title>Maison d'Amour • Aesthetic Minimalist Scrapbook Gift</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
   <style>
-    /* ========================================================
-       1. CSS RESET & COLOR PALETTE (Warm, Soft, & Premium)
-       ======================================================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -22,1640 +16,1303 @@
     }
 
     :root {
-      --bg-warm: #faf7f2;
-      --bg-card: #ffffff;
-      --bg-subtle: #f3ede2;
-      
-      --text-main: #2b2826;
-      --text-muted: #736d67;
-      --text-light: #9e9790;
-      
-      --accent-rose: #b57a74;
-      --accent-rose-soft: #f4e5e3;
-      --accent-gold: #c29d5b;
-      --accent-gold-soft: #fbf5ea;
-      
-      --border-soft: rgba(43, 40, 38, 0.08);
-      --border-accent: rgba(181, 122, 116, 0.28);
-      
-      --font-serif: 'Playfair Display', Georgia, serif;
-      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
-      --font-script: 'Caveat', cursive;
-
-      --shadow-soft: 0 12px 36px rgba(43, 40, 38, 0.05), 0 2px 6px rgba(43, 40, 38, 0.03);
-      --shadow-polaroid: 0 16px 40px rgba(43, 40, 38, 0.08), 0 4px 12px rgba(43, 40, 38, 0.04);
-      --shadow-hover: 0 24px 48px rgba(43, 40, 38, 0.12), 0 6px 16px rgba(43, 40, 38, 0.06);
+      --paper: #f9f5ee;
+      --paper-deep: #f2eadf;
+      --card: #fffdf9;
+      --ink: #27221f;
+      --ink-muted: #6e655e;
+      --ink-soft: #9e9389;
+      --rose: #a85c57;
+      --rose-dark: #7d3a36;
+      --rose-soft: #f5e5e3;
+      --gold: #b89151;
+      --gold-soft: #f8f0df;
+      --line: rgba(39, 34, 31, 0.1);
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --script: 'Caveat', cursive;
+      --shadow-paper: 0 20px 50px rgba(39, 34, 31, 0.08), 0 4px 14px rgba(39, 34, 31, 0.04);
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
+    html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-warm);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 15px;
-      line-height: 1.85;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(184, 145, 81, 0.12), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(168, 92, 87, 0.11), transparent 42%),
+        var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14px;
+      line-height: 1.75;
       overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
-    ::selection {
-      background-color: var(--accent-rose-soft);
-      color: var(--accent-rose);
-    }
-
+    /* Subtle Linen Paper Grain */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 1;
-      opacity: 0.03;
-      background-image: radial-gradient(#2b2826 1px, transparent 1px);
-      background-size: 24px 24px;
+      opacity: 0.035;
+      background-image:
+        radial-gradient(var(--ink) 0.75px, transparent 0.75px),
+        radial-gradient(var(--gold) 0.75px, transparent 0.75px);
+      background-size: 26px 26px;
+      background-position: 0 0, 13px 13px;
     }
 
-    /* Fixed Floating BGM Controller */
-    .bgm-fixed-control {
+    #petals-canvas {
       position: fixed;
-      top: 20px;
-      right: 20px;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Floating Vinyl Turntable Control */
+    .vinyl-pill {
+      position: fixed;
+      top: 16px;
+      right: 16px;
       z-index: 100;
       display: flex;
       align-items: center;
       gap: 10px;
-      background: rgba(255, 255, 255, 0.9);
+      padding: 6px 14px 6px 7px;
+      border-radius: 999px;
+      border: 1px solid rgba(39, 34, 31, 0.12);
+      background: rgba(255, 253, 249, 0.9);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid var(--border-soft);
-      border-radius: 999px;
-      padding: 7px 15px 7px 9px;
-      box-shadow: 0 8px 24px rgba(43, 40, 38, 0.08);
+      box-shadow: 0 10px 28px rgba(39, 34, 31, 0.1);
       cursor: pointer;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .bgm-fixed-control:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(43, 40, 38, 0.12);
-      border-color: var(--border-accent);
-    }
-
-    .bgm-disc {
-      width: 26px;
-      height: 26px;
+    .vinyl-pill:hover { transform: translateY(-2px); border-color: var(--rose); }
+    .vinyl-disc {
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      background: var(--accent-rose-soft);
-      color: var(--accent-rose);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      transition: transform 0.3s ease;
+      background:
+        radial-gradient(circle, var(--rose) 0 24%, #1e1a18 25% 42%, #352f2c 43% 47%, #1c1816 48% 100%);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      position: relative;
+      display: grid;
+      place-items: center;
     }
-    .bgm-fixed-control.is-playing .bgm-disc {
-      animation: spin-disc 4s linear infinite;
-      background: var(--accent-rose);
-      color: #fff;
-    }
-    @keyframes spin-disc {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-    .bgm-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-main);
-    }
-
-    .bgm-wave {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-      height: 12px;
-    }
-    .bgm-wave span {
-      width: 2px;
+    .vinyl-disc::after {
+      content: "";
+      width: 4px;
       height: 4px;
-      background: var(--accent-rose);
-      border-radius: 1px;
+      border-radius: 50%;
+      background: var(--card);
     }
-    .bgm-fixed-control.is-playing .bgm-wave span:nth-child(1) {
-      animation: wave-bounce 0.8s ease-in-out infinite alternate;
+    .vinyl-pill.playing .vinyl-disc { animation: spin 4.2s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .vinyl-meta {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.15;
     }
-    .bgm-fixed-control.is-playing .bgm-wave span:nth-child(2) {
-      animation: wave-bounce 0.8s ease-in-out 0.2s infinite alternate;
+    .vinyl-title {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
     }
-    .bgm-fixed-control.is-playing .bgm-wave span:nth-child(3) {
-      animation: wave-bounce 0.8s ease-in-out 0.4s infinite alternate;
-    }
-    @keyframes wave-bounce {
-      from { height: 3px; }
-      to { height: 12px; }
-    }
-
-    /* Floating Canvas */
-    #petals-canvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      opacity: 0.65;
+    .vinyl-sub {
+      font-size: 9px;
+      color: var(--rose);
+      font-family: var(--serif);
+      font-style: italic;
     }
 
-    /* ========================================================
-       2. HERO SECTION
-       ======================================================== */
-    .hero-section {
+    /* ============================================================
+       HERO GATE: EDITORIAL COVER + WAX-SEAL ENVELOPE
+       ============================================================ */
+    .cover-stage {
       position: relative;
       z-index: 10;
       min-height: 100vh;
+      max-width: 580px;
+      margin: 0 auto;
+      padding: 26px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+    }
+
+    .masthead {
+      width: 100%;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .cover-editorial {
+      margin: 26px 0 20px;
+    }
+    .cover-kicker {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .cover-title {
+      font-family: var(--serif);
+      font-size: clamp(40px, 11vw, 64px);
+      font-weight: 400;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .cover-title em {
+      font-style: italic;
+      color: var(--rose);
+    }
+    .cover-lead {
+      margin: 14px auto 0;
+      max-width: 400px;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      font-weight: 300;
+    }
+
+    /* Tactile Wax-Seal Envelope */
+    .envelope-wrap {
+      position: relative;
+      width: min(330px, 88vw);
+      margin: 22px auto 18px;
+      cursor: pointer;
+      perspective: 900px;
+    }
+    .envelope-body {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10.5;
+      background: linear-gradient(155deg, #fffdf9 0%, #f4ebde 100%);
+      border-radius: 10px;
+      border: 1px solid rgba(184, 145, 81, 0.35);
+      box-shadow: 0 24px 55px rgba(39, 34, 31, 0.14), 0 4px 12px rgba(39, 34, 31, 0.06);
+      overflow: hidden;
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .envelope-wrap:hover .envelope-body { transform: translateY(-4px); }
+
+    /* Envelope diagonal paper creases */
+    .envelope-body::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(33deg, transparent 49.5%, rgba(39, 34, 31, 0.06) 49.8%, rgba(39, 34, 31, 0.06) 50.3%, transparent 50.6%),
+        linear-gradient(-33deg, transparent 49.5%, rgba(39, 34, 31, 0.06) 49.8%, rgba(39, 34, 31, 0.06) 50.3%, transparent 50.6%);
+      pointer-events: none;
+    }
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 58%;
+      background: linear-gradient(180deg, #f6eee2 0%, #fffdf8 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(184, 145, 81, 0.3);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 3;
+      filter: drop-shadow(0 6px 10px rgba(39, 34, 31, 0.08));
+    }
+    .envelope-wrap.opened .envelope-flap {
+      transform: rotateX(180deg);
+    }
+    .envelope-note-peek {
+      position: absolute;
+      left: 10%;
+      right: 10%;
+      bottom: 10px;
+      height: 76%;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 60px 24px;
-      text-align: center;
+      padding: 12px;
+      z-index: 2;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .hero-content {
-      max-width: 580px;
-      margin: 0 auto;
+    .envelope-wrap.opened .envelope-note-peek {
+      transform: translateY(-28px);
     }
-    .hero-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.28em;
+    .envelope-note-peek span {
+      font-family: var(--script);
+      font-size: 24px;
+      color: var(--rose);
+    }
+    .envelope-note-peek small {
+      font-size: 9px;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
-      color: var(--accent-rose);
-      margin-bottom: 20px;
-      opacity: 0;
-      animation: fade-down 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.2s forwards;
+      color: var(--ink-soft);
+      margin-top: 2px;
     }
-    .hero-title {
-      font-family: var(--font-serif);
-      font-size: clamp(34px, 8vw, 54px);
-      font-weight: 400;
+
+    /* 3D Glossy Wax Seal */
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 6;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 28%, #d9827c 0%, var(--rose) 48%, var(--rose-dark) 100%);
+      border: 3px solid rgba(255, 240, 235, 0.35);
+      box-shadow:
+        0 8px 20px rgba(125, 58, 54, 0.42),
+        inset 0 2px 6px rgba(255, 255, 255, 0.45),
+        inset 0 -4px 8px rgba(60, 20, 18, 0.45);
+      display: grid;
+      place-items: center;
+      color: #fdf2ee;
+      font-family: var(--serif);
       font-style: italic;
-      line-height: 1.2;
-      color: var(--text-main);
-      margin-bottom: 20px;
-      letter-spacing: -0.02em;
-      opacity: 0;
-      animation: fade-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+      font-size: 20px;
+      font-weight: 600;
+      transition: transform 0.35s ease, opacity 0.35s ease;
     }
-    .hero-subtitle {
-      font-size: clamp(14px, 3.8vw, 16px);
-      font-weight: 300;
-      color: var(--text-muted);
-      line-height: 1.85;
-      max-width: 440px;
-      margin: 0 auto;
-      opacity: 0;
-      animation: fade-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.6s forwards;
+    .wax-seal::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 240, 235, 0.45);
     }
-    .hero-date-pill {
+    .envelope-wrap:hover .wax-seal { transform: translate(-50%, -50%) scale(1.07); }
+    .envelope-wrap.opened .wax-seal { transform: translate(-50%, -50%) scale(1.4); opacity: 0; }
+
+    .open-cta-pill {
+      margin-top: 12px;
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      margin-top: 28px;
-      padding: 6px 18px;
+      padding: 11px 24px;
       border-radius: 999px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
+      background: var(--ink);
+      color: var(--card);
       font-size: 11px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent-gold);
-      box-shadow: 0 4px 16px rgba(43, 40, 38, 0.04);
-      opacity: 0;
-      animation: fade-up 1.4s cubic-bezier(0.16, 1, 0.3, 1) 0.8s forwards;
-    }
-
-    .scroll-indicator {
-      position: absolute;
-      bottom: 28px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--text-light);
-      opacity: 0;
-      animation: fade-in 1.4s ease 1.2s forwards;
-    }
-    .scroll-indicator span {
-      font-size: 9px;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       font-weight: 500;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(39, 34, 31, 0.18);
+      transition: transform 0.2s, background 0.2s;
     }
-    .chevron-icon {
-      width: 18px;
-      height: 18px;
-      animation: bounce-chevron 2s infinite ease-in-out;
+    .open-cta-pill:hover { background: var(--rose); transform: translateY(-2px); }
+
+    /* Live Time Together Strip */
+    .time-strip {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 18px;
+      padding: 14px 10px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 249, 0.65);
     }
-    @keyframes bounce-chevron {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(6px); }
+    .time-cell strong {
+      display: block;
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--ink);
     }
-    @keyframes fade-down {
-      from { opacity: 0; transform: translateY(-16px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fade-up {
-      from { opacity: 0; transform: translateY(20px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    @keyframes fade-in {
-      from { opacity: 0; }
-      to { opacity: 0.8; }
+    .time-cell span {
+      font-size: 8.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
     }
 
-    /* ========================================================
-       3. STORY CONTAINER
-       ======================================================== */
-    .story-container {
+    /* ============================================================
+       MAIN SCRAPBOOK BODY (UNLOCKED AFTER BREAKING SEAL)
+       ============================================================ */
+    #scrapbook-main {
+      display: none;
       position: relative;
       z-index: 10;
-      width: 100%;
-      max-width: 620px;
+      max-width: 580px;
       margin: 0 auto;
-      padding: 40px 24px 100px;
+      padding: 10px 20px 80px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
     }
-    .story-spine {
-      position: absolute;
-      top: 0;
-      bottom: 120px;
-      left: 50%;
-      width: 1px;
-      background: linear-gradient(
-        to bottom,
-        transparent,
-        rgba(181, 122, 116, 0.25) 8%,
-        rgba(181, 122, 116, 0.25) 92%,
-        transparent
-      );
-      transform: translateX(-50%);
-      pointer-events: none;
+    #scrapbook-main.visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
     }
 
-    .story-item {
-      position: relative;
-      margin-bottom: 72px;
-      width: 100%;
+    .chapter-block {
+      margin-top: 56px;
     }
-
-    .chapter-tag {
+    .chapter-head {
       text-align: center;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
-    .chapter-pill {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.22em;
+    .chapter-num {
+      font-size: 9.5px;
+      letter-spacing: 0.26em;
       text-transform: uppercase;
-      color: var(--accent-rose);
-      background: rgba(181, 122, 116, 0.08);
-      border: 1px solid var(--border-accent);
-      padding: 4px 14px;
-      border-radius: 999px;
+      color: var(--rose);
+      font-weight: 600;
+    }
+    .chapter-title {
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-size: clamp(28px, 7.5vw, 38px);
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .chapter-sub {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      font-weight: 300;
     }
 
-    /* Polaroid Photo Card */
-    .polaroid-card {
+    /* 1. INTERACTIVE SWIPEABLE POLAROID DECK */
+    .polaroid-deck-stage {
       position: relative;
-      background: var(--bg-card);
-      padding: 14px 14px 24px;
-      border-radius: 4px;
-      box-shadow: var(--shadow-polaroid);
-      border: 1px solid rgba(43, 40, 38, 0.04);
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-      max-width: 440px;
+      width: min(340px, 86vw);
+      height: 390px;
       margin: 0 auto;
     }
-    .polaroid-card:hover {
-      transform: scale(1.02) rotate(0deg) !important;
-      box-shadow: var(--shadow-hover);
+    .polaroid-slide {
+      position: absolute;
+      inset: 0;
+      background: #ffffff;
+      padding: 14px 14px 20px;
+      border-radius: 6px;
+      border: 1px solid rgba(39, 34, 31, 0.08);
+      box-shadow: var(--shadow-paper);
+      cursor: pointer;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+      display: flex;
+      flex-direction: column;
     }
     .polaroid-tape {
       position: absolute;
-      top: -12px;
+      top: -11px;
       left: 50%;
-      transform: translateX(-50%);
-      width: 90px;
-      height: 24px;
-      background: rgba(244, 229, 227, 0.88);
-      border-left: 2px dashed rgba(181, 122, 116, 0.4);
-      border-right: 2px dashed rgba(181, 122, 116, 0.4);
-      backdrop-filter: blur(2px);
-      z-index: 5;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 86px;
+      height: 22px;
+      background: rgba(245, 229, 227, 0.88);
+      border-left: 2px dashed rgba(168, 92, 87, 0.35);
+      border-right: 2px dashed rgba(168, 92, 87, 0.35);
     }
-    .polaroid-image-wrapper {
-      position: relative;
+    .polaroid-img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      flex: 1;
+      border-radius: 3px;
       overflow: hidden;
-      border-radius: 2px;
-      background: var(--bg-subtle);
+      background: var(--paper-deep);
     }
-    .polaroid-image-wrapper img {
+    .polaroid-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .polaroid-card:hover .polaroid-image-wrapper img {
-      transform: scale(1.04);
-    }
-    .polaroid-caption {
-      margin-top: 16px;
+    .polaroid-meta {
+      padding-top: 12px;
       text-align: center;
-      font-family: var(--font-script);
-      font-size: 22px;
-      color: var(--text-main);
-      line-height: 1.3;
     }
-    .polaroid-date {
+    .polaroid-meta .cap {
+      font-family: var(--script);
+      font-size: 24px;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .polaroid-meta .dt {
       display: block;
       margin-top: 4px;
-      font-family: var(--font-sans);
-      font-size: 10px;
-      letter-spacing: 0.16em;
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--text-light);
+      color: var(--ink-soft);
     }
-    .tilt-left { transform: rotate(-1.6deg); }
-    .tilt-right { transform: rotate(1.8deg); }
-    .tilt-slight-left { transform: rotate(-0.9deg); }
-    .tilt-slight-right { transform: rotate(1.2deg); }
-
-    /* Narrative Text Card */
-    .narrative-card {
-      position: relative;
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 32px 28px;
-      box-shadow: var(--shadow-soft);
-      border: 1px solid var(--border-soft);
-      max-width: 480px;
-      margin: 0 auto;
-      text-align: center;
+    .deck-controls {
+      margin-top: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
     }
-    .narrative-quote-mark {
-      font-family: var(--font-serif);
-      font-size: 38px;
-      line-height: 1;
-      color: var(--accent-rose);
-      opacity: 0.45;
-      margin-bottom: 8px;
-    }
-    .narrative-heading {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--text-main);
-      margin-bottom: 12px;
-      letter-spacing: -0.01em;
-    }
-    .narrative-body {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.85;
-      font-weight: 300;
-    }
-    .narrative-signature {
-      margin-top: 20px;
-      font-family: var(--font-script);
-      font-size: 24px;
-      color: var(--accent-rose);
-    }
-
-    /* Days of Love Counter */
-    .counter-section {
-      text-align: center;
-      padding: 36px 20px;
-      background: var(--accent-gold-soft);
-      border: 1px solid rgba(194, 157, 91, 0.2);
-      border-radius: 16px;
-      margin: 0 auto;
-      max-width: 480px;
-    }
-    .counter-label {
-      font-size: 10px;
-      letter-spacing: 0.24em;
+    .soft-btn {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(39, 34, 31, 0.18);
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--accent-gold);
-      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
     }
-    .counter-number {
-      font-family: var(--font-serif);
-      font-size: clamp(38px, 9vw, 56px);
-      font-weight: 600;
-      color: var(--text-main);
-      line-height: 1.1;
-      margin: 10px 0;
-    }
-    .counter-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-weight: 300;
-    }
+    .soft-btn:hover { background: var(--ink); color: var(--card); border-color: var(--ink); }
+    .soft-btn.primary { background: var(--rose); color: #fff; border-color: var(--rose); }
+    .soft-btn.primary:hover { background: var(--rose-dark); }
 
-    /* 10 Reasons Flip / Grid Cards */
-    .reasons-header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-    .reasons-title {
-      font-family: var(--font-serif);
-      font-size: 22px;
-      font-style: italic;
-      color: var(--text-main);
-      margin-bottom: 6px;
-    }
-    .reasons-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-      letter-spacing: 0.05em;
-    }
-    .reasons-grid {
+    /* 2. REAL GOLD-FOIL SCRATCH-OFF COUPONS */
+    .coupon-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 12px;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-    .reason-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 16px 20px;
-      display: flex;
-      align-items: flex-start;
       gap: 14px;
-      box-shadow: 0 4px 14px rgba(43, 40, 38, 0.03);
-      transition: all 0.25s ease;
-      cursor: pointer;
     }
-    .reason-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-accent);
-      box-shadow: 0 8px 24px rgba(181, 122, 116, 0.1);
-    }
-    .reason-num {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-style: italic;
-      color: var(--accent-rose);
-      flex-shrink: 0;
-      line-height: 1.2;
-    }
-    .reason-text {
-      font-size: 13px;
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-
-    /* ========================================================
-       INTERACTIVE GOMBALAN ENVELOPES & 3D FLIP CARDS
-       ======================================================== */
-    .envelopes-section {
-      max-width: 500px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .envelopes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-top: 18px;
-      perspective: 1000px;
-    }
-    .envelope-card {
-      background: transparent;
-      height: 160px;
-      cursor: pointer;
-    }
-    .envelope-inner {
+    .scratch-card {
       position: relative;
-      width: 100%;
-      height: 100%;
-      text-align: center;
-      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-      transform-style: preserve-3d;
       border-radius: 14px;
-      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      background: var(--card);
+      border: 1px solid rgba(184, 145, 81, 0.35);
+      box-shadow: var(--shadow-paper);
+      min-height: 112px;
     }
-    .envelope-card.is-flipped .envelope-inner {
-      transform: rotateY(180deg);
+    .scratch-under {
+      padding: 20px 18px;
+      text-align: center;
+      background: radial-gradient(circle at top right, var(--gold-soft), var(--card) 70%);
     }
-    .envelope-front, .envelope-back {
+    .scratch-tag {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .scratch-prize {
+      margin-top: 6px;
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .scratch-note {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+    .scratch-canvas {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      -webkit-backface-visibility: hidden;
-      backface-visibility: hidden;
-      border-radius: 14px;
-      padding: 14px 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+      transition: opacity 0.45s ease;
     }
-    .envelope-front {
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-top: 3px solid var(--accent-rose);
-    }
-    .envelope-icon {
-      font-size: 26px;
-      margin-bottom: 6px;
-    }
-    .envelope-title {
-      font-family: var(--font-serif);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-main);
-      line-height: 1.3;
-    }
-    .envelope-hint {
-      margin-top: 6px;
-      font-size: 9px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--accent-rose);
-      font-weight: 600;
-    }
-    .envelope-back {
-      background: var(--accent-rose-soft);
-      border: 1px solid var(--border-accent);
-      transform: rotateY(180deg);
-      overflow-y: auto;
-    }
-    .envelope-quote {
-      font-family: var(--font-sans);
-      font-size: 11px;
-      line-height: 1.55;
-      color: var(--text-main);
-      font-weight: 400;
-    }
+    .scratch-canvas.cleared { opacity: 0; pointer-events: none; }
 
-    /* Gombalan Generator Bar */
-    .gombalan-generator-box {
-      margin-top: 20px;
-      background: var(--bg-card);
-      border: 1px dashed var(--accent-rose);
-      border-radius: 14px;
-      padding: 20px 18px;
-      box-shadow: var(--shadow-soft);
-    }
-    .gombalan-text-display {
-      font-family: var(--font-serif);
-      font-size: 15px;
-      font-style: italic;
-      color: var(--text-main);
-      min-height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      line-height: 1.6;
-      transition: opacity 0.3s ease;
-    }
-    .action-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-top: 14px;
-      background: var(--accent-rose);
-      color: #fff;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(181, 122, 116, 0.3);
-      transition: all 0.25s ease;
-    }
-    .action-pill-btn:hover {
-      background: #a36963;
-      transform: translateY(-2px);
-    }
-
-    /* ========================================================
-       INTERACTIVE COUPLE CHALLENGE GENERATOR
-       ======================================================== */
-    .challenge-card-box {
-      background: var(--bg-card);
-      border-radius: 18px;
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-soft);
-      padding: 30px 24px;
-      max-width: 480px;
-      margin: 0 auto;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .challenge-card-box::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-      background: linear-gradient(90deg, var(--accent-rose), var(--accent-gold));
-    }
-    .challenge-pill {
-      display: inline-block;
-      font-size: 9px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      font-weight: 600;
-      color: var(--accent-gold);
-      background: var(--accent-gold-soft);
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 12px;
-    }
-    .challenge-display-text {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      line-height: 1.6;
-      color: var(--text-main);
-      min-height: 60px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin: 12px 0;
-      padding: 10px;
-      background: var(--bg-warm);
-      border-radius: 10px;
-      border: 1px solid var(--border-soft);
-    }
-
-    /* ========================================================
-       INTERACTIVE COUPLE CHEMISTRY QUIZ
-       ======================================================== */
-    .quiz-card-box {
-      background: var(--bg-card);
-      border-radius: 18px;
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-soft);
-      padding: 30px 24px;
-      max-width: 480px;
-      margin: 0 auto;
-      text-align: center;
-    }
-    .quiz-question-title {
-      font-family: var(--font-serif);
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--text-main);
-      margin: 14px 0 16px;
-      line-height: 1.5;
-    }
-    .quiz-options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: left;
-    }
-    .quiz-option-btn {
-      background: var(--bg-warm);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 12px 16px;
-      font-size: 13px;
-      color: var(--text-main);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      transition: all 0.2s ease;
-      font-family: var(--font-sans);
-    }
-    .quiz-option-btn:hover {
-      border-color: var(--accent-rose);
-      background: var(--accent-rose-soft);
-    }
-    .quiz-option-btn.selected {
-      border-color: var(--accent-rose);
-      background: var(--accent-rose-soft);
-      font-weight: 600;
-      color: var(--accent-rose);
-    }
-    .quiz-result-banner {
-      display: none;
-      margin-top: 18px;
-      padding: 16px;
-      background: var(--accent-rose-soft);
-      border: 1px solid var(--border-accent);
-      border-radius: 12px;
-      font-size: 13px;
-      color: var(--text-main);
-      line-height: 1.6;
-    }
-      border-radius: 12px;
-      padding: 16px 20px;
-      display: flex;
-      align-items: flex-start;
+    /* 3. OPEN WHEN... 3D FLIP LETTERS */
+    .flip-grid {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 14px;
-      box-shadow: 0 4px 14px rgba(43, 40, 38, 0.03);
-      transition: all 0.25s ease;
+    }
+    @media (min-width: 520px) {
+      .flip-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    .flip-card {
+      perspective: 1000px;
+      height: 190px;
       cursor: pointer;
     }
-    .reason-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-accent);
-      box-shadow: 0 8px 24px rgba(181, 122, 116, 0.1);
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
     }
-    .reason-num {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      font-style: italic;
-      color: var(--accent-rose);
-      flex-shrink: 0;
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 14px;
+      padding: 18px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow-paper);
+    }
+    .flip-front {
+      background: linear-gradient(160deg, var(--card), var(--paper-deep));
+      border: 1px solid rgba(168, 92, 87, 0.25);
+    }
+    .flip-front .ico { font-size: 28px; margin-bottom: 10px; }
+    .flip-front strong {
+      font-family: var(--serif);
+      font-size: 19px;
+      font-weight: 600;
       line-height: 1.2;
     }
-    .reason-text {
-      font-size: 13px;
-      color: var(--text-main);
-      line-height: 1.6;
+    .flip-front small {
+      margin-top: 8px;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--rose);
     }
-
-    /* Bucket List Section */
-    .bucketlist-card {
-      background: var(--bg-card);
-      border-radius: 16px;
-      padding: 30px 24px;
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-soft);
-      max-width: 480px;
-      margin: 0 auto;
+    .flip-back {
+      transform: rotateY(180deg);
+      background: var(--rose);
+      color: #fff9f7;
+      border: 1px solid var(--rose-dark);
     }
-    .bucketlist-title {
-      font-family: var(--font-serif);
-      font-size: 20px;
+    .flip-back p {
+      font-family: var(--serif);
       font-style: italic;
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    .bucketlist-items {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .bucket-item {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
-    .bucket-item.checked {
-      color: var(--text-main);
-    }
-    .bucket-check {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1.5px solid var(--accent-rose);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 10px;
-      flex-shrink: 0;
-      color: #fff;
-      background: var(--accent-rose);
-    }
-    .bucket-check.unchecked {
-      background: transparent;
-      border-color: var(--border-soft);
-      color: transparent;
+      font-size: 16.5px;
+      line-height: 1.45;
     }
 
-    /* Closing Letter Card */
-    .closing-letter-card {
-      background: var(--bg-card);
+    /* 4. DATE NIGHT ROULETTE WHEEL */
+    .wheel-card {
+      background: var(--card);
+      border: 1px solid var(--line);
       border-radius: 20px;
-      padding: 40px 28px;
-      border: 1px solid var(--border-soft);
-      box-shadow: var(--shadow-polaroid);
-      max-width: 500px;
-      margin: 0 auto;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-paper);
+    }
+    .wheel-stage {
+      position: relative;
+      width: 248px;
+      height: 248px;
+      margin: 0 auto 16px;
+    }
+    .wheel-pointer {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      width: 0;
+      height: 0;
+      border-left: 10px solid transparent;
+      border-right: 10px solid transparent;
+      border-top: 18px solid var(--rose);
+      filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
+    }
+    #wheel-canvas {
+      width: 248px;
+      height: 248px;
+      display: block;
+    }
+    .wheel-result {
+      min-height: 36px;
+      font-family: var(--serif);
+      font-size: 21px;
+      font-style: italic;
+      color: var(--rose);
+      margin-bottom: 12px;
+    }
+
+    /* 5. CHEMISTRY QUIZ & CLOSING LETTER */
+    .letter-card {
+      background: var(--card);
+      border: 1px solid rgba(184, 145, 81, 0.3);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow-paper);
       text-align: center;
       position: relative;
     }
-    .closing-stamp {
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 2px dashed var(--accent-rose);
-      color: var(--accent-rose);
+    .letter-body {
+      font-family: var(--serif);
+      font-size: 19px;
+      line-height: 1.75;
+      color: var(--ink);
+      white-space: pre-line;
+      margin: 16px 0 22px;
+    }
+    .letter-sign {
+      font-family: var(--script);
+      font-size: 32px;
+      color: var(--rose);
+      margin-bottom: 22px;
+    }
+    .quiz-btn-list {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      margin: 0 auto 18px;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
     }
-    .closing-title {
-      font-family: var(--font-serif);
-      font-size: 24px;
-      font-style: italic;
-      margin-bottom: 16px;
+    .quiz-choice {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
     }
-    .closing-text {
-      font-size: 14px;
-      color: var(--text-muted);
-      line-height: 1.85;
-      font-weight: 300;
-      margin-bottom: 28px;
-      white-space: pre-wrap;
-    }
+    .quiz-choice:hover { border-color: var(--rose); background: var(--rose-soft); }
+    .quiz-choice.picked { background: var(--rose); color: #fff; border-color: var(--rose); }
 
-    .reply-btn {
+    .stamp-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background: var(--accent-rose);
-      color: #ffffff;
-      padding: 14px 28px;
+      gap: 8px;
+      padding: 13px 26px;
       border-radius: 999px;
-      font-size: 13px;
+      background: linear-gradient(135deg, var(--rose), var(--rose-dark));
+      color: #fff;
+      font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      text-decoration: none;
-      box-shadow: 0 8px 24px rgba(181, 122, 116, 0.35);
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reply-btn:hover {
-      background: #a36963;
-      transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(181, 122, 116, 0.45);
-    }
-
-    .footer-note {
-      margin-top: 48px;
-      text-align: center;
-      font-size: 10px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--text-light);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(168, 92, 87, 0.32);
+      transition: transform 0.2s;
     }
-
-    /* Scroll Reveal */
-    .reveal-on-scroll {
-      opacity: 0;
-      transform: translateY(35px);
-      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-      will-change: opacity, transform;
-    }
-    .reveal-on-scroll.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .stamp-btn:hover { transform: translateY(-2px); }
   </style>
 </head>
 <body>
-
-  <!-- Floating Ambient Canvas: Gentle Rose Petals -->
   <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
-  <!-- Fixed BGM Control -->
-  <div class="bgm-fixed-control" id="bgm-button" role="button" aria-label="Putar Musik Latar Belakang" tabindex="0">
-    <div class="bgm-disc">🎵</div>
-    <span class="bgm-label" id="bgm-status-text">PLAY MUSIC</span>
-    <div class="bgm-wave">
-      <span></span>
-      <span></span>
-      <span></span>
+  <!-- Floating Vintage Vinyl Music Box Player -->
+  <button type="button" class="vinyl-pill" id="vinyl-btn" aria-label="Putar musik romantis">
+    <span class="vinyl-disc" aria-hidden="true"></span>
+    <span class="vinyl-meta">
+      <span class="vinyl-title" id="vinyl-status">PLAY VINYL</span>
+      <span class="vinyl-sub">Nocturne Music Box</span>
+    </span>
+  </button>
+
+  <!-- ============================================================
+       HERO GATE: EDITORIAL COVER + WAX-SEAL ENVELOPE
+       ============================================================ -->
+  <header class="cover-stage" id="cover-stage">
+    <div class="masthead">
+      <span>MAISON D'AMOUR</span>
+      <span>ISSUE NO. 01</span>
+      <span id="masthead-date">24 OCT 2022</span>
     </div>
-  </div>
 
-  <!-- Audio Element -->
-  <audio id="bgm-audio" loop preload="auto">
-    <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-moment-piano-love-112196.mp3" type="audio/mpeg" />
-  </audio>
-
-  <!-- ========================================================
-       1. HERO OPENING SCREEN
-       ======================================================== -->
-  <header class="hero-section" id="hero">
-    <div class="hero-content">
-      <p class="hero-tag" id="hero-tag-text">CHAPTER I • A BEAUTIFUL JOURNEY</p>
-      <h1 class="hero-title" id="hero-title-text">Happy Anniversary,<br>Sayangku.</h1>
-      <p class="hero-subtitle" id="hero-subtitle-text">
-        Setiap detik bersamamu adalah puisi terindah yang pernah kutulis. Terima kasih telah hadir dan membuat duniaku terasa begitu hangat.
+    <div class="cover-editorial">
+      <p class="cover-kicker" id="hero-kicker">A TIMELESS KEEPSAKE FOR YOU</p>
+      <h1 class="cover-title">Happy Anniversary,<br><em id="hero-name">Sayangku.</em></h1>
+      <p class="cover-lead">
+        Sebuah arsip kecil penuh kenangan, kupon kejutan, dan surat cinta yang bisa kamu buka kapan pun kamu rindu.
       </p>
-      <div class="hero-date-pill">
-        <span>✨</span>
-        <span id="hero-anniversary-date">24 OKTOBER 2022 — SELAMANYA</span>
+
+      <!-- Interactive Wax-Seal Linen Envelope -->
+      <div class="envelope-wrap" id="envelope-wrap" role="button" tabindex="0" aria-label="Buka Amplop Segel Lilin">
+        <div class="envelope-body">
+          <div class="envelope-flap"></div>
+          <div class="envelope-note-peek">
+            <span>For My Favorite Person</span>
+            <small>TAP TO BREAK THE WAX SEAL</small>
+          </div>
+        </div>
+        <div class="wax-seal" id="wax-seal">A&amp;I</div>
       </div>
+
+      <button type="button" class="open-cta-pill" id="open-envelope-btn">
+        ✦ Buka Segel &amp; Jelajahi Cerita
+      </button>
     </div>
 
-    <a href="#story" class="scroll-indicator" aria-label="Scroll ke cerita kita">
-      <span>SCROLL CERITA KITA</span>
-      <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="6 9 12 15 18 9"></polyline>
-      </svg>
-    </a>
+    <div class="time-strip" aria-label="Waktu bersama">
+      <div class="time-cell"><strong id="t-days">0</strong><span>Hari</span></div>
+      <div class="time-cell"><strong id="t-hours">0</strong><span>Jam</span></div>
+      <div class="time-cell"><strong id="t-mins">0</strong><span>Menit</span></div>
+      <div class="time-cell"><strong id="t-secs">0</strong><span>Detik</span></div>
+    </div>
   </header>
 
-  <!-- ========================================================
-       2. SCROLLING STORY TIMELINE
-       ======================================================== -->
-  <main class="story-container" id="story">
-    <div class="story-spine" aria-hidden="true"></div>
+  <!-- ============================================================
+       MAIN EDITORIAL SCRAPBOOK CONTENT
+       ============================================================ -->
+  <main id="scrapbook-main">
+    <!-- CHAPTER 1: INTERACTIVE POLAROID STACK -->
+    <section class="chapter-block" id="chapter-polaroid">
+      <div class="chapter-head">
+        <p class="chapter-num">CHAPTER I • MEMORY ARCHIVE</p>
+        <h2 class="chapter-title">Tumpukan Polaroid Kita</h2>
+        <p class="chapter-sub">Ketuk foto di bawah untuk menggeser ke kenangan berikutnya.</p>
+      </div>
 
-    <!-- CHAPTER 01: Polaroid Memory Pertama -->
-    <article class="story-item reveal-on-scroll">
-      <div class="chapter-tag">
-        <span class="chapter-pill">01 • THE FIRST SMILE</span>
-      </div>
-      <div class="polaroid-card tilt-left">
-        <div class="polaroid-tape" aria-hidden="true"></div>
-        <div class="polaroid-image-wrapper">
-          <img id="photo-1" src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80" alt="Pertemuan Pertama" />
-        </div>
-        <p class="polaroid-caption" id="caption-1">"Hari saat pertama kali melihat senyum manismu."</p>
-        <span class="polaroid-date" id="date-1">Bandung, Pertemuan Pertama</span>
-      </div>
-    </article>
-
-    <!-- NARRATIVE 01 -->
-    <article class="story-item reveal-on-scroll">
-      <div class="narrative-card">
-        <div class="narrative-quote-mark">“</div>
-        <h2 class="narrative-heading">Bukan Sekadar Waktu</h2>
-        <p class="narrative-body" id="narrative-text-1">
-          Banyak orang bilang waktu berjalan sangat cepat saat kita bahagia. Tapi bersamamu, aku justru belajar menikmati setiap detik kecilnya: obrolan larut malam, tawa tanpa alasan, hingga secangkir kopi hangat di sore hari.
-        </p>
-        <div class="narrative-signature">— Always you, always us.</div>
-      </div>
-    </article>
-
-    <!-- CHAPTER 02: Polaroid Memory Kedua -->
-    <article class="story-item reveal-on-scroll">
-      <div class="chapter-tag">
-        <span class="chapter-pill">02 • FAVORITE ADVENTURE</span>
-      </div>
-      <div class="polaroid-card tilt-right">
-        <div class="polaroid-tape" aria-hidden="true"></div>
-        <div class="polaroid-image-wrapper">
-          <img id="photo-2" src="https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80" alt="Petualangan Bersama" />
-        </div>
-        <p class="polaroid-caption" id="caption-2">"Ke mana pun arahnya, asalkan bersamamu."</p>
-        <span class="polaroid-date" id="date-2">Sunset Walk • Our Little Secret Place</span>
-      </div>
-    </article>
-
-    <!-- DAYS OF LOVE COUNTER -->
-    <section class="story-item reveal-on-scroll">
-      <div class="counter-section">
-        <span class="counter-label">WE HAVE BEEN TOGETHER FOR</span>
-        <div class="counter-number" id="counter-days">730</div>
-        <p class="counter-desc" id="counter-text">Hari penuh cinta, tawa, dan rasa syukur bersamamu.</p>
+      <div class="polaroid-deck-stage" id="polaroid-deck"></div>
+      <div class="deck-controls">
+        <button type="button" class="soft-btn" id="deck-next-btn">Geser Foto →</button>
+        <span id="deck-counter" style="font-size:11px;letter-spacing:0.16em;color:var(--ink-soft);">01 / 04</span>
       </div>
     </section>
 
-    <!-- CHAPTER 03: Polaroid Memory Ketiga -->
-    <article class="story-item reveal-on-scroll">
-      <div class="chapter-tag">
-        <span class="chapter-pill">03 • GROWING TOGETHER</span>
+    <!-- CHAPTER 2: GOLD-FOIL SCRATCH-OFF LOVE COUPONS -->
+    <section class="chapter-block">
+      <div class="chapter-head">
+        <p class="chapter-num">CHAPTER II • GOLDEN VOUCHERS</p>
+        <h2 class="chapter-title">Kupon Gosok Spesial</h2>
+        <p class="chapter-sub">Gosok lapisan emas dengan jari atau mouse untuk melihat hadiah rahasiamu ✨</p>
       </div>
-      <div class="polaroid-card tilt-slight-left">
-        <div class="polaroid-tape" aria-hidden="true"></div>
-        <div class="polaroid-image-wrapper">
-          <img id="photo-3" src="https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80" alt="Tumbuh Bersama" />
-        </div>
-        <p class="polaroid-caption" id="caption-3">"Menjadi rumah paling nyaman untuk satu sama lain."</p>
-        <span class="polaroid-date" id="date-3">Everyday Life • Home in Your Heart</span>
-      </div>
-    </article>
 
-    <!-- CHAPTER 04: Polaroid Memory Keempat -->
-    <article class="story-item reveal-on-scroll">
-      <div class="chapter-tag">
-        <span class="chapter-pill">04 • ROADTRIPS &amp; DREAMS</span>
-      </div>
-      <div class="polaroid-card tilt-slight-right">
-        <div class="polaroid-tape" aria-hidden="true"></div>
-        <div class="polaroid-image-wrapper">
-          <img id="photo-4" src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80" alt="Momen Indah Berdua" />
-        </div>
-        <p class="polaroid-caption" id="caption-4">"Menatap masa depan dengan ribuan mimpi bersama."</p>
-        <span class="polaroid-date" id="date-4">Starlit Night • Our Future Horizon</span>
-      </div>
-    </article>
-
-    <!-- 6 LITTLE REASONS WHY I LOVE YOU -->
-    <section class="story-item reveal-on-scroll">
-      <div class="reasons-header">
-        <h3 class="reasons-title">Hal-Hal Kecil yang Membuatku Jatuh Cinta</h3>
-        <p class="reasons-subtitle">Setiap hari bersamamu selalu menghadirkan alasan baru.</p>
-      </div>
-      <div class="reasons-grid">
-        <div class="reason-card">
-          <span class="reason-num">01.</span>
-          <p class="reason-text">Caramu tersenyum dan tertawa lepas saat menceritakan hal-hal kecil yang konyol.</p>
-        </div>
-        <div class="reason-card">
-          <span class="reason-num">02.</span>
-          <p class="reason-text">Kebaikan hatimu dan ketulusanmu yang selalu hangat kepada siapa pun.</p>
-        </div>
-        <div class="reason-card">
-          <span class="reason-num">03.</span>
-          <p class="reason-text">Bagaimana kamu selalu ada dan sabar mendengarkan ceritaku tanpa menghakimi.</p>
-        </div>
-        <div class="reason-card">
-          <span class="reason-num">04.</span>
-          <p class="reason-text">Pelukan ternyaman yang selalu bisa menyembuhkan lelah di penghujung hari.</p>
-        </div>
-        <div class="reason-card">
-          <span class="reason-num">05.</span>
-          <p class="reason-text">Tatapan matamu yang teduh, yang membuatku merasa sangat dihargai dan dicintai.</p>
-        </div>
-        <div class="reason-card">
-          <span class="reason-num">06.</span>
-          <p class="reason-text">Dukunganmu yang tak pernah berhenti untuk setiap mimpi dan langkah hidupku.</p>
-        </div>
+      <div class="coupon-grid" id="coupon-grid"></div>
+      <div style="text-align:center;margin-top:14px;">
+        <button type="button" class="soft-btn" id="reveal-all-coupons">Buka Semua Kupon ✨</button>
       </div>
     </section>
 
-    <!-- BUCKET LIST OF OUR FUTURE -->
-    <section class="story-item reveal-on-scroll">
-      <div class="bucketlist-card">
-        <h3 class="bucketlist-title">Our Little Bucket List</h3>
-        <div class="bucketlist-items">
-          <div class="bucket-item checked">
-            <span class="bucket-check">✓</span>
-            <span>Pertama kali makan malam berdua &amp; grogi</span>
-          </div>
-          <div class="bucket-item checked">
-            <span class="bucket-check">✓</span>
-            <span>Nonton film favorit sambil berbagi cerita</span>
-          </div>
-          <div class="bucket-item checked">
-            <span class="bucket-check">✓</span>
-            <span>Saling menguatkan di hari-hari yang sulit</span>
-          </div>
-          <div class="bucket-item">
-            <span class="bucket-check unchecked">○</span>
-            <span>Liburan panjang ke kota impian kita berdua</span>
-          </div>
-          <div class="bucket-item">
-            <span class="bucket-check unchecked">○</span>
-            <span>Membangun rumah hangat impian kita bersama</span>
-          </div>
-          <div class="bucket-item">
-            <span class="bucket-check unchecked">○</span>
-            <span>Menua bersama dengan ribuan tawa dan cerita baru</span>
-          </div>
+    <!-- CHAPTER 3: OPEN WHEN 3D FLIP ENVELOPES -->
+    <section class="chapter-block">
+      <div class="chapter-head">
+        <p class="chapter-num">CHAPTER III • SECRET NOTES</p>
+        <h2 class="chapter-title">Kartu "Open When..."</h2>
+        <p class="chapter-sub">Sentuh tiap kartu untuk membalik dan membaca pesan hangat di baliknya.</p>
+      </div>
+
+      <div class="flip-grid" id="flip-grid"></div>
+    </section>
+
+    <!-- CHAPTER 4: PASTEL DATE NIGHT ROULETTE WHEEL -->
+    <section class="chapter-block">
+      <div class="chapter-head">
+        <p class="chapter-num">CHAPTER IV • DATE ROULETTE</p>
+        <h2 class="chapter-title">Roda Kencan Berikutnya</h2>
+        <p class="chapter-sub">Bingung mau date ke mana akhir pekan ini? Putar rodanya sekarang!</p>
+      </div>
+
+      <div class="wheel-card">
+        <div class="wheel-stage">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas id="wheel-canvas" width="248" height="248"></canvas>
         </div>
+        <div class="wheel-result" id="wheel-result">Siap menentukan kencan manis kita?</div>
+        <button type="button" class="soft-btn primary" id="spin-wheel-btn">✦ Putar Roda Kencan</button>
       </div>
     </section>
 
-    <!-- INTERACTIVE 1: LOVE FORTUNE ENVELOPES (GOMBALAN & SURAT RAHASIA) -->
-    <section class="story-item reveal-on-scroll">
-      <div class="envelopes-section">
-        <div class="chapter-tag">
-          <span class="chapter-pill">SPECIAL INTERACTIVE • TAP TO OPEN</span>
-        </div>
-        <h3 class="reasons-title">Amplop Rahasia &amp; Pujian Manis</h3>
-        <p class="reasons-subtitle">Ketuk amplop di bawah untuk membalik kartu dan membaca rahasianya.</p>
+    <!-- CHAPTER 5: CHEMISTRY CHECK + CLOSING LETTER -->
+    <section class="chapter-block">
+      <div class="chapter-head">
+        <p class="chapter-num">CHAPTER V • FINAL LETTER</p>
+        <h2 class="chapter-title">Surat Kecil Untukmu</h2>
+      </div>
 
-        <div class="envelopes-grid">
-          <!-- Card 1 -->
-          <div class="envelope-card" data-envelope="1">
-            <div class="envelope-inner">
-              <div class="envelope-front">
-                <span class="envelope-icon">💌</span>
-                <h4 class="envelope-title">Untuk Mata Manismu</h4>
-                <span class="envelope-hint">Buka Kartu ▸</span>
-              </div>
-              <div class="envelope-back">
-                <p class="envelope-quote">"Kamu tahu kenapa aku nggak butuh peta? Karena kemana pun aku melangkah, tujuan akhirnya selalu kembali ke pelukanmu."</p>
-              </div>
-            </div>
-          </div>
+      <div class="letter-card" style="margin-bottom:20px;">
+        <p class="chapter-num" style="margin-bottom:6px;">MINI CHEMISTRY CHECK</p>
+        <p id="quiz-question" style="font-family:var(--serif);font-size:21px;color:var(--ink);"></p>
+        <div class="quiz-btn-list" id="quiz-list"></div>
+        <p id="quiz-reply" style="margin-top:12px;font-family:var(--serif);font-style:italic;font-size:17px;color:var(--rose);min-height:24px;"></p>
+      </div>
 
-          <!-- Card 2 -->
-          <div class="envelope-card" data-envelope="2">
-            <div class="envelope-inner">
-              <div class="envelope-front">
-                <span class="envelope-icon">☕</span>
-                <h4 class="envelope-title">Hari Melelahkan</h4>
-                <span class="envelope-hint">Buka Kartu ▸</span>
-              </div>
-              <div class="envelope-back">
-                <p class="envelope-quote">"Dunia mungkin berisik dan menuntut banyak hal, tapi di mataku kamu sudah lebih dari cukup. Kamu hebat banget hari ini."</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3 -->
-          <div class="envelope-card" data-envelope="3">
-            <div class="envelope-inner">
-              <div class="envelope-front">
-                <span class="envelope-icon">💫</span>
-                <h4 class="envelope-title">Gombalan Maut</h4>
-                <span class="envelope-hint">Buka Kartu ▸</span>
-              </div>
-              <div class="envelope-back">
-                <p class="envelope-quote">"Kalau mencintaimu adalah ujian sekolah, aku bakal sengaja nggak kumpulin kertas ujiannya biar bisa remedial terus di sampingmu."</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Random Gombalan Generator -->
-        <div class="gombalan-generator-box">
-          <p class="reasons-subtitle" style="margin-bottom: 8px;">KOTAK GOMBALAN MAUT ESTETIK</p>
-          <div class="gombalan-text-display" id="gombalan-display">
-            "Bintang di langit mungkin ada milyaran, tapi cuma senyumanmu yang sanggup menerangi hariku."
-          </div>
-          <button type="button" class="action-pill-btn" id="generate-gombalan-btn">
-            <span>✨ Kocok Gombalan Lainnya</span>
-          </button>
+      <div class="letter-card">
+        <p class="chapter-num">SEALED WITH LOVE</p>
+        <p class="letter-body" id="closing-letter"></p>
+        <div class="letter-sign" id="closing-sign"></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button type="button" class="soft-btn" id="petal-shower-btn">🌸 Tabur Kelopak</button>
+          <a id="wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="stamp-btn">
+            💌 Balas di WhatsApp
+          </a>
         </div>
       </div>
     </section>
-
-    <!-- INTERACTIVE 2: COUPLE SWEET CHALLENGE / DATE NIGHT GENERATOR -->
-    <section class="story-item reveal-on-scroll">
-      <div class="challenge-card-box">
-        <span class="challenge-pill">MINI GAME • DATE NIGHT CHALLENGE</span>
-        <h3 class="reasons-title">Tantangan Kencan Romantis Kita</h3>
-        <p class="reasons-subtitle">Putar tombol di bawah untuk mendapatkan tantangan manis hari ini!</p>
-        <div class="challenge-display-text" id="challenge-display">
-          👉 Klik tombol di bawah untuk mengundi tantangan cinta kita berdua!
-        </div>
-        <button type="button" class="action-pill-btn" id="spin-challenge-btn" style="background: var(--accent-gold);">
-          <span>🎲 Putar Tantangan Romantis</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- INTERACTIVE 3: COUPLE CHEMISTRY & MEMORY QUIZ -->
-    <section class="story-item reveal-on-scroll">
-      <div class="quiz-card-box">
-        <span class="challenge-pill" style="color: var(--accent-rose); background: var(--accent-rose-soft);">INTERACTIVE QUIZ</span>
-        <h3 class="reasons-title">Seberapa Dekat Frekuensi Hati Kita?</h3>
-        <p class="reasons-subtitle">Jawab 3 pertanyaan manis ini dan lihat seberapa klop chemistry kita!</p>
-
-        <div id="quiz-container">
-          <!-- Question 1 -->
-          <div class="quiz-question-block" id="quiz-q1">
-            <h4 class="quiz-question-title">1. Waktu berdua paling ideal menurut kamu:</h4>
-            <div class="quiz-options-list">
-              <button type="button" class="quiz-option-btn" data-qid="1" data-val="A">
-                <span>🛋️</span> <span>Marathon film favorit sambil delivery camilan enak</span>
-              </button>
-              <button type="button" class="quiz-option-btn" data-qid="1" data-val="B">
-                <span>🌅</span> <span>Roadtrip santai keliling kota sambil nonton senja</span>
-              </button>
-              <button type="button" class="quiz-option-btn" data-qid="1" data-val="C">
-                <span>☕</span> <span>Deep talk berdua di cafe tenang sambil ngobrol masa depan</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Question 2 -->
-          <div class="quiz-question-block" id="quiz-q2" style="display: none;">
-            <h4 class="quiz-question-title">2. Hal apa yang paling sering bikin kamu kangen saat jauh?</h4>
-            <div class="quiz-options-list">
-              <button type="button" class="quiz-option-btn" data-qid="2" data-val="A">
-                <span>🤍</span> <span>Obrolan random larut malam dan suara ketawamu</span>
-              </button>
-              <button type="button" class="quiz-option-btn" data-qid="2" data-val="B">
-                <span>🫂</span> <span>Pelukan hangat dan tatapan matamu yang menenangkan</span>
-              </button>
-              <button type="button" class="quiz-option-btn" data-qid="2" data-val="C">
-                <span>✨</span> <span>Semua hal tentang kamu tanpa terkecuali!</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Question 3 -->
-          <div class="quiz-question-block" id="quiz-q3" style="display: none;">
-            <h4 class="quiz-question-title">3. Kalimat apa yang paling ingin kamu dengar dari Player 1 hari ini?</h4>
-            <div class="quiz-options-list">
-              <button type="button" class="quiz-option-btn" data-qid="3" data-val="A">
-                <span>🍔</span> <span>"Aku udah siapin makanan favoritmu, yuk makan bareng!"</span>
-              </button>
-              <button type="button" class="quiz-option-btn" data-qid="3" data-val="B">
-                <span>💪</span> <span>"Jangan lelah ya, ada aku yang selalu bangga sama kamu."</span>
-              </button>
-              <button type="button" class="quiz-option-btn" data-qid="3" data-val="C">
-                <span>❤️</span> <span>"I love you more than words could ever describe."</span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Quiz Result Banner -->
-          <div class="quiz-result-banner" id="quiz-result-box">
-            <strong>🎉 Chemistry Score: 100% PERFECT MATCH!</strong>
-            <p style="margin-top: 6px;" id="quiz-result-feedback">
-              Frekuensi hati kita benar-benar selaras! Nggak ada keraguan lagi, kamu dan aku adalah perpaduan terbaik di semesta ini. ❤️
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- FINAL LOVE LETTER -->
-    <article class="story-item reveal-on-scroll">
-      <div class="closing-letter-card">
-        <div class="closing-stamp">💌</div>
-        <h2 class="closing-title" id="closing-heading">Surat Kecil Untukmu</h2>
-        <p class="closing-text" id="closing-message">
-Terima kasih ya sudah menjadi orang yang paling sabar, paling perhatian, dan selalu ada di hari-hari baik maupun sulit.
-
-Semoga langkah kita selalu beriringan, mimpi-mimpi kita saling menguatkan, dan rasa sayang ini selalu bertumbuh lebih dalam di setiap hembusan nafas.
-
-I love you more than words could ever describe, today, tomorrow, and endlessly.
-        </p>
-
-        <!-- WhatsApp Reply Button -->
-        <a href="#" id="reply-wa-btn" target="_blank" rel="noopener noreferrer" class="reply-btn">
-          <span>💌 Balas Surat Romantis Ini</span>
-        </a>
-      </div>
-    </article>
-
-    <footer class="footer-note">
-      FOREVER &amp; ALWAYS • CRAFTED WITH ELEGANCE &amp; LOVE
-    </footer>
   </main>
 
-  <!-- ========================================================
-       3. JAVASCRIPT LOGIC & USER CONFIGURATION
-       ======================================================== -->
   <script>
-    const CONFIG = {
-      namaPanggilan: "Sayangku",
-      namaPengirim: "Ilyas Satria",
-
-      heroTag: "CHAPTER I • A BEAUTIFUL JOURNEY",
-      heroTitle: "Happy Anniversary,<br>Sayangku.",
-      heroSubtitle: "Setiap detik bersamamu adalah puisi terindah yang pernah kutulis. Terima kasih telah hadir dan membuat duniaku terasa begitu hangat.",
-      tanggalAnniversary: "24 OKTOBER 2022 — SELAMANYA",
-
-      foto1: {
-        url: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80",
-        caption: `"Hari saat pertama kali melihat senyum manismu."`,
-        date: "Bandung, Pertemuan Pertama"
+    /* ============================================================
+       CUSTOMIZATION CONFIG (EDIT MUDAH UNTUK SETIAP KLIEN!)
+       ============================================================ */
+    const GIFT_CONFIG = {
+      recipientName: "Sayangku.",
+      senderSign: "Selalu milikmu, Ilyas",
+      monogram: "A&I",
+      anniversaryDate: "2022-10-24T00:00:00",
+      dateLabel: "24 OCT 2022",
+      whatsappNumber: "6285722645928",
+      polaroids: [
+        { src: "https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?auto=format&fit=crop&w=800&q=80", cap: "Awal cerita yang tak pernah kuduga seindah ini.", dt: "CHAPTER 01 • FIRST MEET" },
+        { src: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80", cap: "Senja selalu lebih hangat saat ditatap berdua.", dt: "CHAPTER 02 • GOLDEN HOUR" },
+        { src: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80", cap: "Tawa paling lepas di sela-sela jajan favorit.", dt: "CHAPTER 03 • SWEET ESCAPE" },
+        { src: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80", cap: "Semoga langkah kita selalu searah sampai tua.", dt: "CHAPTER 04 • FOREVER US" }
+      ],
+      coupons: [
+        { tag: "VOUCHER #01 • UNLIMITED", prize: "🍦 Free Matcha / Ice Cream Date", note: "Berlaku kapan pun mood butuh manis-manis." },
+        { tag: "VOUCHER #02 • VIP PASS", prize: "🎬 Movie Night Bebas Pilih Film", note: "Lengkap dengan popcorn & snack favoritmu." },
+        { tag: "VOUCHER #03 • HEART CARE", prize: "🤗 Peluk Hangat + Deep Talk Sepuasnya", note: "Tanpa batas durasi, bisa diklaim 24/7." }
+      ],
+      openWhen: [
+        { ico: "🌙", title: "Saat Kamu Rindu", text: "Pejamkan mata sebentar—ingat betapa tenangnya saat kita duduk berdua tanpa perlu banyak kata. Aku selalu di sisimu." },
+        { ico: "☕", title: "Saat Hari Terasa Berat", text: "Kamu sudah hebat banget bisa sampai sejauh ini. Istirahat sebentar ya, pundakku selalu siap jadi tempatmu pulang." },
+        { ico: "✨", title: "Saat Butuh Senyum", text: "Fun fact: setiap kali notifikasi namamu muncul di layar HP-ku, hariku otomatis berubah 100 kali lebih baik." }
+      ],
+      dateIdeas: [
+        "Sunset Coffee ☕",
+        "Nonton Bioskop 🎬",
+        "Jajan Street Food 🍜",
+        "Photobox Gemes 📸",
+        "Piknik Sore 🧺",
+        "Es Krim & Jalan 🍦"
+      ],
+      quiz: {
+        q: "Momen paling sederhana apa yang diam-diam paling bikin kita bahagia?",
+        opts: [
+          "Ngobrol ngalor-ngidul sampai lupa waktu 🌙",
+          "Makan bareng sambil saling cerita hal random 🍜",
+          "Semua momen selama ada kamu di sampingku ♥"
+        ],
+        reply: "Tepat sekali—karena rumah terbaik bukanlah tempat, melainkan kamu. ♥"
       },
-      foto2: {
-        url: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80",
-        caption: `"Ke mana pun arahnya, asalkan bersamamu."`,
-        date: "Sunset Walk • Our Little Secret Place"
-      },
-      foto3: {
-        url: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?auto=format&fit=crop&w=800&q=80",
-        caption: `"Menjadi rumah paling nyaman untuk satu sama lain."`,
-        date: "Everyday Life • Home in Your Heart"
-      },
-      foto4: {
-        url: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80",
-        caption: `"Menatap masa depan dengan ribuan mimpi bersama."`,
-        date: "Starlit Night • Our Future Horizon"
-      },
-
-      jumlahHariBersama: 730,
-      teksHari: "Hari penuh cinta, tawa, dan rasa syukur bersamamu.",
-
-      suratPenutup: 
-`Terima kasih ya sudah menjadi orang yang paling sabar, paling perhatian, dan selalu ada di hari-hari baik maupun sulit.
-
-Semoga langkah kita selalu beriringan, mimpi-mimpi kita saling menguatkan, dan rasa sayang ini selalu bertumbuh lebih dalam di setiap hembusan nafas.
-
-I love you more than words could ever describe, today, tomorrow, and endlessly.`,
-
-      urlMusik: "https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=romantic-moment-piano-love-112196.mp3",
-      nomorWaPengirim: "6285722645928",
-      pesanBalasanWa: "Sayang, aku sudah baca seluruh surat dan ceritanya! Terharu banget... I love you more! ❤️✨"
+      closingLetter:
+        "Terima kasih sudah tumbuh bersama, saling menjaga, dan memilih bertahan di hari-hari mudah maupun sulit.\n\nKalau aku diberi kesempatan mengulang waktu, aku tetap akan memilih bertemu denganmu, jatuh cinta pada tawamu, dan merayakan hari-hari kecil bersamamu lagi."
     };
 
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("hero-tag-text").textContent = CONFIG.heroTag;
-      document.getElementById("hero-title-text").innerHTML = CONFIG.heroTitle;
-      document.getElementById("hero-subtitle-text").textContent = CONFIG.heroSubtitle;
-      document.getElementById("hero-anniversary-date").textContent = CONFIG.tanggalAnniversary;
+    /* ============================================================
+       WARM LO-FI MUSIC BOX SYNTH (WEB AUDIO API)
+       ============================================================ */
+    let audioCtx = null;
+    let musicOn = false;
+    let musicTimer = null;
+    let noteStep = 0;
+    const CHORD_NOTES = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 293.66, 349.23, 440.0, 523.25, 440.0, 349.23];
 
-      document.getElementById("photo-1").src = CONFIG.foto1.url;
-      document.getElementById("caption-1").textContent = CONFIG.foto1.caption;
-      document.getElementById("date-1").textContent = CONFIG.foto1.date;
-
-      document.getElementById("photo-2").src = CONFIG.foto2.url;
-      document.getElementById("caption-2").textContent = CONFIG.foto2.caption;
-      document.getElementById("date-2").textContent = CONFIG.foto2.date;
-
-      document.getElementById("photo-3").src = CONFIG.foto3.url;
-      document.getElementById("caption-3").textContent = CONFIG.foto3.caption;
-      document.getElementById("date-3").textContent = CONFIG.foto3.date;
-
-      document.getElementById("photo-4").src = CONFIG.foto4.url;
-      document.getElementById("caption-4").textContent = CONFIG.foto4.caption;
-      document.getElementById("date-4").textContent = CONFIG.foto4.date;
-
-      document.getElementById("counter-days").textContent = CONFIG.jumlahHariBersama;
-      document.getElementById("counter-text").textContent = CONFIG.teksHari;
-      document.getElementById("closing-message").textContent = CONFIG.suratPenutup;
-
-      const waLink = `https://wa.me/${CONFIG.nomorWaPengirim}?text=${encodeURIComponent(CONFIG.pesanBalasanWa)}`;
-      document.getElementById("reply-wa-btn").href = waLink;
-
-      // Audio BGM
-      const audio = document.getElementById("bgm-audio");
-      const bgmBtn = document.getElementById("bgm-button");
-      const bgmText = document.getElementById("bgm-status-text");
-      let isPlaying = false;
-
-      if (CONFIG.urlMusik) audio.src = CONFIG.urlMusik;
-
-      function toggleAudio() {
-        if (!audio) return;
-        if (isPlaying) {
-          audio.pause();
-          isPlaying = false;
-          bgmBtn.classList.remove("is-playing");
-          bgmText.textContent = "PLAY MUSIC";
-        } else {
-          audio.play().then(() => {
-            isPlaying = true;
-            bgmBtn.classList.add("is-playing");
-            bgmText.textContent = "PAUSE";
-          }).catch(() => {});
-        }
+    function getAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
       }
-      bgmBtn.addEventListener("click", toggleAudio);
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
 
-      // Web Audio API Soft Chime
-      let softAudioCtx = null;
-      function playSoftChime(type = "bell") {
-        try {
-          const AudioClass = window.AudioContext || window.webkitAudioContext;
-          if (!AudioClass) return;
-          if (!softAudioCtx) softAudioCtx = new AudioClass();
-          if (softAudioCtx.state === 'suspended') softAudioCtx.resume();
+    function playChime(freq, dur = 1.2, vol = 0.055) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const now = ctx.currentTime;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(vol, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + dur + 0.05);
+    }
 
-          const now = softAudioCtx.currentTime;
-          const osc = softAudioCtx.createOscillator();
-          const gain = softAudioCtx.createGain();
-
-          if (type === "fanfare") {
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(523.25, now); // C5
-            osc.frequency.setValueAtTime(659.25, now + 0.1); // E5
-            osc.frequency.setValueAtTime(783.99, now + 0.2); // G5
-            osc.frequency.setValueAtTime(1046.50, now + 0.3); // C6
-            gain.gain.setValueAtTime(0.08, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.7);
-            osc.connect(gain);
-            gain.connect(softAudioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.72);
-          } else {
-            osc.type = "sine";
-            osc.frequency.setValueAtTime(880, now); // A5
-            osc.frequency.exponentialRampToValueAtTime(1174.66, now + 0.15); // D6
-            gain.gain.setValueAtTime(0.06, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
-            osc.connect(gain);
-            gain.connect(softAudioCtx.destination);
-            osc.start(now);
-            osc.stop(now + 0.42);
-          }
-        } catch (e) {}
-      }
-
-      // 1. Amplop Rahasia 3D Flip
-      const envelopeCards = document.querySelectorAll(".envelope-card");
-      envelopeCards.forEach((card) => {
-        card.addEventListener("click", () => {
-          card.classList.toggle("is-flipped");
-          playSoftChime("bell");
-        });
-      });
-
-      // 2. Gombalan Maut Generator
-      const gombalanList = [
-        `"Bintang di langit mungkin ada milyaran, tapi cuma senyumanmu yang sanggup menerangi hariku."`,
-        `"Kalau mencintaimu adalah hobi, aku nggak bakal butuh hari libur seumur hidup."`,
-        `"Kamu itu kayak playlist lagu favorit: mau diputar ratusan kali pun nggak pernah bikin bosan."`,
-        `"Aku nggak jago merangkai kata puitis, tapi jantungku selalu berdebar lebih kencang tiap namamu muncul di layar."`,
-        `"Banyak orang takut ketinggian, tapi aku cuma takut satu hal: kehilangan senyuman manismu."`,
-        `"Tahu nggak bedanya kamu sama Wi-Fi? Kalau Wi-Fi bisa disconnect, tapi hatiku ke kamu selalu terhubung 24/7."`,
-        `"Orang bilang rumah itu tempat tinggal, tapi buat aku rumah ternyaman itu adalah saat ada di sampingmu."`,
-        `"Kamu itu ibarat secangkir teh madu hangat di sore yang sejuk: manis, menenangkan, dan bikin nyaman."`,
-        `"Aku nggak butuh kopi mahal, cukup liat senyum manismu udah bikin hariku langsung bersemangat."`,
-        `"Di dunia yang serba terburu-buru ini, bersamamu adalah satu-satunya momen di mana aku ingin waktu berhenti."`,
-        `"Kamu tahu kenapa gravitasi bumi begitu kuat? Supaya hatiku nggak bisa kabur kemana-mana selain jatuh cinta padamu."`,
-        `"Kalau ada jutaan alasan untuk menyerah, senyumanmu adalah satu-satunya alasan terkuat untuk selalu berjuang."`
-      ];
-      const gombalanDisplay = document.getElementById("gombalan-display");
-      const gombalanBtn = document.getElementById("generate-gombalan-btn");
-      let lastGombalanIdx = 0;
-      gombalanBtn.addEventListener("click", () => {
-        playSoftChime("bell");
-        let nextIdx;
-        do {
-          nextIdx = Math.floor(Math.random() * gombalanList.length);
-        } while (nextIdx === lastGombalanIdx);
-        lastGombalanIdx = nextIdx;
-
-        gombalanDisplay.style.opacity = "0";
-        setTimeout(() => {
-          gombalanDisplay.textContent = gombalanList[nextIdx];
-          gombalanDisplay.style.opacity = "1";
-        }, 200);
-      });
-
-      // 3. Couple Challenge / Date Night Generator
-      const challengeList = [
-        "Tatap mata pasanganmu selama 15 detik tanpa boleh tertawa atau kedip! (Yang ketawa duluan wajib peluk erat ❤️)",
-        "Peluk hangat pasanganmu selama 30 detik tanpa boleh bicara apa-apa.",
-        "Kecup kening pasanganmu dan bisikkan satu doa paling tulus untuknya hari ini.",
-        "Sebutkan 3 hal kecil dari kebiasaannya yang paling sering bikin kamu tersenyum sendiri.",
-        "Ceritakan kembali momen pertama kali kamu sadar kalau kamu beneran jatuh cinta padanya.",
-        "Tiru suara atau gaya tertawanya yang paling khas dan menggemaskan!",
-        "Genggam tangannya, lalu nyanyikan 1 bait lagu favorit kalian berdua.",
-        "Buat janji manis satu hal seru yang wajib kalian berdua lakukan di akhir pekan ini!",
-        "Suapkan satu gigitan camilan / minuman favorit ke pasanganmu sambil tersenyum paling manis.",
-        "Katakan: 'Terima kasih ya sudah selalu ada dan nemenin aku sampai hari ini' sambil menatap matanya."
-      ];
-      const challengeDisplay = document.getElementById("challenge-display");
-      const spinChallengeBtn = document.getElementById("spin-challenge-btn");
-      let isSpinningChallenge = false;
-      spinChallengeBtn.addEventListener("click", () => {
-        if (isSpinningChallenge) return;
-        isSpinningChallenge = true;
-        spinChallengeBtn.disabled = true;
-        spinChallengeBtn.innerHTML = "<span>🎲 Mengundi Tantangan...</span>";
-
-        let ticks = 0;
-        const interval = setInterval(() => {
-          const rand = Math.floor(Math.random() * challengeList.length);
-          challengeDisplay.textContent = `🎲 ${challengeList[rand]}`;
-          playSoftChime("bell");
-          ticks++;
-          if (ticks > 8) {
-            clearInterval(interval);
-            const finalChoice = challengeList[Math.floor(Math.random() * challengeList.length)];
-            challengeDisplay.innerHTML = `<strong>✨ TANTANGAN KITA:</strong><br>${finalChoice}`;
-            spinChallengeBtn.disabled = false;
-            spinChallengeBtn.innerHTML = "<span>🎲 Putar Tantangan Lain</span>";
-            isSpinningChallenge = false;
-            playSoftChime("fanfare");
-          }
-        }, 120);
-      });
-
-      // 4. Couple Chemistry Quiz
-      const optionButtons = document.querySelectorAll(".quiz-option-btn");
-      const q1 = document.getElementById("quiz-q1");
-      const q2 = document.getElementById("quiz-q2");
-      const q3 = document.getElementById("quiz-q3");
-      const resultBox = document.getElementById("quiz-result-box");
-      const resultFeedback = document.getElementById("quiz-result-feedback");
-
-      optionButtons.forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const qid = btn.dataset.qid;
-          btn.classList.add("selected");
-          playSoftChime("bell");
-
-          setTimeout(() => {
-            if (qid === "1") {
-              q1.style.display = "none";
-              q2.style.display = "block";
-            } else if (qid === "2") {
-              q2.style.display = "none";
-              q3.style.display = "block";
-            } else if (qid === "3") {
-              q3.style.display = "none";
-              resultBox.style.display = "block";
-              playSoftChime("fanfare");
-              // Trigger flower petals flourish
-              if (window.triggerPetalFlourish) window.triggerPetalFlourish();
-            }
-          }, 350);
-        });
-      });
-
-      // Intersection Observer
-      const revealElements = document.querySelectorAll(".reveal-on-scroll");
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries, obs) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              obs.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.12, rootMargin: "0px 0px -50px 0px" });
-        revealElements.forEach((el) => observer.observe(el));
+    function toggleMusic() {
+      musicOn = !musicOn;
+      const btn = document.getElementById("vinyl-btn");
+      btn.classList.toggle("playing", musicOn);
+      document.getElementById("vinyl-status").textContent = musicOn ? "NOW PLAYING" : "PLAY VINYL";
+      if (musicOn) {
+        getAudio();
+        playChime(CHORD_NOTES[noteStep++ % CHORD_NOTES.length]);
+        musicTimer = setInterval(() => {
+          playChime(CHORD_NOTES[noteStep++ % CHORD_NOTES.length], 1.4, 0.05);
+        }, 620);
       } else {
-        revealElements.forEach((el) => el.classList.add("is-visible"));
+        clearInterval(musicTimer);
       }
+    }
+    document.getElementById("vinyl-btn").addEventListener("click", toggleMusic);
 
-      // Petals
-      initPetals();
+    /* ============================================================
+       FLOATING GOLDEN PETALS CANVAS
+       ============================================================ */
+    const pCanvas = document.getElementById("petals-canvas");
+    const pCtx = pCanvas.getContext("2d");
+    let petals = [];
+    function resizePetals() {
+      pCanvas.width = window.innerWidth;
+      pCanvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizePetals);
+    resizePetals();
+
+    function spawnPetals(n = 22) {
+      const colors = ["rgba(168,92,87,0.28)", "rgba(184,145,81,0.28)", "rgba(232,193,189,0.45)"];
+      for (let i = 0; i < n; i++) {
+        petals.push({
+          x: Math.random() * pCanvas.width,
+          y: Math.random() * pCanvas.height - pCanvas.height * 0.2,
+          r: 4 + Math.random() * 5,
+          vx: -0.4 + Math.random() * 0.8,
+          vy: 0.45 + Math.random() * 0.85,
+          rot: Math.random() * Math.PI * 2,
+          vr: (Math.random() - 0.5) * 0.03,
+          c: colors[i % colors.length]
+        });
+      }
+    }
+    spawnPetals(20);
+
+    function animatePetals() {
+      pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+      for (const p of petals) {
+        p.x += p.vx + Math.sin(p.y * 0.01) * 0.3;
+        p.y += p.vy;
+        p.rot += p.vr;
+        if (p.y > pCanvas.height + 16) { p.y = -12; p.x = Math.random() * pCanvas.width; }
+        pCtx.save();
+        pCtx.translate(p.x, p.y);
+        pCtx.rotate(p.rot);
+        pCtx.fillStyle = p.c;
+        pCtx.beginPath();
+        pCtx.ellipse(0, 0, p.r * 1.4, p.r * 0.85, 0, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.restore();
+      }
+      requestAnimationFrame(animatePetals);
+    }
+    animatePetals();
+
+    /* ============================================================
+       HYDRATE CONFIG & LIVE COUNTER
+       ============================================================ */
+    document.getElementById("hero-name").textContent = GIFT_CONFIG.recipientName;
+    document.getElementById("masthead-date").textContent = GIFT_CONFIG.dateLabel;
+    document.getElementById("wax-seal").textContent = GIFT_CONFIG.monogram;
+    document.getElementById("closing-letter").textContent = GIFT_CONFIG.closingLetter;
+    document.getElementById("closing-sign").textContent = GIFT_CONFIG.senderSign;
+    document.getElementById("wa-btn").href =
+      `https://wa.me/${GIFT_CONFIG.whatsappNumber}?text=${encodeURIComponent("Sayang, aku udah buka semua amplop & gosok kuponnya! Manis banget makasih yaaa ♥✨")}`;
+
+    function updateCounter() {
+      const start = new Date(GIFT_CONFIG.anniversaryDate).getTime();
+      const diff = Math.max(0, Date.now() - start);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById("t-days").textContent = d.toLocaleString("id-ID");
+      document.getElementById("t-hours").textContent = String(h).padStart(2, "0");
+      document.getElementById("t-mins").textContent = String(m).padStart(2, "0");
+      document.getElementById("t-secs").textContent = String(s).padStart(2, "0");
+    }
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    /* ============================================================
+       WAX-SEAL ENVELOPE UNLOCK
+       ============================================================ */
+    let envelopeOpened = false;
+    function openEnvelope() {
+      if (envelopeOpened) {
+        document.getElementById("chapter-polaroid").scrollIntoView({ behavior: "smooth" });
+        return;
+      }
+      envelopeOpened = true;
+      document.getElementById("envelope-wrap").classList.add("opened");
+      [392, 493.88, 587.33, 783.99].forEach((f, i) => setTimeout(() => playChime(f, 1.3, 0.06), i * 110));
+      spawnPetals(16);
+      const main = document.getElementById("scrapbook-main");
+      main.style.display = "block";
+      requestAnimationFrame(() => {
+        main.classList.add("visible");
+        initScratchCards();
+        drawWheel();
+      });
+      setTimeout(() => {
+        document.getElementById("chapter-polaroid").scrollIntoView({ behavior: "smooth" });
+      }, 680);
+    }
+    document.getElementById("envelope-wrap").addEventListener("click", openEnvelope);
+    document.getElementById("open-envelope-btn").addEventListener("click", openEnvelope);
+
+    /* ============================================================
+       CHAPTER 1: INTERACTIVE POLAROID STACK
+       ============================================================ */
+    const deckEl = document.getElementById("polaroid-deck");
+    let deckOrder = GIFT_CONFIG.polaroids.map((_, i) => i);
+    const tilts = [-2.5, 2.2, -1.6, 3.0];
+
+    function renderDeck() {
+      deckEl.innerHTML = "";
+      deckOrder.forEach((photoIdx, stackPos) => {
+        const ph = GIFT_CONFIG.polaroids[photoIdx];
+        const card = document.createElement("div");
+        card.className = "polaroid-slide";
+        const z = deckOrder.length - stackPos;
+        const offset = stackPos * 6;
+        const scale = 1 - stackPos * 0.035;
+        const rot = stackPos === 0 ? tilts[photoIdx % tilts.length] : tilts[(photoIdx + 1) % tilts.length] * 1.4;
+        card.style.zIndex = z;
+        card.style.transform = `translateY(${offset}px) scale(${scale}) rotate(${rot}deg)`;
+        card.style.opacity = stackPos > 2 ? 0.5 : 1;
+        card.innerHTML = `
+          <div class="polaroid-tape"></div>
+          <div class="polaroid-img"><img src="${ph.src}" alt="${ph.cap}" loading="lazy"/></div>
+          <div class="polaroid-meta">
+            <div class="cap">${ph.cap}</div>
+            <span class="dt">${ph.dt}</span>
+          </div>
+        `;
+        if (stackPos === 0) {
+          card.addEventListener("click", nextPolaroid);
+        }
+        deckEl.appendChild(card);
+      });
+      document.getElementById("deck-counter").textContent =
+        `${String(deckOrder[0] + 1).padStart(2, "0")} / ${String(GIFT_CONFIG.polaroids.length).padStart(2, "0")}`;
+    }
+
+    function nextPolaroid() {
+      const firstCard = deckEl.querySelector(".polaroid-slide");
+      if (firstCard) {
+        firstCard.style.transform = "translateX(120%) rotate(14deg)";
+        firstCard.style.opacity = "0";
+      }
+      playChime(523.25, 0.45, 0.04);
+      setTimeout(() => {
+        deckOrder.push(deckOrder.shift());
+        renderDeck();
+      }, 260);
+    }
+    renderDeck();
+    document.getElementById("deck-next-btn").addEventListener("click", nextPolaroid);
+
+    /* ============================================================
+       CHAPTER 2: REAL GOLD-FOIL SCRATCH-OFF COUPONS
+       ============================================================ */
+    let scratchInited = false;
+    function initScratchCards() {
+      if (scratchInited) return;
+      scratchInited = true;
+      const grid = document.getElementById("coupon-grid");
+      grid.innerHTML = "";
+      GIFT_CONFIG.coupons.forEach((c) => {
+        const card = document.createElement("div");
+        card.className = "scratch-card";
+        card.innerHTML = `
+          <div class="scratch-under">
+            <div class="scratch-tag">${c.tag}</div>
+            <div class="scratch-prize">${c.prize}</div>
+            <div class="scratch-note">${c.note}</div>
+          </div>
+          <canvas class="scratch-canvas"></canvas>
+        `;
+        grid.appendChild(card);
+
+        const canvas = card.querySelector("canvas");
+        const ctx = canvas.getContext("2d");
+        const rect = card.getBoundingClientRect();
+        canvas.width = Math.max(300, Math.round(rect.width));
+        canvas.height = Math.max(112, Math.round(rect.height));
+
+        // Paint metallic champagne-gold foil
+        const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+        grad.addColorStop(0, "#d9be8b");
+        grad.addColorStop(0.5, "#efe0be");
+        grad.addColorStop(1, "#b89151");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "rgba(85, 62, 24, 0.72)";
+        ctx.font = "600 11px 'Plus Jakarta Sans', sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("✦ GOSOK DI SINI UNTUK BUKA KUPON ✦", canvas.width / 2, canvas.height / 2 + 4);
+
+        let scratching = false;
+        let strokes = 0;
+        function scratchAt(e) {
+          const r = canvas.getBoundingClientRect();
+          const x = ((e.clientX - r.left) / r.width) * canvas.width;
+          const y = ((e.clientY - r.top) / r.height) * canvas.height;
+          ctx.globalCompositeOperation = "destination-out";
+          ctx.beginPath();
+          ctx.arc(x, y, 22, 0, Math.PI * 2);
+          ctx.fill();
+          strokes++;
+          if (strokes > 24 && !canvas.classList.contains("cleared")) {
+            canvas.classList.add("cleared");
+            playChime(659.25, 0.9, 0.05);
+          }
+        }
+        canvas.addEventListener("pointerdown", (e) => { scratching = true; scratchAt(e); });
+        canvas.addEventListener("pointermove", (e) => { if (scratching) scratchAt(e); });
+        window.addEventListener("pointerup", () => { scratching = false; });
+      });
+    }
+    document.getElementById("reveal-all-coupons").addEventListener("click", () => {
+      document.querySelectorAll(".scratch-canvas").forEach(c => c.classList.add("cleared"));
+      playChime(783.99, 1.1, 0.06);
     });
 
-    function initPetals() {
-      const canvas = document.getElementById("petals-canvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
-
-      window.addEventListener("resize", () => {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+    /* ============================================================
+       CHAPTER 3: OPEN WHEN 3D FLIP CARDS
+       ============================================================ */
+    const flipGrid = document.getElementById("flip-grid");
+    GIFT_CONFIG.openWhen.forEach(item => {
+      const el = document.createElement("div");
+      el.className = "flip-card";
+      el.innerHTML = `
+        <div class="flip-inner">
+          <div class="flip-face flip-front">
+            <span class="ico">${item.ico}</span>
+            <strong>${item.title}</strong>
+            <small>Tap untuk balik ↻</small>
+          </div>
+          <div class="flip-face flip-back">
+            <p>“${item.text}”</p>
+          </div>
+        </div>
+      `;
+      el.addEventListener("click", () => {
+        el.classList.toggle("flipped");
+        playChime(587.33, 0.6, 0.04);
       });
+      flipGrid.appendChild(el);
+    });
 
-      const petalColors = [
-        "rgba(181, 122, 116, 0.45)",
-        "rgba(244, 229, 227, 0.65)",
-        "rgba(194, 157, 91, 0.35)",
-        "rgba(217, 169, 163, 0.45)"
-      ];
-      const petals = [];
-      const petalCount = window.innerWidth < 768 ? 16 : 28;
+    /* ============================================================
+       CHAPTER 4: PASTEL DATE NIGHT ROULETTE WHEEL
+       ============================================================ */
+    const wCanvas = document.getElementById("wheel-canvas");
+    const wCtx = wCanvas.getContext("2d");
+    const WHEEL_COLORS = ["#f4e4e2", "#f6ebd6", "#eadfd6", "#f2dcd9", "#efe6d8", "#f7e9e4"];
+    let wheelAngle = 0;
+    let spinning = false;
 
-      for (let i = 0; i < petalCount; i++) {
-        petals.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          size: Math.random() * 8 + 6,
-          speedX: Math.random() * 0.8 - 0.4,
-          speedY: Math.random() * 0.6 + 0.4,
-          rotation: Math.random() * Math.PI * 2,
-          rotationSpeed: (Math.random() - 0.5) * 0.02,
-          color: petalColors[Math.floor(Math.random() * petalColors.length)],
-          swaySpeed: Math.random() * 0.02 + 0.01,
-          swayOffset: Math.random() * Math.PI * 2
-        });
+    function drawWheel() {
+      const n = GIFT_CONFIG.dateIdeas.length;
+      const arc = (Math.PI * 2) / n;
+      const cx = 124, cy = 124, rad = 118;
+      wCtx.clearRect(0, 0, 248, 248);
+
+      for (let i = 0; i < n; i++) {
+        const a0 = wheelAngle + i * arc;
+        const a1 = a0 + arc;
+        wCtx.beginPath();
+        wCtx.moveTo(cx, cy);
+        wCtx.arc(cx, cy, rad, a0, a1);
+        wCtx.closePath();
+        wCtx.fillStyle = WHEEL_COLORS[i % WHEEL_COLORS.length];
+        wCtx.fill();
+        wCtx.strokeStyle = "rgba(168, 92, 87, 0.35)";
+        wCtx.lineWidth = 1.5;
+        wCtx.stroke();
+
+        wCtx.save();
+        wCtx.translate(cx, cy);
+        wCtx.rotate(a0 + arc / 2);
+        wCtx.textAlign = "right";
+        wCtx.fillStyle = "#27221f";
+        wCtx.font = "600 10.5px 'Plus Jakarta Sans', sans-serif";
+        wCtx.fillText(GIFT_CONFIG.dateIdeas[i], rad - 12, 4);
+        wCtx.restore();
       }
 
-      window.triggerPetalFlourish = () => {
-        for (let i = 0; i < 35; i++) {
-          petals.push({
-            x: Math.random() * width,
-            y: -10,
-            size: Math.random() * 12 + 8,
-            speedX: Math.random() * 2 - 1,
-            speedY: Math.random() * 2 + 1.5,
-            rotation: Math.random() * Math.PI * 2,
-            rotationSpeed: (Math.random() - 0.5) * 0.05,
-            color: petalColors[Math.floor(Math.random() * petalColors.length)],
-            swaySpeed: Math.random() * 0.04 + 0.02,
-            swayOffset: Math.random() * Math.PI * 2
-          });
-        }
-      };
-
-      let tick = 0;
-      function animate() {
-        ctx.clearRect(0, 0, width, height);
-        tick += 0.02;
-        petals.forEach((p) => {
-          p.y += p.speedY;
-          p.x += p.speedX + Math.sin(tick + p.swayOffset) * 0.5;
-          p.rotation += p.rotationSpeed;
-          if (p.y > height + 20) { p.y = -20; p.x = Math.random() * width; }
-          if (p.x > width + 20) p.x = -20;
-          if (p.x < -20) p.x = width + 20;
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rotation);
-          ctx.beginPath();
-          ctx.ellipse(0, 0, p.size, p.size * 0.65, 0, 0, Math.PI * 2);
-          ctx.fillStyle = p.color;
-          ctx.fill();
-          ctx.restore();
-        });
-        requestAnimationFrame(animate);
-      }
-      animate();
+      // Center button seal
+      wCtx.beginPath();
+      wCtx.arc(cx, cy, 20, 0, Math.PI * 2);
+      wCtx.fillStyle = "#a85c57";
+      wCtx.fill();
+      wCtx.fillStyle = "#fff";
+      wCtx.font = "italic 14px 'Cormorant Garamond', serif";
+      wCtx.textAlign = "center";
+      wCtx.fillText("Us", cx, cy + 5);
     }
+
+    document.getElementById("spin-wheel-btn").addEventListener("click", () => {
+      if (spinning) return;
+      spinning = true;
+      const spinAmount = Math.PI * 8 + Math.random() * Math.PI * 4;
+      const startAngle = wheelAngle;
+      const duration = 2600;
+      const t0 = performance.now();
+
+      function step(now) {
+        const p = Math.min(1, (now - t0) / duration);
+        const ease = 1 - Math.pow(1 - p, 3);
+        wheelAngle = startAngle + spinAmount * ease;
+        drawWheel();
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          spinning = false;
+          const n = GIFT_CONFIG.dateIdeas.length;
+          const arc = (Math.PI * 2) / n;
+          // Pointer is at -PI/2 (top)
+          const norm = (((-Math.PI / 2 - wheelAngle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+          const idx = Math.floor(norm / arc) % n;
+          document.getElementById("wheel-result").textContent = "✨ Pilihan semesta: " + GIFT_CONFIG.dateIdeas[idx];
+          playChime(783.99, 1.2, 0.06);
+          spawnPetals(14);
+        }
+      }
+      requestAnimationFrame(step);
+    });
+
+    /* ============================================================
+       CHAPTER 5: CHEMISTRY CHECK & PETAL SHOWER
+       ============================================================ */
+    document.getElementById("quiz-question").textContent = GIFT_CONFIG.quiz.q;
+    const qList = document.getElementById("quiz-list");
+    GIFT_CONFIG.quiz.opts.forEach(opt => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "quiz-choice";
+      b.textContent = opt;
+      b.addEventListener("click", () => {
+        qList.querySelectorAll(".quiz-choice").forEach(x => x.classList.remove("picked"));
+        b.classList.add("picked");
+        document.getElementById("quiz-reply").textContent = GIFT_CONFIG.quiz.reply;
+        playChime(659.25, 0.9, 0.05);
+      });
+      qList.appendChild(b);
+    });
+
+    document.getElementById("petal-shower-btn").addEventListener("click", () => {
+      spawnPetals(28);
+      playChime(523.25, 1.0, 0.05);
+    });
   </script>
 </body>
 </html>

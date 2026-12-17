@@ -108,20 +108,20 @@ export default function DigitalGiftSection({
     {
       id: "wedding-luxury",
       title: "Undangan Pernikahan",
-      subtitle: "Undangan digital mewah bernuansa Emerald & Gold dengan nama tamu otomatis, RSVP, dan amplop digital.",
+      subtitle: "Undangan digital editorial ringkas bergaya Quiet-Luxury Ivory & Champagne Gold dengan nama tamu otomatis, RSVP, dan amplop digital.",
       tag: "Wedding Edition",
       strikePrice: "Rp 70.000",
       promoPrice: "Rp 30.000",
       demoUrl: "/templates/wedding-luxury/index.html",
       imageUrl: "/templates/wedding-luxury/preview.png",
       features: [
-        "Nama tamu otomatis (?to=...) & QR E-Pass check-in",
-        "Hitung mundur, Google Calendar, Maps & Dress Code",
-        "Amplop digital 1-klik salin rekening & kirim kado",
-        "RSVP kehadiran, buku tamu ucapan & galeri lightbox",
+        "Cover stationery mewah + nama tamu otomatis (?to=...)",
+        "Save the Date, hitung mundur, Google Calendar & Maps",
+        "Rangkaian acara, Dress Code Palette & galeri lightbox",
+        "Amplop digital 1-klik salin rekening & RSVP buku tamu",
       ],
-      previewColor: "bg-gradient-to-br from-emerald-600/15 via-transparent to-amber-500/15",
-      previewLabel: "LUXURY WEDDING",
+      previewColor: "bg-gradient-to-br from-amber-200/15 via-transparent to-stone-500/20",
+      previewLabel: "QUIET LUXURY WEDDING",
     },
   ];
 

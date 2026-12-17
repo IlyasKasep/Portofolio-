@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import DigitalGiftSection from "@/sections/digital-gift-section";
 
 export const metadata: Metadata = {
-  title: "Katalog Kado Digital | Muhammad Ilyas Satria Fauzan",
+  title: "Katalog Kado & Undangan Digital | Muhammad Ilyas Satria Fauzan",
   description:
-    "Katalog website kado digital interaktif: Retro 8-Bit, Aesthetic Minimalis, Cyberpunk Y2K, dan Blox 3D Couple Mabar (Roblox Game Edition) dengan alur cerita personal, mini games, kuis interaktif, dan lagu favorit.",
+    "Katalog website kado & undangan pernikahan digital interaktif: Retro 8-Bit, Aesthetic Minimalis, Cyberpunk Y2K, Blox 3D Couple Mabar, dan Undangan Pernikahan Luxury Botanical.",
   alternates: { canonical: "/katalog" },
   openGraph: {
-    title: "Katalog Kado Digital | Muhammad Ilyas Satria Fauzan",
+    title: "Katalog Kado & Undangan Digital | Muhammad Ilyas Satria Fauzan",
     description:
-      "Koleksi website kado digital interaktif untuk merayakan hari spesial orang tersayang: Retro 8-Bit, Aesthetic Minimalis, Cyberpunk Y2K, dan Blox 3D Game Edition.",
+      "Koleksi website kado & undangan pernikahan digital interaktif: Retro 8-Bit, Aesthetic Minimalis, Cyberpunk Y2K, Blox 3D Game Edition, dan Undangan Pernikahan.",
     url: "/katalog",
   },
 };

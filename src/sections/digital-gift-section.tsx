@@ -105,6 +105,24 @@ export default function DigitalGiftSection({
       previewColor: "bg-gradient-to-br from-yellow-500/10 via-transparent to-stone-900/60",
       previewLabel: "ROBLOX 3D GAME",
     },
+    {
+      id: "wedding-luxury",
+      title: "Undangan Pernikahan",
+      subtitle: "Undangan digital mewah bernuansa Emerald & Gold dengan nama tamu otomatis, RSVP, dan amplop digital.",
+      tag: "Wedding Edition",
+      strikePrice: "Rp 70.000",
+      promoPrice: "Rp 30.000",
+      demoUrl: "/templates/wedding-luxury/index.html",
+      imageUrl: "/templates/wedding-luxury/preview.png",
+      features: [
+        "Nama tamu otomatis (?to=...) & QR E-Pass check-in",
+        "Hitung mundur, Google Calendar, Maps & Dress Code",
+        "Amplop digital 1-klik salin rekening & kirim kado",
+        "RSVP kehadiran, buku tamu ucapan & galeri lightbox",
+      ],
+      previewColor: "bg-gradient-to-br from-emerald-600/15 via-transparent to-amber-500/15",
+      previewLabel: "LUXURY WEDDING",
+    },
   ];
 
   // 2. DATA CARA PEMESANAN (HOW IT WORKS)
@@ -178,7 +196,7 @@ export default function DigitalGiftSection({
         {/* ======================================================== */}
         {/* 2. KATALOG CARDS (Clean Editorial Design)                */}
         {/* ======================================================== */}
-        <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
           {catalogItems.map((item) => (
             <div
               key={item.id}

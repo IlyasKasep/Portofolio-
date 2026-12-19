@@ -136,7 +136,7 @@ export default function DigitalGiftSection({
         "Desain mobile arch modern + potret studio hangat",
         "Navigasi bawah & header scroll-spy mengikuti konten",
         "Hitung mundur live, Google Calendar & salin lokasi Maps",
-        "Amplop digital 1-klik salin rekening & RSVP doa restu",
+        "Kisah perjalanan, galeri potret & doa restu keluarga",
       ],
       previewColor: "bg-gradient-to-br from-amber-600/15 via-transparent to-stone-700/25",
       previewLabel: "MODERN ARCH WEDDING",

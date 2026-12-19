@@ -1127,226 +1127,105 @@
     }
 
     /* =====================================================
-       9. SECTION 5: UCAPAN & AMPLOP DIGITAL (GIFT + RSVP)
+       9. SECTION 5: DOA PENGANTIN & HORMAT KAMI (PENUTUP)
        ===================================================== */
-    .gift-cards {
-      margin-top: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .prayer-card {
+      margin-top: 20px;
+      background: linear-gradient(145deg, var(--espresso) 0%, #3E302A 100%);
+      color: #FAF4EC;
+      border-radius: 24px;
+      padding: 24px 20px;
+      text-align: center;
+      border: 1px solid rgba(223, 197, 167, 0.36);
+      box-shadow: 0 16px 36px rgba(42, 33, 29, 0.18);
     }
 
-    .bank-card {
-      background: linear-gradient(135deg, #FFFFFF 0%, #F7EFE5 100%);
-      border: 1px solid var(--border-gold);
-      border-radius: 20px;
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 8px 22px rgba(45, 36, 32, 0.05);
+    .prayer-arabic {
+      font-family: var(--font-arabic);
+      font-size: 22px;
+      line-height: 1.75;
+      color: #F6E2C8;
+      margin-bottom: 10px;
     }
 
-    .bank-badge {
-      display: inline-block;
+    .prayer-translation {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: #FFF9F2;
+    }
+
+    .prayer-source {
+      margin-top: 10px;
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--mocha);
-      background: rgba(184, 146, 106, 0.15);
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 5px;
+      color: #DFC5A7;
     }
 
-    .bank-number {
-      font-family: var(--font-serif);
-      font-size: 21px;
-      font-weight: 700;
-      color: var(--espresso);
-      letter-spacing: 0.04em;
-    }
-
-    .bank-holder {
-      font-size: 12px;
-      color: var(--text-body);
-    }
-
-    .btn-copy-bank {
-      padding: 9px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border-gold);
-      background: var(--surface-card);
-      color: var(--espresso);
-      font-family: var(--font-sans);
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .btn-copy-bank:hover {
-      background: var(--espresso);
-      color: #FAF4EC;
-    }
-
-    .rsvp-card {
-      margin-top: 24px;
+    .family-honors-card {
+      margin-top: 18px;
       background: var(--surface-card);
       border: 1px solid var(--border-gold);
       border-radius: 24px;
       padding: 22px 18px;
-      box-shadow: 0 12px 30px rgba(45, 36, 32, 0.06);
-    }
-
-    .rsvp-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .stat-pill {
-      background: var(--surface);
-      border: 1px solid var(--border-soft);
-      border-radius: 16px;
-      padding: 10px;
       text-align: center;
+      box-shadow: 0 12px 28px rgba(45, 36, 32, 0.06);
     }
 
-    .stat-pill strong {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: 24px;
-      color: var(--espresso);
-      line-height: 1.1;
-    }
-
-    .stat-pill span {
+    .family-honors-title {
       font-size: 11px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-label {
-      display: block;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--espresso-soft);
-      margin-bottom: 5px;
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 14px;
-      border: 1px solid var(--border-gold);
-      background: var(--surface);
-      color: var(--text-main);
-      font-family: var(--font-sans);
-      font-size: 13.5px;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-
-    .form-control:focus {
-      border-color: var(--espresso);
-      box-shadow: 0 0 0 3px rgba(184, 146, 106, 0.18);
-    }
-
-    textarea.form-control {
-      min-height: 82px;
-      resize: vertical;
-    }
-
-    .btn-submit-rsvp {
-      width: 100%;
-      padding: 13px 18px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(135deg, var(--espresso) 0%, #46362F 100%);
-      color: #FAF4EC;
-      font-family: var(--font-sans);
-      font-size: 12.5px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      cursor: pointer;
-      box-shadow: 0 10px 22px rgba(42, 33, 29, 0.18);
+      color: var(--champagne);
+      margin-bottom: 14px;
     }
 
-    .wishes-feed {
-      margin-top: 18px;
-      max-height: 290px;
-      overflow-y: auto;
+    .family-grid {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding-right: 2px;
+      gap: 12px;
     }
 
-    .wish-item {
+    .family-box {
       background: var(--surface);
       border: 1px solid var(--border-soft);
       border-radius: 16px;
-      padding: 12px 14px;
+      padding: 13px 14px;
     }
 
-    .wish-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
+    .family-side-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--mocha);
       margin-bottom: 4px;
     }
 
-    .wish-author {
+    .family-names {
+      font-family: var(--font-serif);
+      font-size: 17px;
       font-weight: 700;
-      font-size: 13px;
       color: var(--espresso);
+      line-height: 1.4;
     }
 
-    .wish-badge {
-      font-size: 10px;
-      font-weight: 700;
-      padding: 2px 9px;
-      border-radius: 999px;
-      background: rgba(184, 146, 106, 0.18);
-      color: var(--espresso-soft);
-    }
-
-    .wish-msg {
-      font-size: 12.8px;
-      color: var(--text-body);
-      line-height: 1.55;
-    }
-
-    .wish-time {
-      margin-top: 4px;
-      font-size: 10.5px;
-      color: var(--text-muted);
-    }
-
-    /* Footer Closing */
-    .closing-footer {
-      padding: 36px 24px 28px;
-      text-align: center;
-      background: linear-gradient(180deg, var(--surface) 0%, #EFE5D8 100%);
+    .closing-signature {
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px solid var(--border-soft);
     }
 
     .closing-script {
       font-family: var(--font-script);
-      font-size: 38px;
+      font-size: 40px;
       color: var(--espresso);
-      margin: 6px 0 4px;
+      margin: 4px 0 4px;
+      line-height: 1.15;
     }
 
     /* Lightbox Modal */
@@ -1545,7 +1424,7 @@
             </div>
             <h3 class="person-fullname" id="bride-fullname">Wanti Sriwianti, S.Sos.</h3>
             <p class="person-parents" id="bride-parents">
-              Putri tercinta dari Keluarga Besar Mempelai Wanita
+              Putri dari Bapak Adjum Supriatna &amp; Ibu Dedeh Kurniasih
             </p>
             <div class="person-origin">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1563,7 +1442,7 @@
             </div>
             <h3 class="person-fullname" id="groom-fullname">Ahmad Sidik Permana, S.Pd.SD</h3>
             <p class="person-parents" id="groom-parents">
-              Putra tercinta dari Keluarga Besar Mempelai Pria
+              Putra dari Bapak Maman Komara (Alm.) &amp; Ibu Aan Karwati (Euis) (Alm.)
             </p>
             <div class="person-origin">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -1733,91 +1612,50 @@
         </div>
       </section>
 
-      <!-- 5. UCAPAN & AMPLOP DIGITAL -->
-      <section id="sec-ucapan" class="section-block" data-section-label="Ucapan">
+      <!-- 5. DOA PENGANTIN & PENUTUP -->
+      <section id="sec-penutup" class="section-block" data-section-label="Penutup">
         <div class="text-center">
-          <span class="eyebrow-tag">Tanda Kasih &amp; Doa</span>
-          <h2 class="section-title">Amplop Digital &amp; RSVP</h2>
+          <span class="eyebrow-tag">Doa &amp; Ungkapan Syukur</span>
+          <h2 class="section-title">Doa Untuk Kedua Mempelai</h2>
           <p class="section-desc">
-            Doa restu Anda merupakan karunia terindah bagi kami. Bagi sahabat &amp; kerabat yang ingin mengirimkan tanda kasih secara digital:
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada kedua mempelai.
           </p>
         </div>
 
-        <!-- Digital Envelope Cards -->
-        <div class="gift-cards" id="bank-cards-container">
-          <div class="bank-card">
-            <div>
-              <span class="bank-badge">Bank BRI</span>
-              <p class="bank-number" data-acc="412001028374531">4120 0102 8374 531</p>
-              <p class="bank-holder">a.n. Wanti Sriwianti</p>
-            </div>
-            <button type="button" class="btn-copy-bank" data-copy="412001028374531" data-label="Rekening BRI">
-              Salin No.
-            </button>
-          </div>
-
-          <div class="bank-card">
-            <div>
-              <span class="bank-badge">Bank BJB / BCA</span>
-              <p class="bank-number" data-acc="0129384756">0129 3847 56</p>
-              <p class="bank-holder">a.n. Ahmad Sidik Permana</p>
-            </div>
-            <button type="button" class="btn-copy-bank" data-copy="0129384756" data-label="Rekening Ahmad Sidik Permana">
-              Salin No.
-            </button>
-          </div>
+        <div class="prayer-card">
+          <p class="prayer-arabic" lang="ar">
+            بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+          </p>
+          <p class="prayer-translation">
+            “Semoga Allah memberkahimu di waktu bahagia dan memberkahimu di waktu susah, serta mengumpulkan kalian berdua dalam kebaikan.”
+          </p>
+          <p class="prayer-source">HR. Abu Dawud &amp; Tirmidzi</p>
         </div>
 
-        <!-- RSVP & Wishes Form -->
-        <div class="rsvp-card">
-          <div class="rsvp-stats">
-            <div class="stat-pill">
-              <strong id="stat-attending">5</strong>
-              <span>Konfirmasi Hadir</span>
+        <div class="family-honors-card">
+          <p class="family-honors-title">Kami Yang Berbahagia</p>
+
+          <div class="family-grid">
+            <div class="family-box">
+              <p class="family-side-label">Keluarga Mempelai Wanita</p>
+              <p class="family-names">Kel. Bapak Adjum Supriatna<br />&amp; Ibu Dedeh Kurniasih</p>
             </div>
-            <div class="stat-pill">
-              <strong id="stat-wishes">3</strong>
-              <span>Ucapan &amp; Doa</span>
+
+            <div class="family-box">
+              <p class="family-side-label">Keluarga Mempelai Pria</p>
+              <p class="family-names">Kel. Bapak Maman Komara (Alm.)<br />&amp; Ibu Aan Karwati (Euis) (Alm.)</p>
             </div>
           </div>
 
-          <form id="rsvp-form">
-            <div class="form-group">
-              <label class="form-label" for="rsvp-name">Nama Lengkap</label>
-              <input class="form-control" id="rsvp-name" name="name" type="text" placeholder="Tulis nama Anda..." required maxlength="60" />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="rsvp-status">Konfirmasi Kehadiran</label>
-              <select class="form-control" id="rsvp-status" name="status">
-                <option value="Hadir">InsyaAllah Hadir</option>
-                <option value="Berhalangan">Mohon Maaf Berhalangan</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="rsvp-message">Ucapan &amp; Doa Restu</label>
-              <textarea class="form-control" id="rsvp-message" name="message" placeholder="Tuliskan doa terbaik untuk Wanti & Ahmad..." required maxlength="320"></textarea>
-            </div>
-
-            <button type="submit" class="btn-submit-rsvp">Kirim Konfirmasi &amp; Doa</button>
-          </form>
-
-          <div class="wishes-feed" id="wishes-feed" aria-live="polite"></div>
+          <div class="closing-signature">
+            <p style="font-size:12.5px; color:var(--text-body);">Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+            <p class="closing-script">Wanti &amp; Ahmad</p>
+            <p style="font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--mocha); font-weight:600;">
+              21 Januari 2027 • Pasirjambu, Kab. Bandung
+            </p>
+          </div>
         </div>
       </section>
-
-      <!-- CLOSING FOOTER -->
-      <footer class="closing-footer">
-        <span class="eyebrow-tag">Terima Kasih</span>
-        <p style="font-size:13px; color:var(--text-body); max-width:320px; margin:4px auto 8px;">
-          Merupakan suatu kebahagiaan dan kehormatan bagi kami atas kehadiran serta doa restu Bapak/Ibu/Saudara/i.
-        </p>
-        <p class="closing-script">Wanti &amp; Ahmad</p>
-        <p style="font-size:11px; letter-spacing:0.16em; text-transform:uppercase; color:var(--mocha); font-weight:600;">
-          21 Januari 2027 • Pasirjambu, Kab. Bandung
-        </p>
-      </footer>
 
     </main>
   </div>
@@ -1863,11 +1701,11 @@
         <span>Momen</span>
       </button>
 
-      <button type="button" class="spy-item" data-target="sec-ucapan" data-index="4">
+      <button type="button" class="spy-item" data-target="sec-penutup" data-index="4">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"></path>
         </svg>
-        <span>Ucapan</span>
+        <span>Penutup</span>
       </button>
     </div>
   </nav>
@@ -1889,26 +1727,23 @@
     const WEDDING_CONFIG = {
       coupleShort: "Wanti & Ahmad",
       brideFull: "Wanti Sriwianti, S.Sos.",
-      brideParents: "Putri tercinta dari Keluarga Besar Mempelai Wanita",
+      brideParents: "Putri dari Bapak Adjum Supriatna & Ibu Dedeh Kurniasih",
       groomFull: "Ahmad Sidik Permana, S.Pd.SD",
-      groomParents: "Putra tercinta dari Keluarga Besar Mempelai Pria",
+      groomParents: "Putra dari Bapak Maman Komara (Alm.) & Ibu Aan Karwati (Euis) (Alm.)",
       eventDateISO: "2027-01-21T08:00:00+07:00",
       calendarStartUTC: "20270121T010000Z",
       calendarEndUTC: "20270121T080000Z",
       addressPlain: "Kp. Nenggeng RT 01 RW 05, Desa Tenjolaya, Kecamatan Pasirjambu, Kabupaten Bandung",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Kp.+Nenggeng+RT+01+RW+05+Desa+Tenjolaya+Kecamatan+Pasirjambu+Kabupaten+Bandung",
-      storageKey: "wanti_ahmad_rsvp_2027_v2"
+      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Kp.+Nenggeng+RT+01+RW+05+Desa+Tenjolaya+Kecamatan+Pasirjambu+Kabupaten+Bandung"
     };
 
     // 1. Apply Config & Guest Query Parameter (?to=Nama+Tamu)
     const params = new URLSearchParams(window.location.search);
     const guestParam = (params.get("to") || params.get("kepada") || "").trim();
     const guestDisplay = document.getElementById("guest-name-display");
-    const rsvpNameInput = document.getElementById("rsvp-name");
 
     if (guestParam) {
       guestDisplay.textContent = guestParam;
-      rsvpNameInput.value = guestParam;
     }
 
     document.getElementById("bride-fullname").textContent = WEDDING_CONFIG.brideFull;
@@ -1941,7 +1776,6 @@
       const next = window.prompt("Masukkan nama tamu undangan:", guestDisplay.textContent);
       if (next && next.trim()) {
         guestDisplay.textContent = next.trim();
-        rsvpNameInput.value = next.trim();
         const url = new URL(window.location.href);
         url.searchParams.set("to", next.trim());
         window.history.replaceState({}, "", url.toString());
@@ -2040,7 +1874,7 @@
     // =========================================================================
     // 4. REAL-TIME SCROLL-SPY MENU + TOP SECTION INDICATOR + PROGRESS BAR
     // =========================================================================
-    const sectionIds = ["sec-pembuka", "sec-mempelai", "sec-acara", "sec-momen", "sec-ucapan"];
+    const sectionIds = ["sec-pembuka", "sec-mempelai", "sec-acara", "sec-momen", "sec-penutup"];
     const sectionEls = sectionIds.map((id) => document.getElementById(id));
     const navButtons = Array.from(document.querySelectorAll(".spy-item"));
     const spyNavEl = document.getElementById("bottom-spy-nav");
@@ -2167,12 +2001,6 @@
       copyText(WEDDING_CONFIG.addressPlain, "Alamat lokasi acara");
     });
 
-    document.querySelectorAll(".btn-copy-bank").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        copyText(btn.getAttribute("data-copy"), btn.getAttribute("data-label"));
-      });
-    });
-
     // =========================================================================
     // 7. PORTRAIT LIGHTBOX
     // =========================================================================
@@ -2194,112 +2022,6 @@
     document.getElementById("lightbox-close").addEventListener("click", closeLightbox);
     lightbox.addEventListener("click", (e) => {
       if (e.target === lightbox) closeLightbox();
-    });
-
-    // =========================================================================
-    // 8. INTERACTIVE RSVP & WISHES FEED
-    // =========================================================================
-    const DEFAULT_WISHES = [
-      {
-        name: "Keluarga Besar Pasirjambu",
-        status: "Hadir",
-        message: "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fii khair. Semoga Teh Wanti & Kang Ahmad menjadi keluarga sakinah, mawaddah, warahmah.",
-        time: "Baru saja"
-      },
-      {
-        name: "Rekan Guru & Sahabat",
-        status: "Hadir",
-        message: "Selamat menempuh hidup baru Bapak Ahmad Sidik Permana, S.Pd.SD & Ibu Wanti Sriwianti, S.Sos. Semoga dilancarkan hingga hari H!",
-        time: "1 jam lalu"
-      },
-      {
-        name: "Sahabat Alumni Kampus",
-        status: "Hadir",
-        message: "MasyaAllah tabarakallah, turut berbahagia untuk Wanti & Ahmad. Semoga penuh keberkahan selalu.",
-        time: "Kemarin"
-      }
-    ];
-
-    function loadWishes() {
-      try {
-        const raw = localStorage.getItem(WEDDING_CONFIG.storageKey);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
-        }
-      } catch (_) {}
-      return DEFAULT_WISHES.slice();
-    }
-
-    let wishes = loadWishes();
-    const wishesFeed = document.getElementById("wishes-feed");
-    const statAttending = document.getElementById("stat-attending");
-    const statWishes = document.getElementById("stat-wishes");
-
-    function renderWishes() {
-      wishesFeed.innerHTML = "";
-      let attendingCount = 2; // base family count
-      wishes.forEach((item) => {
-        if (item.status === "Hadir") attendingCount += 1;
-        const card = document.createElement("div");
-        card.className = "wish-item";
-
-        const head = document.createElement("div");
-        head.className = "wish-head";
-
-        const author = document.createElement("span");
-        author.className = "wish-author";
-        author.textContent = item.name;
-
-        const badge = document.createElement("span");
-        badge.className = "wish-badge";
-        badge.textContent = item.status;
-
-        head.appendChild(author);
-        head.appendChild(badge);
-
-        const msg = document.createElement("p");
-        msg.className = "wish-msg";
-        msg.textContent = item.message;
-
-        const time = document.createElement("p");
-        time.className = "wish-time";
-        time.textContent = item.time;
-
-        card.appendChild(head);
-        card.appendChild(msg);
-        card.appendChild(time);
-        wishesFeed.appendChild(card);
-      });
-
-      statAttending.textContent = String(attendingCount);
-      statWishes.textContent = String(wishes.length);
-    }
-
-    renderWishes();
-
-    document.getElementById("rsvp-form").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = rsvpNameInput.value.trim();
-      const status = document.getElementById("rsvp-status").value;
-      const msgEl = document.getElementById("rsvp-message");
-      const message = msgEl.value.trim();
-      if (!name || !message) return;
-
-      wishes.unshift({
-        name,
-        status,
-        message,
-        time: "Baru saja"
-      });
-
-      try {
-        localStorage.setItem(WEDDING_CONFIG.storageKey, JSON.stringify(wishes));
-      } catch (_) {}
-
-      msgEl.value = "";
-      renderWishes();
-      showToast("Terima kasih! Konfirmasi & doa terkirim");
     });
   </script>
 </body>

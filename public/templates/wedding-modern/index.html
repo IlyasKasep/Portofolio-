@@ -939,6 +939,37 @@
       font-weight: 500;
     }
 
+    .venue-coords {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(184, 146, 106, 0.12);
+      border: 1px solid var(--border-soft);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--mocha);
+      letter-spacing: 0.04em;
+    }
+
+    .venue-map-frame {
+      margin-top: 14px;
+      width: 100%;
+      height: 196px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: var(--surface-alt);
+      box-shadow: inset 0 1px 4px rgba(42, 33, 29, 0.08);
+    }
+
+    .venue-map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
     .venue-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1527,10 +1558,23 @@
             Kp. Nenggeng RT 01 RW 05, Desa Tenjolaya,<br />
             Kecamatan Pasirjambu, Kabupaten Bandung
           </p>
+          <span class="venue-coords" id="venue-coords-text">-7.101233, 107.472192</span>
+
+          <div class="venue-map-frame">
+            <iframe
+              id="venue-map-iframe"
+              title="Peta Lokasi Pernikahan Wanti & Ahmad"
+              src="https://maps.google.com/maps?q=-7.101233,107.472192&amp;hl=id&amp;z=17&amp;output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+
           <div class="venue-actions">
-            <a class="btn-primary-pill" id="btn-open-maps" href="https://www.google.com/maps/search/?api=1&query=Kp.+Nenggeng+RT+01+RW+05+Desa+Tenjolaya+Kecamatan+Pasirjambu+Kabupaten+Bandung" target="_blank" rel="noopener noreferrer">
+            <a class="btn-primary-pill" id="btn-open-maps" href="https://maps.app.goo.gl/Nbr6sefd3Z993QjA7" target="_blank" rel="noopener noreferrer">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
-              <span>Google Maps</span>
+              <span>Buka Maps</span>
             </a>
             <button type="button" class="btn-outline-pill" id="btn-copy-address">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
@@ -1734,7 +1778,8 @@
       calendarStartUTC: "20270121T010000Z",
       calendarEndUTC: "20270121T080000Z",
       addressPlain: "Kp. Nenggeng RT 01 RW 05, Desa Tenjolaya, Kecamatan Pasirjambu, Kabupaten Bandung",
-      mapsUrl: "https://www.google.com/maps/search/?api=1&query=Kp.+Nenggeng+RT+01+RW+05+Desa+Tenjolaya+Kecamatan+Pasirjambu+Kabupaten+Bandung"
+      coords: "-7.101233, 107.472192",
+      mapsUrl: "https://maps.app.goo.gl/Nbr6sefd3Z993QjA7"
     };
 
     // 1. Apply Config & Guest Query Parameter (?to=Nama+Tamu)
@@ -1756,8 +1801,8 @@
       "https://calendar.google.com/calendar/render?action=TEMPLATE" +
       "&text=" + encodeURIComponent("Pernikahan " + WEDDING_CONFIG.coupleShort) +
       "&dates=" + WEDDING_CONFIG.calendarStartUTC + "/" + WEDDING_CONFIG.calendarEndUTC +
-      "&details=" + encodeURIComponent("Akad & Resepsi Pernikahan " + WEDDING_CONFIG.brideFull + " & " + WEDDING_CONFIG.groomFull) +
-      "&location=" + encodeURIComponent(WEDDING_CONFIG.addressPlain);
+      "&details=" + encodeURIComponent("Akad & Resepsi Pernikahan " + WEDDING_CONFIG.brideFull + " & " + WEDDING_CONFIG.groomFull + "\nTitik Lokasi Google Maps: " + WEDDING_CONFIG.mapsUrl) +
+      "&location=" + encodeURIComponent(WEDDING_CONFIG.addressPlain + " (" + WEDDING_CONFIG.coords + ")");
     document.getElementById("btn-google-calendar").href = gcalUrl;
     document.getElementById("btn-open-maps").href = WEDDING_CONFIG.mapsUrl;
 

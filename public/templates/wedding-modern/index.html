@@ -1786,9 +1786,11 @@
     const params = new URLSearchParams(window.location.search);
     const guestParam = (params.get("to") || params.get("kepada") || "").trim();
     const guestDisplay = document.getElementById("guest-name-display");
+    const editGuestBtn = document.getElementById("btn-edit-guest");
 
     if (guestParam) {
       guestDisplay.textContent = guestParam;
+      if (editGuestBtn) editGuestBtn.style.display = "none";
     }
 
     document.getElementById("bride-fullname").textContent = WEDDING_CONFIG.brideFull;

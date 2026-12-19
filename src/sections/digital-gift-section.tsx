@@ -123,24 +123,6 @@ export default function DigitalGiftSection({
       previewColor: "bg-gradient-to-br from-amber-200/15 via-transparent to-stone-500/20",
       previewLabel: "QUIET LUXURY WEDDING",
     },
-    {
-      id: "wedding-modern",
-      title: "Undangan Modern Arch",
-      subtitle: "Undangan pernikahan mobile modern-elegan bernuansa Mocha & Champagne dengan menu scroll-spy otomatis mengikuti posisi konten.",
-      tag: "Modern Mobile Wedding",
-      strikePrice: "Rp 70.000",
-      promoPrice: "Rp 30.000",
-      demoUrl: "/templates/wedding-modern/index.html",
-      imageUrl: "/templates/wedding-modern/preview.png",
-      features: [
-        "Desain mobile arch modern + potret studio hangat",
-        "Navigasi bawah & header scroll-spy mengikuti konten",
-        "Hitung mundur live, Google Calendar & salin lokasi Maps",
-        "Kisah perjalanan, galeri potret & doa restu keluarga",
-      ],
-      previewColor: "bg-gradient-to-br from-amber-600/15 via-transparent to-stone-700/25",
-      previewLabel: "MODERN ARCH WEDDING",
-    },
   ];
 
   // 2. DATA CARA PEMESANAN (HOW IT WORKS)

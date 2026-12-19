@@ -4,7 +4,7 @@ import DigitalGiftSection from "@/sections/digital-gift-section";
 export const metadata: Metadata = {
   title: "Katalog Kado & Undangan Digital | Muhammad Ilyas Satria Fauzan",
   description:
-    "Katalog website kado & undangan pernikahan digital interaktif: Retro 8-Bit, Aesthetic Minimalis, Cyberpunk Y2K, Blox 3D Couple Mabar, Undangan Quiet-Luxury, dan Undangan Modern Arch Mobile.",
+    "Katalog website kado & undangan pernikahan digital interaktif: Retro 8-Bit, Aesthetic Minimalis, Cyberpunk Y2K, Blox 3D Couple Mabar, dan Undangan Pernikahan Quiet-Luxury.",
   alternates: { canonical: "/katalog" },
   openGraph: {
     title: "Katalog Kado & Undangan Digital | Muhammad Ilyas Satria Fauzan",

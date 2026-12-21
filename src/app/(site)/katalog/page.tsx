@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 import DigitalGiftSection from "@/sections/digital-gift-section";
 
 export const metadata: Metadata = {
@@ -17,6 +18,11 @@ export const metadata: Metadata = {
 export const revalidate = 3600;
 
 export default function KatalogPage() {
+  const externalCatalogUrl = process.env.NEXT_PUBLIC_KATALOG_URL?.trim();
+  if (externalCatalogUrl && /^https?:\/\//i.test(externalCatalogUrl)) {
+    redirect(externalCatalogUrl);
+  }
+
   return (
     <main className="min-h-dvh bg-background text-foreground pt-14 sm:pt-20">
       <DigitalGiftSection />

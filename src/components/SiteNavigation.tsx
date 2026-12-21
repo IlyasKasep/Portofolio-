@@ -7,6 +7,8 @@ import StaggeredMenu, {
 } from "@/components/StaggeredMenu";
 import { siteConfig } from "@/lib/site";
 
+const EXTERNAL_CATALOG_URL = process.env.NEXT_PUBLIC_KATALOG_URL?.trim();
+
 export const siteNavigationItems: StaggeredMenuItem[] = [
   { label: "Home", ariaLabel: "Go to home section", link: "#home" },
   { label: "About", ariaLabel: "Go to about section", link: "#about" },
@@ -28,7 +30,7 @@ export const siteNavigationItems: StaggeredMenuItem[] = [
   {
     label: "Katalog Kado",
     ariaLabel: "Lihat katalog website kado digital",
-    link: "/katalog",
+    link: EXTERNAL_CATALOG_URL || "/katalog",
   },
   { label: "Contact", ariaLabel: "Go to contact section", link: "#contact" },
 ];
